@@ -1,6 +1,8 @@
-include_directories(../common)
+include_directories(${CMAKE_SOURCE_DIR}/engine/src ${CMAKE_SOURCE_DIR}/common)
 
-add_executable(cg-engine src/main.cpp)
+file(GLOB_RECURSE ENGINE_SOURCES src/*.cpp src/*.hpp ../common/*.cpp ../common/*.hpp)
+
+add_executable(cg-engine ${ENGINE_SOURCES})
 
 find_package(OpenGL REQUIRED)
 target_link_libraries(cg-engine PUBLIC ${OPENGL_LIBRARIES})
