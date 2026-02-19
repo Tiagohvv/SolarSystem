@@ -15,10 +15,17 @@ class Camera {
   vec3 position = vec3(30.0f, -20.0f, 10.0f);
   vec3 lookingAt = vec3(0.0f, 0.0f, 0.0f);
   vec3 up = vec3(0.0f, 1.0f, 0.0f);
+    float turntableAngle = 0.0f;
+    float turntableRadius = 5.0f;
+    float yaw = -90.0f;
+    float pitch = 0.0f;
+    float sensitivity = 0.1f;
+    bool firstMouse = true;
+    double lastX, lastY;
 
  public:
   Camera(float fov = 45.0f, float near = 0.001f, float far = 2000.0f,
-         vec3 position = vec3(1.0f, 1.0f, 1.0f),
+         vec3 position = vec3(5.0f, 5.0f, 5.0f),
          vec3 lookingAt = vec3(0.0f, 0.0f, 0.0f),
          vec3 up = vec3(0.0f, 1.0f, 0.0f))
       : fov(fov),
@@ -37,4 +44,7 @@ class Camera {
   vec3 getPosition() { return position; }
   vec3 getLookingAt() { return lookingAt; }
   vec3 getUp() { return up; }
+  void processMouseMovement(double xpos, double ypos);
+  void update(double deltaTime);
+  void updateView();
 };

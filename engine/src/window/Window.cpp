@@ -21,6 +21,11 @@ bool Window::initialize(DisplaySettings *settings, const char* title) {
 
   if (settings->fullscreen) {
       GLFWmonitor *monitor = glfwGetPrimaryMonitor();
+      const GLFWvidmode* mode = glfwGetVideoMode(monitor);
+      settings->width = mode->width;
+      settings->height = mode->height;
+      Window::width = settings->width;
+      Window::height = settings->height;
       glfwWindow = glfwCreateWindow(width, height, title, monitor, nullptr);
   } else {
       glfwWindow = glfwCreateWindow(width, height, title, nullptr, nullptr);
