@@ -11,7 +11,7 @@ class Model {
   std::vector<glm::vec3> vertices;
 
  public:
-  Model() {};
+  Model(){};
   void addVertex(glm::vec3 vertex);
   void setName(const std::string& name) { this->name = name; }
   void render();
