@@ -1,29 +1,29 @@
 #include "Model.hpp"
+
 #include <GL/gl.h>
+
 #include <fstream>
 #include <glm/fwd.hpp>
 #include <iostream>
 #include <optional>
 #include <sstream>
 #include <string>
+
 #include "Logger.hpp"
 
 static debug::Logger logger;
 
-void Model::addVertex(glm::vec3 vertex) {
-    vertices.push_back(vertex);
-}
+void Model::addVertex(glm::vec3 vertex) { vertices.push_back(vertex); }
 
 void Model::render() {
-    glBegin(GL_TRIANGLES);
+  glBegin(GL_TRIANGLES);
 
-    for (const glm::vec3& vertex : vertices) {
-        glVertex3f(vertex.x, vertex.y, vertex.z);
-    }
+  for (const glm::vec3& vertex : vertices) {
+    glVertex3f(vertex.x, vertex.y, vertex.z);
+  }
 
-    glEnd();
+  glEnd();
 }
-
 
 std::optional<Model> loadModel(const std::string& filename) {
   Model model;
@@ -44,7 +44,8 @@ std::optional<Model> loadModel(const std::string& filename) {
     if (type == "v") {
       glm::vec3 vertex;
       iss >> vertex.x >> vertex.y >> vertex.z;
-      std::cout << "Loaded vertex: " << vertex.x << ", " << vertex.y << ", " << vertex.z << std::endl;
+      // std::cout << "Loaded vertex: " << vertex.x << ", " << vertex.y << ", "
+      // << vertex.z << std::endl;
       model.addVertex(vertex);
     }
   }

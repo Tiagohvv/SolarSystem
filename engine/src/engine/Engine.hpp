@@ -1,12 +1,16 @@
 #pragma once
 
+#include "scene/Group.hpp"
 #include "scene/Model.hpp"
 #include "window/Camera.hpp"
+#include "window/Settings.hpp"
 #include "window/Window.hpp"
 
 class Engine {
  public:
-  bool initialize();
+  bool initializeEmptyScene();
+  bool initializeFromFile(const std::string& filename);
+  bool initialize(DisplaySettings& settings);
   void run();
   void render();
   static void mouseCallback(GLFWwindow* window, double xpos, double ypos);
@@ -14,5 +18,6 @@ class Engine {
  private:
   Window window;
   Model model;
+  Group group;
   Camera camera;
 };

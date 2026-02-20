@@ -33,18 +33,19 @@ void Camera::processMouseMovement(double xpos, double ypos) {
 }
 
 void Camera::updateView() {
-  // vec3 front;
-  // front.x = cos(glm::radians(yaw)) * cos(glm::radians(pitch));
-  // front.y = sin(glm::radians(pitch));
-  // front.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));
+  vec3 front;
+  // update the vertical angle
+  float pitchRadians = glm::radians(pitch);
+  float yawRadians = glm::radians(yaw);
 
   // lookingAt = position + glm::normalize(front);
 }
 
 void Camera::update(double deltaTime) {
-    turntableAngle += deltaTime * 3.0f;
-    float radians = glm::radians(turntableAngle);
-    position.x = lookingAt.x + 4 * cos(45) * cos(radians);
-      position.y = lookingAt.y + 4 * sin(45);
-      position.z = lookingAt.z + 4 * cos(45) * sin(radians);
-  }
+  turntableAngle += deltaTime * 3.0f;
+  float radians = glm::radians(yaw);
+  float yaw = glm::radians(this->pitch);
+  position.x = lookingAt.x + 20 * cos(yaw) * cos(radians);
+  position.y = lookingAt.y + 20 * sin(yaw);
+  position.z = lookingAt.z + 20 * cos(yaw) * sin(radians);
+}

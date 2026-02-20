@@ -25,7 +25,7 @@ class Camera {
 
  public:
   Camera(float fov = 45.0f, float near = 0.001f, float far = 2000.0f,
-         vec3 position = vec3(5.0f, 5.0f, 5.0f),
+         vec3 position = vec3(8.0f, 8.0f, 8.0f),
          vec3 lookingAt = vec3(0.0f, 0.0f, 0.0f),
          vec3 up = vec3(0.0f, 1.0f, 0.0f))
       : fov(fov),

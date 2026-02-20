@@ -1,7 +1,8 @@
 #include "Window.hpp"
-#include <GLFW/glfw3.h>
-#include "Logger.hpp"
 
+#include <GLFW/glfw3.h>
+
+#include "Logger.hpp"
 #include "window/Settings.hpp"
 
 static debug::Logger logger;
@@ -10,7 +11,7 @@ int Window::framerate = 0;
 unsigned int Window::width = 0;
 unsigned int Window::height = 0;
 
-bool Window::initialize(DisplaySettings *settings, const char* title) {
+bool Window::initialize(DisplaySettings* settings, const char* title) {
   Window::width = settings->width;
   Window::height = settings->height;
 
@@ -20,15 +21,15 @@ bool Window::initialize(DisplaySettings *settings, const char* title) {
   }
 
   if (settings->fullscreen) {
-      GLFWmonitor *monitor = glfwGetPrimaryMonitor();
-      const GLFWvidmode* mode = glfwGetVideoMode(monitor);
-      settings->width = mode->width;
-      settings->height = mode->height;
-      Window::width = settings->width;
-      Window::height = settings->height;
-      glfwWindow = glfwCreateWindow(width, height, title, monitor, nullptr);
+    GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+    const GLFWvidmode* mode = glfwGetVideoMode(monitor);
+    settings->width = mode->width;
+    settings->height = mode->height;
+    Window::width = settings->width;
+    Window::height = settings->height;
+    glfwWindow = glfwCreateWindow(width, height, title, monitor, nullptr);
   } else {
-      glfwWindow = glfwCreateWindow(width, height, title, nullptr, nullptr);
+    glfwWindow = glfwCreateWindow(width, height, title, nullptr, nullptr);
   }
 
   if (glfwWindow == nullptr) {
