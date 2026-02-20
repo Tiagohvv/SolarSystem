@@ -15,6 +15,7 @@
     },
     "glew",
     "rapidcsv",
-    "stb"
+    "stb",
+    "glm"
   ]
 }
