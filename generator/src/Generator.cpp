@@ -35,15 +35,15 @@ std::vector<glm::vec3> generator::generatePlane(float length, int divisions) {
 
 std::vector<glm::vec3> generator::generateBox(float size, int divisions) {
   std::vector<glm::vec3> vertices;
-  float devisionsSize = size / divisions;
+  float divisionsSize = size / divisions;
   float halfSize = size / 2.0f;
 
   for (int y = 0; y < divisions; ++y) {
     for (int x = 0; x < divisions; ++x) {
-      float x0 = -halfSize + x * devisionsSize;
-      float y0 = -halfSize + y * devisionsSize;
-      float x1 = x0 + devisionsSize;
-      float y1 = y0 + devisionsSize;
+      float x0 = -halfSize + x * divisionsSize;
+      float y0 = -halfSize + y * divisionsSize;
+      float x1 = x0 + divisionsSize;
+      float y1 = y0 + divisionsSize;
 
       // Face frontal (+Z)
       vertices.push_back(glm::vec3(x0, y0, halfSize));
