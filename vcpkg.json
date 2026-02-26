@@ -1,5 +1,5 @@
 {
-  "name": "cg-solar-system",
+  "name": "cg-engine",
   "version": "1.0.0",
   "dependencies": [
     "glfw3",
@@ -13,6 +13,7 @@
         "docking-experimental"
       ]
     },
+    "tinyfiledialogs",
     "glew",
     "rapidcsv",
     "stb",

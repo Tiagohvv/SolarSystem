@@ -101,7 +101,20 @@ bool Engine::initializeFromFile(const std::string& filename) {
 
       camera.setUp(glm::vec3(x, y, z));
     }
+
+    if (cameraProjectionElement != nullptr) {
+      float fov, near, far;
+      cameraProjectionElement->QueryFloatAttribute("fov", &fov);
+      cameraProjectionElement->QueryFloatAttribute("near", &near);
+      cameraProjectionElement->QueryFloatAttribute("far", &far);
+
+      camera.setFov(fov);
+      camera.setNear(near);
+      camera.setFar(far);
+    }
   }
+
+  setupProjectionAndView();
 
   tinyxml2::XMLElement* rootGroupElement = root->FirstChildElement("group");
 
@@ -122,20 +135,14 @@ bool Engine::initialize(DisplaySettings& settings) {
   }
 
   glfwSetWindowUserPointer(window.getGlfwWindow(), this);
+  glfwSetFramebufferSizeCallback(window.getGlfwWindow(),
+                                 windowSizeUpdatedCallback);
   glfwSetCursorPosCallback(window.getGlfwWindow(), Engine::mouseCallback);
-  glfwSetInputMode(window.getGlfwWindow(), GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+  glfwSetKeyCallback(window.getGlfwWindow(), Engine::keyCallback);
 
-  glMatrixMode(GL_PROJECTION);
-  glLoadIdentity();
+  setupProjectionAndView();
 
-  float aspectRatio =
-      static_cast<float>(window.width) / static_cast<float>(window.height);
-
-  glViewport(0, 0, window.width, window.height);
-  gluPerspective(camera.getFov(), aspectRatio, camera.getNear(),
-                 camera.getFar());
-
-  glMatrixMode(GL_MODELVIEW);
+  ui.initialize(&window);
 
   return true;
 }
@@ -186,6 +193,8 @@ void renderSceneAxis() {
 }
 
 void Engine::render() {
+  ui.render();
+
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
   glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
@@ -195,9 +204,11 @@ void Engine::render() {
   glLoadIdentity();
 
   camera.render();
-  scene.render();
 
+  scene.render();
   renderSceneAxis();
+
+  ui.postRender();
 }
 
 void Engine::mouseCallback(GLFWwindow* window, double xpos, double ypos) {
@@ -213,3 +224,43 @@ void Engine::mouseCallback(GLFWwindow* window, double xpos, double ypos) {
 //   if (!engine) return;
 
 // }
+
+void Engine::keyCallback(GLFWwindow* window, int key, int scancode, int action,
+                         int mods) {
+  Engine* engine = static_cast<Engine*>(glfwGetWindowUserPointer(window));
+
+  if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
+    glfwSetWindowShouldClose(window, true);
+  }
+
+  if (key == GLFW_KEY_C && action == GLFW_PRESS) {
+    if (engine->camera.getMode() == CameraMode::STATIC) {
+      engine->camera.setMode(CameraMode::ROTATE);
+    } else {
+      engine->camera.setMode(CameraMode::STATIC);
+    }
+  }
+}
+
+void Engine::windowSizeUpdatedCallback(GLFWwindow* window, int width,
+                                       int height) {
+  Engine* engine = static_cast<Engine*>(glfwGetWindowUserPointer(window));
+
+  engine->getWindow()->setWindowSize(width, height);
+
+  engine->setupProjectionAndView();
+}
+
+void Engine::setupProjectionAndView() {
+  glMatrixMode(GL_PROJECTION);
+  glLoadIdentity();
+
+  float aspectRatio =
+      static_cast<float>(window.width) / static_cast<float>(window.height);
+
+  glViewport(0, 0, window.width, window.height);
+  gluPerspective(camera.getFov(), aspectRatio, camera.getNear(),
+                 camera.getFar());
+
+  glMatrixMode(GL_MODELVIEW);
+}

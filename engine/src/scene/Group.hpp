@@ -12,11 +12,12 @@ class Group {
   std::vector<Model> models;
 
  public:
-  Group(){};
+  Group() {};
   Group(tinyxml2::XMLElement* element);
   void render();
   void addChild(Group child) { children.push_back(child); }
   void addModel(Model model) { models.push_back(model); }
+  void clear();
 };
 
 Group initializeGroupFromXML(tinyxml2::XMLElement* element);

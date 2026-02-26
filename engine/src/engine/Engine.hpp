@@ -1,10 +1,9 @@
 #pragma once
 
-#include "scene/Group.hpp"
-#include "scene/Model.hpp"
 #include "scene/Scene.hpp"
 #include "window/Camera.hpp"
 #include "window/Settings.hpp"
+#include "window/UI.hpp"
 #include "window/Window.hpp"
 
 class Engine {
@@ -14,10 +13,17 @@ class Engine {
   bool initialize(DisplaySettings& settings);
   void run();
   void render();
+  void setupProjectionAndView();
+  Window* getWindow() { return &window; };
   static void mouseCallback(GLFWwindow* window, double xpos, double ypos);
+  static void keyCallback(GLFWwindow* window, int key, int scancode, int action,
+                          int mods);
+  static void windowSizeUpdatedCallback(GLFWwindow* window, int width,
+                                        int height);
 
  private:
   Window window;
+  UI ui;
   Scene scene;
   Camera camera;
 };

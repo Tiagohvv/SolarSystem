@@ -7,7 +7,7 @@
 
 static debug::Logger logger;
 GLFWwindow* Window::glfwWindow = nullptr;
-int Window::framerate = 0;
+int Window::framerate = -1;
 unsigned int Window::width = 0;
 unsigned int Window::height = 0;
 

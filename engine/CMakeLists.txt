@@ -14,6 +14,9 @@ target_link_libraries(cg-engine PRIVATE glfw)
 find_package(imgui CONFIG REQUIRED)
 target_link_libraries(cg-engine PUBLIC imgui::imgui)
 
+find_package(tinyfiledialogs CONFIG REQUIRED)
+target_link_libraries(cg-engine PRIVATE tinyfiledialogs::tinyfiledialogs)
+
 find_package(tinyxml2 CONFIG REQUIRED)
 target_link_libraries(cg-engine PRIVATE tinyxml2::tinyxml2)
 

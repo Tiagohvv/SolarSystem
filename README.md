@@ -26,11 +26,11 @@ Prerequisites:
 #### With no IDE
 
 ```bash
-$ cd cg-solar-system
+$ cd cg-engine
 $ cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=[path to vcpkg]/scripts/buildsystems/vcpkg.cmake
 $ cmake --build build
-$ .\build\engine\Debug\cg-solar-system.exe <scene> # For running the engine
-$ .\build\generator\Debug\cg-generator.exe <args> # For running the generator
+$ ./build/engine/cg-engine <scene> # For running the engine
+$ ./build/generator/cg-generator <args> # For running the generator
 ```
 
 You can find the `[path to vcpkg]` by running `vcpkg integrate install` and looking at the output.

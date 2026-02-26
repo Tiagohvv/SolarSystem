@@ -31,3 +31,8 @@ Group::Group(tinyxml2::XMLElement* element) {
     }
   }
 }
+
+void Group::clear() {
+  models.clear();
+  children.clear();
+}

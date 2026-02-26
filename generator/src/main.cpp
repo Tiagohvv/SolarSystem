@@ -8,12 +8,9 @@
 
 const std::string default_folder = "assets/models/";
 
-using glm::vec3;
-using std::vector;
-
 void usage() {
   std::cout << "Usage: generator <shape> <parameters>" << std::endl;
-  std::cout << "  plane <divisions> <length>" << std::endl;
+  std::cout << "  plane <length> <divisions>" << std::endl;
   std::cout << "  box <size> <divisions>" << std::endl;
   std::cout << "  sphere <radius> <slices> <stacks>" << std::endl;
   std::cout << "  cone <radius> <height> <slices> <stacks>" << std::endl;
@@ -22,14 +19,12 @@ void usage() {
             << std::endl;
 }
 
-std::vector<vec3> selectCommand(const char *args[]) {
-  std::vector<vec3> vertices;
+std::vector<glm::vec3> selectCommand(const char* args[]) {
+  std::vector<glm::vec3> vertices;
   if (strcmp(args[1], "plane") == 0) {
-    int divisions = atoi(args[2]);
-    std::cerr << "Usage: " << args[0] << " <figure> [parameters] <output_file>"
-              << std::endl;
-    float length = atof(args[3]);
-    vertices = generator::generatePlane(divisions, length);
+    float length = atof(args[2]);
+    int divisions = atoi(args[3]);
+    vertices = generator::generatePlane(length, divisions);
   } else if (strcmp(args[1], "box") == 0) {
     float size = atof(args[2]);
     int divisions = atoi(args[3]);
@@ -66,7 +61,7 @@ std::vector<vec3> selectCommand(const char *args[]) {
   return vertices;
 }
 
-void saveTo3DFile(std::string &filename, std::vector<vec3> &vertices) {
+void saveTo3DFile(std::string& filename, std::vector<glm::vec3>& vertices) {
   const std::string path = default_folder + filename;
   std::ofstream file(path);
 
@@ -76,7 +71,7 @@ void saveTo3DFile(std::string &filename, std::vector<vec3> &vertices) {
     return;
   }
 
-  for (const auto &vertex : vertices) {
+  for (const auto& vertex : vertices) {
     file << "v " << vertex.x << " " << vertex.y << " " << vertex.z << "\n";
   }
 
@@ -84,19 +79,16 @@ void saveTo3DFile(std::string &filename, std::vector<vec3> &vertices) {
   std::cout << "File saved: " << filename << std::endl;
 }
 
-int main(const int argc, const char *argv[]) {
+int main(const int argc, const char* argv[]) {
   if (argc < 2) {
     usage();
     return 1;
   }
 
-  // Get the output file name
   std::string outputFile = argv[argc - 1];
 
-  // Generate the vertices based on the selected command
-  std::vector<vec3> vertices = selectCommand(argv);
+  std::vector<glm::vec3> vertices = selectCommand(argv);
 
-  // Save the vertices to the .3d file
   saveTo3DFile(outputFile, vertices);
 
   return 0;

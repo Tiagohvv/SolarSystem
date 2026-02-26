@@ -5,16 +5,17 @@
 
 #include <glm/glm.hpp>
 
-using glm::vec3;
+enum class CameraMode { STATIC, ROTATE };
 
 class Camera {
  private:
   float fov = 60.0f;
   float near = 1.0f;
   float far = 1000.0f;
-  vec3 position = vec3(30.0f, -20.0f, 10.0f);
-  vec3 lookingAt = vec3(0.0f, 0.0f, 0.0f);
-  vec3 up = vec3(0.0f, 1.0f, 0.0f);
+  glm::vec3 position = glm::vec3(30.0f, -20.0f, 10.0f);
+  glm::vec3 lookingAt = glm::vec3(0.0f, 0.0f, 0.0f);
+  glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f);
+  CameraMode mode = CameraMode::STATIC;
   float turntableAngle = 0.0f;
   float turntableRadius = 5.0f;
   float yaw = -90.0f;
@@ -25,26 +26,31 @@ class Camera {
 
  public:
   Camera(float fov = 45.0f, float near = 0.001f, float far = 2000.0f,
-         vec3 position = vec3(8.0f, 8.0f, 8.0f),
-         vec3 lookingAt = vec3(0.0f, 0.0f, 0.0f),
-         vec3 up = vec3(0.0f, 1.0f, 0.0f))
+         glm::vec3 position = glm::vec3(8.0f, 8.0f, 8.0f),
+         glm::vec3 lookingAt = glm::vec3(0.0f, 0.0f, 0.0f),
+         glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f))
       : fov(fov),
         near(near),
         far(far),
         position(position),
         lookingAt(lookingAt),
         up(up) {}
-  void setPosition(vec3 position);
-  void setLookingAt(vec3 lookingAt);
-  void setUp(vec3 up);
+  void setPosition(glm::vec3 position);
+  void setLookingAt(glm::vec3 lookingAt);
+  void setUp(glm::vec3 up);
+  void setFov(float fov);
+  void setNear(float near);
+  void setFar(float far);
   void render();
   float getFov() { return fov; }
   float getNear() { return near; }
   float getFar() { return far; }
-  vec3 getPosition() { return position; }
-  vec3 getLookingAt() { return lookingAt; }
-  vec3 getUp() { return up; }
+  glm::vec3 getPosition() { return position; }
+  glm::vec3 getLookingAt() { return lookingAt; }
+  glm::vec3 getUp() { return up; }
   void processMouseMovement(double xpos, double ypos);
   void update(double deltaTime);
   void updateView();
+  void setMode(CameraMode newMode);
+  CameraMode getMode() { return mode; }
 };

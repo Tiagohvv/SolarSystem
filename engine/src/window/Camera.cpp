@@ -11,6 +11,12 @@ void Camera::setLookingAt(glm::vec3 lookingAt) { this->lookingAt = lookingAt; }
 
 void Camera::setUp(glm::vec3 up) { this->up = up; }
 
+void Camera::setFov(float fov) { this->fov = fov; }
+
+void Camera::setNear(float near) { this->near = near; }
+
+void Camera::setFar(float far) { this->far = far; }
+
 void Camera::processMouseMovement(double xpos, double ypos) {
   if (firstMouse) {
     lastX = xpos;
@@ -33,19 +39,38 @@ void Camera::processMouseMovement(double xpos, double ypos) {
 }
 
 void Camera::updateView() {
-  vec3 front;
-  // update the vertical angle
-  float pitchRadians = glm::radians(pitch);
-  float yawRadians = glm::radians(yaw);
-
-  // lookingAt = position + glm::normalize(front);
+  if (Camera::mode == CameraMode::ROTATE) {
+    float radians = glm::radians(yaw);
+    float pitchRadians = glm::radians(pitch);
+    position.x =
+        lookingAt.x + turntableRadius * cos(pitchRadians) * cos(radians);
+    position.y = lookingAt.y + turntableRadius * sin(pitchRadians);
+    position.z =
+        lookingAt.z + turntableRadius * cos(pitchRadians) * sin(radians);
+  }
 }
 
-void Camera::update(double deltaTime) {
-  turntableAngle += deltaTime * 3.0f;
-  float radians = glm::radians(yaw);
-  float yaw = glm::radians(this->pitch);
-  position.x = lookingAt.x + 20 * cos(yaw) * cos(radians);
-  position.y = lookingAt.y + 20 * sin(yaw);
-  position.z = lookingAt.z + 20 * cos(yaw) * sin(radians);
+void Camera::update(double deltaTime) {}
+
+void Camera::setMode(CameraMode newMode) {
+  if (newMode == CameraMode::ROTATE && mode != CameraMode::ROTATE) {
+    glm::vec3 offset = position - lookingAt;
+    turntableRadius = glm::length(offset);
+
+    if (turntableRadius > 0.0f) {
+      pitch = glm::degrees(asin(offset.y / turntableRadius));
+      yaw = glm::degrees(atan2(offset.z, offset.x));
+    }
+
+    firstMouse = true;
+  }
+
+  mode = newMode;
+
+  GLFWwindow* window = glfwGetCurrentContext();
+  if (mode == CameraMode::ROTATE) {
+    glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+  } else {
+    glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+  }
 }
