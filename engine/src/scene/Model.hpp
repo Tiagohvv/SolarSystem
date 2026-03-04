@@ -18,3 +18,4 @@ class Model {
 };
 
 std::optional<Model> loadModel(const std::string& filename);
+std::optional<Model> loadModelFromObj(const std::string& filename);

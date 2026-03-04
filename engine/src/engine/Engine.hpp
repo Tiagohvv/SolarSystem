@@ -20,6 +20,8 @@ class Engine {
                           int mods);
   static void windowSizeUpdatedCallback(GLFWwindow* window, int width,
                                         int height);
+  static void scrollCallback(GLFWwindow* window, double xoffset,
+                             double yoffset);
 
  private:
   Window window;

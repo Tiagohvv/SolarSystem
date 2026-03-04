@@ -138,6 +138,7 @@ bool Engine::initialize(DisplaySettings& settings) {
   glfwSetFramebufferSizeCallback(window.getGlfwWindow(),
                                  windowSizeUpdatedCallback);
   glfwSetCursorPosCallback(window.getGlfwWindow(), Engine::mouseCallback);
+  glfwSetScrollCallback(window.getGlfwWindow(), Engine::scrollCallback);
   glfwSetKeyCallback(window.getGlfwWindow(), Engine::keyCallback);
 
   setupProjectionAndView();
@@ -205,8 +206,9 @@ void Engine::render() {
 
   camera.render();
 
-  scene.render();
   renderSceneAxis();
+
+  scene.render();
 
   ui.postRender();
 }
@@ -218,12 +220,18 @@ void Engine::mouseCallback(GLFWwindow* window, double xpos, double ypos) {
   engine->camera.processMouseMovement(xpos, ypos);
 }
 
-// void Engine::scrollCallback(GLFWwindow* window, double xoffset, double
-// yoffset) {
-//   Engine* engine = static_cast<Engine*>(glfwGetWindowUserPointer(window));
-//   if (!engine) return;
+void Engine::scrollCallback(GLFWwindow* window, double xoffset,
+                            double yoffset) {
+  Engine* engine = static_cast<Engine*>(glfwGetWindowUserPointer(window));
+  if (!engine) return;
 
-// }
+  float newFov = engine->camera.getFov() - static_cast<float>(yoffset);
+  if (newFov < 1.0f) newFov = 1.0f;
+  if (newFov > 179.0f) newFov = 179.0f;
+  engine->camera.setFov(newFov);
+
+  engine->setupProjectionAndView();
+}
 
 void Engine::keyCallback(GLFWwindow* window, int key, int scancode, int action,
                          int mods) {
