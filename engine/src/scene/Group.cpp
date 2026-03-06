@@ -79,8 +79,9 @@ Group::Group(tinyxml2::XMLElement* element) {
       std::string filename = modelElement->Attribute("file");
       if (filename.size() >= 4 &&
           filename.substr(filename.size() - 4) == ".obj") {
-        std::optional<Model> loadedModel = loadModelFromObj(filename);
+        std::optional<Model> loadedModel = loadModel(filename);
         if (loadedModel.has_value()) {
+          loadedModel.value().uploadModeltoGPU();
           addModel(loadedModel.value());
         } else {
           logger.error("Failed to load model from file: " + filename + ".");
@@ -88,6 +89,7 @@ Group::Group(tinyxml2::XMLElement* element) {
       } else {
         std::optional<Model> loadedModel = loadModel(filename);
         if (loadedModel.has_value()) {
+          loadedModel.value().uploadModeltoGPU();
           addModel(loadedModel.value());
         } else {
           logger.error("Failed to load model from file: " + filename + ".");

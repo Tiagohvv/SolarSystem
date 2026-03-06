@@ -22,11 +22,18 @@ void UI::render() {
   ImGui_ImplGlfw_NewFrame();
   ImGui::NewFrame();
 
+  double now = ImGui::GetTime();
+  lastFpsUpdate = now - 1.0;
+  if (now - lastFpsUpdate >= 1.0) {
+    fps = io->Framerate;
+    lastFpsUpdate = now;
+  }
+
   ImGui::SetNextWindowPos(ImVec2(10, 40), ImGuiCond_Always);
   ImGui::Begin(
       "Performance", nullptr,
       ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_AlwaysAutoResize);
-  ImGui::Text("FPS: %.1f", io->Framerate);
+  ImGui::Text("FPS: %.f", fps);
   ImGui::End();
 
   ImGui::Render();

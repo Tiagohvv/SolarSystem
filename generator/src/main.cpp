@@ -19,8 +19,8 @@ void usage() {
             << std::endl;
 }
 
-std::vector<glm::vec3> selectCommand(const char* args[]) {
-  std::vector<glm::vec3> vertices;
+Model selectCommand(const char* args[]) {
+  Model vertices;
   if (strcmp(args[1], "plane") == 0) {
     float length = atof(args[2]);
     int divisions = atoi(args[3]);
@@ -33,7 +33,7 @@ std::vector<glm::vec3> selectCommand(const char* args[]) {
     float radius = atof(args[2]);
     int slices = atoi(args[3]);
     int stacks = atoi(args[4]);
-    vertices = generator::generateSpere(radius, slices, stacks);
+    vertices = generator::generateSphere(radius, slices, stacks);
   } else if (strcmp(args[1], "cone") == 0) {
     float radius = atof(args[2]);
     float height = atof(args[3]);
@@ -61,7 +61,7 @@ std::vector<glm::vec3> selectCommand(const char* args[]) {
   return vertices;
 }
 
-void saveTo3DFile(std::string& filename, std::vector<glm::vec3>& vertices) {
+void saveTo3DFile(std::string& filename, const Model& vertices) {
   const std::string path = default_folder + filename;
   std::ofstream file(path);
 
@@ -71,9 +71,17 @@ void saveTo3DFile(std::string& filename, std::vector<glm::vec3>& vertices) {
     return;
   }
 
-  for (const auto& vertex : vertices) {
+  for (const auto& vertex : vertices.vertexes) {
     file << "v " << vertex.x << " " << vertex.y << " " << vertex.z << "\n";
   }
+  for (size_t i = 0; i < vertices.indexes.size(); i += 3) {
+    // OBJ indices start at 1, not at 0
+    unsigned int i1 = vertices.indexes[i] + 1;
+    unsigned int i2 = vertices.indexes[i + 1] + 1;
+    unsigned int i3 = vertices.indexes[i + 2] + 1;
+    file << "f " << i1 << " " << i2 << " " << i3 << "\n";
+  }
+
 
   file.close();
   std::cout << "File saved: " << filename << std::endl;
@@ -87,7 +95,7 @@ int main(const int argc, const char* argv[]) {
 
   std::string outputFile = argv[argc - 1];
 
-  std::vector<glm::vec3> vertices = selectCommand(argv);
+   Model vertices = selectCommand(argv);
 
   saveTo3DFile(outputFile, vertices);
 

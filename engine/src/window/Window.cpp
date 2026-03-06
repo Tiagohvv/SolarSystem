@@ -1,6 +1,8 @@
+#include <GL/glew.h>
+
 #include "Window.hpp"
 
-#include <GLFW/glfw3.h>
+#include <string>
 
 #include "Logger.hpp"
 #include "window/Settings.hpp"
@@ -39,6 +41,15 @@ bool Window::initialize(DisplaySettings* settings, const char* title) {
   }
 
   glfwMakeContextCurrent(glfwWindow);
+
+  GLenum glewErr = glewInit();
+  if (glewErr != GLEW_OK) {
+    logger.error(std::string("Failed to initialize GLEW: ") +
+                 reinterpret_cast<const char*>(glewGetErrorString(glewErr)));
+    glfwDestroyWindow(glfwWindow);
+    glfwTerminate();
+    return false;
+  }
 
   return true;
 }
