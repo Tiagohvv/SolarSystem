@@ -29,16 +29,15 @@ void Model::render() {
 }
 
 void Model::uploadModeltoGPU() {
-
   glGenBuffers(1, &vertexBuffer);
   glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer);
-  glBufferData(GL_ARRAY_BUFFER, vertexes.size() * sizeof(glm::vec3), vertexes.data(),GL_STATIC_DRAW);
-
+  glBufferData(GL_ARRAY_BUFFER, vertexes.size() * sizeof(glm::vec3),
+               vertexes.data(), GL_STATIC_DRAW);
 
   glGenBuffers(1, &indexBuffer);
   glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indexBuffer);
-  glBufferData(GL_ELEMENT_ARRAY_BUFFER, indexes.size() * sizeof(uint32_t),indexes.data(), GL_STATIC_DRAW);
-
+  glBufferData(GL_ELEMENT_ARRAY_BUFFER, indexes.size() * sizeof(uint32_t),
+               indexes.data(), GL_STATIC_DRAW);
 }
 
 size_t parseFirstIndex(std::string_view string) {
@@ -47,7 +46,6 @@ size_t parseFirstIndex(std::string_view string) {
   }
   return std::stoi(std::string(string));
 }
-
 
 std::optional<Model> loadModel(const std::string& filename) {
   Model model;
@@ -68,8 +66,7 @@ std::optional<Model> loadModel(const std::string& filename) {
       glm::vec3 vertex;
       iss >> vertex.x >> vertex.y >> vertex.z;
       model.addVertex(vertex);
-    }
-    else if (type == "f") {
+    } else if (type == "f") {
       uint32_t index;
       std::string vertex1, vertex2, vertex3;
       iss >> vertex1 >> vertex2 >> vertex3;
@@ -81,7 +78,6 @@ std::optional<Model> loadModel(const std::string& filename) {
       model.addIndex(i1);
       model.addIndex(i2);
       model.addIndex(i3);
-
     }
   }
 

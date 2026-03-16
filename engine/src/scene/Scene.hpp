@@ -9,5 +9,6 @@ struct Scene {
  public:
   void render();
   void setRoot(Group root) { this->root = root; }
+  Group* getRoot() { return &root; }
   void clear();
 };

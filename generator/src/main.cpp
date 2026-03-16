@@ -82,7 +82,6 @@ void saveTo3DFile(std::string& filename, const Model& vertices) {
     file << "f " << i1 << " " << i2 << " " << i3 << "\n";
   }
 
-
   file.close();
   std::cout << "File saved: " << filename << std::endl;
 }
@@ -95,7 +94,7 @@ int main(const int argc, const char* argv[]) {
 
   std::string outputFile = argv[argc - 1];
 
-   Model vertices = selectCommand(argv);
+  Model vertices = selectCommand(argv);
 
   saveTo3DFile(outputFile, vertices);
 

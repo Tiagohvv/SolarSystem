@@ -225,12 +225,7 @@ void Engine::scrollCallback(GLFWwindow* window, double xoffset,
   Engine* engine = static_cast<Engine*>(glfwGetWindowUserPointer(window));
   if (!engine) return;
 
-  float newFov = engine->camera.getFov() - static_cast<float>(yoffset);
-  if (newFov < 1.0f) newFov = 1.0f;
-  if (newFov > 179.0f) newFov = 179.0f;
-  engine->camera.setFov(newFov);
-
-  engine->setupProjectionAndView();
+  engine->camera.processScroll(yoffset);
 }
 
 void Engine::keyCallback(GLFWwindow* window, int key, int scancode, int action,

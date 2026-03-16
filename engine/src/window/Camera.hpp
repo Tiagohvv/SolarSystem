@@ -49,6 +49,7 @@ class Camera {
   glm::vec3 getLookingAt() { return lookingAt; }
   glm::vec3 getUp() { return up; }
   void processMouseMovement(double xpos, double ypos);
+  void processScroll(double yoffset);
   void update(double deltaTime);
   void updateView();
   void setMode(CameraMode newMode);

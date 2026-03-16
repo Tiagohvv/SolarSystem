@@ -15,6 +15,7 @@ class Engine {
   void render();
   void setupProjectionAndView();
   Window* getWindow() { return &window; };
+  Scene* getScene() { return &scene; };
   static void mouseCallback(GLFWwindow* window, double xpos, double ypos);
   static void keyCallback(GLFWwindow* window, int key, int scancode, int action,
                           int mods);

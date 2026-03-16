@@ -25,12 +25,10 @@ Model generator::generatePlane(float length, int divisions) {
       glm::vec3 v3(x1, 0.0f, z0);
       glm::vec3 v4(x0, 0.0f, z1);
 
-
       vertices.vertexes.push_back(v1);
       vertices.vertexes.push_back(v2);
       vertices.vertexes.push_back(v3);
       vertices.vertexes.push_back(v4);
-
 
       vertices.indexes.push_back(vertices.vertexes.size() - 4);
       vertices.indexes.push_back(vertices.vertexes.size() - 2);
@@ -39,9 +37,6 @@ Model generator::generatePlane(float length, int divisions) {
       vertices.indexes.push_back(vertices.vertexes.size() - 4);
       vertices.indexes.push_back(vertices.vertexes.size() - 1);
       vertices.indexes.push_back(vertices.vertexes.size() - 2);
-
-
-
     }
   }
 
@@ -60,7 +55,6 @@ Model generator::generateBox(float size, int divisions) {
       float x1 = x0 + divisionsSize;
       float y1 = y0 + divisionsSize;
 
-
       // Face frontal (+Z)
       glm::vec3 v1(x0, y0, halfSize);
       glm::vec3 v2(x1, y0, halfSize);
@@ -71,7 +65,6 @@ Model generator::generateBox(float size, int divisions) {
       vertices.vertexes.push_back(v2);
       vertices.vertexes.push_back(v3);
       vertices.vertexes.push_back(v4);
-
 
       vertices.indexes.push_back(vertices.vertexes.size() - 4);
       vertices.indexes.push_back(vertices.vertexes.size() - 3);
@@ -91,7 +84,6 @@ Model generator::generateBox(float size, int divisions) {
       vertices.vertexes.push_back(v7);
       vertices.vertexes.push_back(v8);
 
-
       vertices.indexes.push_back(vertices.vertexes.size() - 4);
       vertices.indexes.push_back(vertices.vertexes.size() - 3);
       vertices.indexes.push_back(vertices.vertexes.size() - 2);
@@ -105,12 +97,10 @@ Model generator::generateBox(float size, int divisions) {
       glm::vec3 v11(x1, -halfSize, y1);
       glm::vec3 v12(x0, -halfSize, y1);
 
-
       vertices.vertexes.push_back(v9);
       vertices.vertexes.push_back(v10);
       vertices.vertexes.push_back(v11);
       vertices.vertexes.push_back(v12);
-
 
       vertices.indexes.push_back(vertices.vertexes.size() - 4);
       vertices.indexes.push_back(vertices.vertexes.size() - 3);
@@ -149,7 +139,6 @@ Model generator::generateBox(float size, int divisions) {
       vertices.vertexes.push_back(v19);
       vertices.vertexes.push_back(v20);
 
-
       vertices.indexes.push_back(vertices.vertexes.size() - 4);
       vertices.indexes.push_back(vertices.vertexes.size() - 3);
       vertices.indexes.push_back(vertices.vertexes.size() - 2);
@@ -175,14 +164,12 @@ Model generator::generateBox(float size, int divisions) {
       vertices.indexes.push_back(vertices.vertexes.size() - 2);
       vertices.indexes.push_back(vertices.vertexes.size() - 1);
       vertices.indexes.push_back(vertices.vertexes.size() - 3);
-
     }
   }
   return vertices;
 }
 
-Model generator::generateSphere(float radius, int slices,
-                                                int stacks) {
+Model generator::generateSphere(float radius, int slices, int stacks) {
   Model vertices;
 
   for (int i = 0; i < stacks; ++i) {
@@ -230,15 +217,14 @@ Model generator::generateSphere(float radius, int slices,
       vertices.indexes.push_back(vertices.vertexes.size() - 3);
       vertices.indexes.push_back(vertices.vertexes.size() - 2);
       vertices.indexes.push_back(vertices.vertexes.size() - 1);
-
     }
   }
 
   return vertices;
 }
 
-Model generator::generateCone(float radius, float height,
-                                               int slices, int stacks) {
+Model generator::generateCone(float radius, float height, int slices,
+                              int stacks) {
   Model vertices;
 
   // Base do cone
@@ -308,8 +294,8 @@ Model generator::generateCone(float radius, float height,
   return vertices;
 }
 
-Model generator::generateCylinder(float radius, float height,
-                                                   int slices, int stacks) {
+Model generator::generateCylinder(float radius, float height, int slices,
+                                  int stacks) {
   Model vertices;
 
   // Base do cilindro
@@ -388,16 +374,14 @@ Model generator::generateCylinder(float radius, float height,
       vertices.indexes.push_back(vertices.vertexes.size() - 3);
       vertices.indexes.push_back(vertices.vertexes.size() - 2);
       vertices.indexes.push_back(vertices.vertexes.size() - 1);
-
     }
   }
 
   return vertices;
 }
 
-Model generator::generateTorus(float innerRadius,
-                                                float outerRadius, int slices,
-                                                int stacks) {
+Model generator::generateTorus(float innerRadius, float outerRadius, int slices,
+                               int stacks) {
   Model vertices;
 
   float tubeRadius = (outerRadius - innerRadius) / 2.0f;
@@ -433,7 +417,6 @@ Model generator::generateTorus(float innerRadius,
       vertices.indexes.push_back(vertices.vertexes.size() - 3);
       vertices.indexes.push_back(vertices.vertexes.size() - 1);
       vertices.indexes.push_back(vertices.vertexes.size() - 2);
-
     }
   }
 

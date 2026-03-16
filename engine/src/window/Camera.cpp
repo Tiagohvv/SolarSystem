@@ -38,6 +38,14 @@ void Camera::processMouseMovement(double xpos, double ypos) {
   updateView();
 }
 
+void Camera::processScroll(double yoffset) {
+  if (mode == CameraMode::ROTATE) {
+    turntableRadius -= static_cast<float>(yoffset);
+    if (turntableRadius < 1.0f) turntableRadius = 1.0f;
+    updateView();
+  }
+}
+
 void Camera::updateView() {
   if (Camera::mode == CameraMode::ROTATE) {
     float radians = glm::radians(yaw);

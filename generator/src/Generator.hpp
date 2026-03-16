@@ -2,21 +2,17 @@
 #include <glm/glm.hpp>
 #include <vector>
 
-
 struct Model {
   std::vector<glm::vec3> vertexes;
   std::vector<unsigned int> indexes;
 };
 
-
 namespace generator {
 Model generatePlane(float length, int divisions);
 Model generateBox(float size, int divisions);
 Model generateSphere(float radius, int slices, int stacks);
-Model generateCone(float radius, float height, int slices,
-                                    int stacks);
-Model generateCylinder(float radius, float height, int slices,
-                                        int stacks);
-Model generateTorus(float outerRadius, float innerRadius,
-                                     int slices, int stacks);
+Model generateCone(float radius, float height, int slices, int stacks);
+Model generateCylinder(float radius, float height, int slices, int stacks);
+Model generateTorus(float outerRadius, float innerRadius, int slices,
+                    int stacks);
 }  // namespace generator

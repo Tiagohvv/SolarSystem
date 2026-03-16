@@ -2,14 +2,15 @@
 
 #include <tinyfiledialogs/tinyfiledialogs.h>
 
+#include "engine/Engine.hpp"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
+#include "scene/Scene.hpp"
 
 void UI::initialize(Window* window) {
   IMGUI_CHECKVERSION();
   ImGui::CreateContext();
   this->io = &ImGui::GetIO();
-  (void)io;
   ImGui::StyleColorsDark();
   ImGui_ImplGlfw_InitForOpenGL(window->getGlfwWindow(), true);
   ImGui_ImplOpenGL3_Init("#version 130");
@@ -36,7 +37,72 @@ void UI::render() {
   ImGui::Text("FPS: %.f", fps);
   ImGui::End();
 
+  ImGui::Begin("Inspector");
+  Engine* engine =
+      static_cast<Engine*>(glfwGetWindowUserPointer(window->getGlfwWindow()));
+  if (engine) {
+    Scene* scene = engine->getScene();
+    if (scene) {
+      DrawGroupTree(*scene->getRoot(), "World", NodeType::WORLD);
+    }
+  }
+  ImGui::End();
+
   ImGui::Render();
+}
+
+bool SceneTreeNode(const char* label, NodeType type, bool hasChildren,
+                   bool startOpen) {
+  const char* icon;
+  switch (type) {
+    case NodeType::WORLD:
+      icon = "[W]";
+      break;
+    case NodeType::CAMERA:
+      icon = "[C]";
+      break;
+    case NodeType::GROUP:
+      icon = "[G]";
+      break;
+    case NodeType::MODEL:
+      icon = "[M]";
+      break;
+    default:
+      icon = "[ ]";
+      break;
+  }
+
+  ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_SpanAvailWidth;
+  if (!hasChildren)
+    flags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen;
+  if (startOpen) flags |= ImGuiTreeNodeFlags_DefaultOpen;
+
+  std::string fullLabel = std::string(icon) + " " + label;
+  bool open = ImGui::TreeNodeEx(fullLabel.c_str(), flags);
+
+  return hasChildren && open;
+}
+
+void DrawGroupTree(const Group& group, const std::string& name, NodeType type) {
+  if (SceneTreeNode(name.c_str(), type, true, type == NodeType::WORLD)) {
+    if (type == NodeType::WORLD) {
+      SceneTreeNode("Camera", NodeType::CAMERA, false, false);
+    }
+
+    int i = 0;
+    for (const auto& child : group.getChildren()) {
+      ImGui::PushID(i++);
+      DrawGroupTree(child, "Group", NodeType::GROUP);
+      ImGui::PopID();
+    }
+
+    for (const auto& model : group.getModels()) {
+      ImGui::PushID(i++);
+      SceneTreeNode(model.getName().c_str(), NodeType::MODEL, false, false);
+      ImGui::PopID();
+    }
+    ImGui::TreePop();
+  }
 }
 
 void UI::postRender() {
