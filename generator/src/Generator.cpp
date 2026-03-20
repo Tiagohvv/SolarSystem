@@ -8,6 +8,17 @@
 
 #include <glm/glm.hpp>
 
+
+int addVertex(std::vector<glm::vec3>& vertices, const glm::vec3& v) {
+    for (size_t i = 0; i < vertices.size(); i++) {
+        if (vertices[i] == v) {
+            return i; 
+        }
+    }
+    vertices.push_back(v);
+    return vertices.size() - 1; 
+}
+
 Model generator::generatePlane(float length, int divisions) {
   Model vertices;
   float divisionLength = length / divisions;
@@ -20,23 +31,25 @@ Model generator::generatePlane(float length, int divisions) {
       float x1 = x0 + divisionLength;
       float z1 = z0 + divisionLength;
 
-      glm::vec3 v1(x0, 0.0f, z0);
-      glm::vec3 v2(x1, 0.0f, z1);
-      glm::vec3 v3(x1, 0.0f, z0);
-      glm::vec3 v4(x0, 0.0f, z1);
+      glm::vec3 v1(x0, 0.0f, z0); 
+      glm::vec3 v2(x1, 0.0f, z1); 
+      glm::vec3 v3(x1, 0.0f, z0); 
+      glm::vec3 v4(x0, 0.0f, z1); 
 
-      vertices.vertexes.push_back(v1);
-      vertices.vertexes.push_back(v2);
-      vertices.vertexes.push_back(v3);
-      vertices.vertexes.push_back(v4);
+      int indice1 = addVertex(vertices.vertexes, v1);
+      int indice2 = addVertex(vertices.vertexes, v2);
+      int indice3 = addVertex(vertices.vertexes, v3);
+      int indice4 = addVertex(vertices.vertexes, v4);
 
-      vertices.indexes.push_back(vertices.vertexes.size() - 4);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
+      vertices.indexes.push_back(indice1);
+      vertices.indexes.push_back(indice4);
+      vertices.indexes.push_back(indice2);
 
-      vertices.indexes.push_back(vertices.vertexes.size() - 4);
-      vertices.indexes.push_back(vertices.vertexes.size() - 1);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
+      vertices.indexes.push_back(indice1);
+      vertices.indexes.push_back(indice2);
+      vertices.indexes.push_back(indice3);
+
+  
     }
   }
 
@@ -61,17 +74,17 @@ Model generator::generateBox(float size, int divisions) {
       glm::vec3 v3(x0, y1, halfSize);
       glm::vec3 v4(x1, y1, halfSize);
 
-      vertices.vertexes.push_back(v1);
-      vertices.vertexes.push_back(v2);
-      vertices.vertexes.push_back(v3);
-      vertices.vertexes.push_back(v4);
+      int indice1 = addVertex(vertices.vertexes, v1);
+      int indice2 = addVertex(vertices.vertexes, v2);
+      int indice3 = addVertex(vertices.vertexes, v3);
+      int indice4 = addVertex(vertices.vertexes, v4);
 
-      vertices.indexes.push_back(vertices.vertexes.size() - 4);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 1);
+      vertices.indexes.push_back(indice1);
+      vertices.indexes.push_back(indice2);
+      vertices.indexes.push_back(indice3);
+      vertices.indexes.push_back(indice3);
+      vertices.indexes.push_back(indice2);
+      vertices.indexes.push_back(indice4);
 
       // Face traseira (-Z)
       glm::vec3 v5(x0, y0, -halfSize);
@@ -79,17 +92,17 @@ Model generator::generateBox(float size, int divisions) {
       glm::vec3 v7(x1, y0, -halfSize);
       glm::vec3 v8(x1, y1, -halfSize);
 
-      vertices.vertexes.push_back(v5);
-      vertices.vertexes.push_back(v6);
-      vertices.vertexes.push_back(v7);
-      vertices.vertexes.push_back(v8);
+      int indice5 = addVertex(vertices.vertexes, v5);
+      int indice6 = addVertex(vertices.vertexes, v6);
+      int indice7 = addVertex(vertices.vertexes, v7);
+      int indice8 = addVertex(vertices.vertexes, v8);
 
-      vertices.indexes.push_back(vertices.vertexes.size() - 4);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 1);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
+      vertices.indexes.push_back(indice5);
+      vertices.indexes.push_back(indice6);
+      vertices.indexes.push_back(indice7);
+      vertices.indexes.push_back(indice6);
+      vertices.indexes.push_back(indice8);
+      vertices.indexes.push_back(indice7);
 
       // Face inferior (-Y)
       glm::vec3 v9(x0, -halfSize, y0);
@@ -97,17 +110,18 @@ Model generator::generateBox(float size, int divisions) {
       glm::vec3 v11(x1, -halfSize, y1);
       glm::vec3 v12(x0, -halfSize, y1);
 
-      vertices.vertexes.push_back(v9);
-      vertices.vertexes.push_back(v10);
-      vertices.vertexes.push_back(v11);
-      vertices.vertexes.push_back(v12);
+      int indice9 = addVertex(vertices.vertexes, v9);
+      int indice10 = addVertex(vertices.vertexes, v10);
+      int indice11 = addVertex(vertices.vertexes, v11);
+      int indice12 = addVertex(vertices.vertexes, v12);
 
-      vertices.indexes.push_back(vertices.vertexes.size() - 4);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 4);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 1);
+
+      vertices.indexes.push_back(indice9);
+      vertices.indexes.push_back(indice10);
+      vertices.indexes.push_back(indice11);
+      vertices.indexes.push_back(indice9);
+      vertices.indexes.push_back(indice11);
+      vertices.indexes.push_back(indice12);
 
       // Face superior (+Y)
       glm::vec3 v13(x0, halfSize, y0);
@@ -115,17 +129,17 @@ Model generator::generateBox(float size, int divisions) {
       glm::vec3 v15(x0, halfSize, y1);
       glm::vec3 v16(x1, halfSize, y1);
 
-      vertices.vertexes.push_back(v13);
-      vertices.vertexes.push_back(v14);
-      vertices.vertexes.push_back(v15);
-      vertices.vertexes.push_back(v16);
+      int indice13 = addVertex(vertices.vertexes, v13);
+      int indice14 = addVertex(vertices.vertexes, v14);
+      int indice15 = addVertex(vertices.vertexes, v15);
+      int indice16 = addVertex(vertices.vertexes, v16);
 
-      vertices.indexes.push_back(vertices.vertexes.size() - 4);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 1);
+      vertices.indexes.push_back(indice13);
+      vertices.indexes.push_back(indice15);
+      vertices.indexes.push_back(indice14);
+      vertices.indexes.push_back(indice14);
+      vertices.indexes.push_back(indice15);
+      vertices.indexes.push_back(indice16);
 
       // Face esquerda (-X)
 
@@ -134,17 +148,17 @@ Model generator::generateBox(float size, int divisions) {
       glm::vec3 v19(-halfSize, y1, x0);
       glm::vec3 v20(-halfSize, y1, x1);
 
-      vertices.vertexes.push_back(v17);
-      vertices.vertexes.push_back(v18);
-      vertices.vertexes.push_back(v19);
-      vertices.vertexes.push_back(v20);
+      int indice17 = addVertex(vertices.vertexes, v17);
+      int indice18 = addVertex(vertices.vertexes, v18);
+      int indice19 = addVertex(vertices.vertexes, v19);
+      int indice20 = addVertex(vertices.vertexes, v20);
 
-      vertices.indexes.push_back(vertices.vertexes.size() - 4);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 1);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
+      vertices.indexes.push_back(indice17);
+      vertices.indexes.push_back(indice18);
+      vertices.indexes.push_back(indice19);
+      vertices.indexes.push_back(indice18);
+      vertices.indexes.push_back(indice20);
+      vertices.indexes.push_back(indice19);
 
       // Face direita (+X)
 
@@ -153,17 +167,17 @@ Model generator::generateBox(float size, int divisions) {
       glm::vec3 v23(halfSize, y1, x0);
       glm::vec3 v24(halfSize, y1, x1);
 
-      vertices.vertexes.push_back(v21);
-      vertices.vertexes.push_back(v22);
-      vertices.vertexes.push_back(v23);
-      vertices.vertexes.push_back(v24);
+      int indice21 = addVertex(vertices.vertexes, v21);
+      int indice22 = addVertex(vertices.vertexes, v22);
+      int indice23 = addVertex(vertices.vertexes, v23);
+      int indice24 = addVertex(vertices.vertexes, v24);
 
-      vertices.indexes.push_back(vertices.vertexes.size() - 4);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 1);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
+      vertices.indexes.push_back(indice21);
+      vertices.indexes.push_back(indice23);
+      vertices.indexes.push_back(indice22);
+      vertices.indexes.push_back(indice23);
+      vertices.indexes.push_back(indice24);
+      vertices.indexes.push_back(indice22);
     }
   }
   return vertices;
@@ -206,17 +220,17 @@ Model generator::generateSphere(float radius, int slices, int stacks) {
       glm::vec3 v3(x3, y3, z2);
       glm::vec3 v4(x4, y4, z2);
 
-      vertices.vertexes.push_back(v1);
-      vertices.vertexes.push_back(v2);
-      vertices.vertexes.push_back(v3);
-      vertices.vertexes.push_back(v4);
+      int indice1 = addVertex(vertices.vertexes, v1);
+      int indice2 = addVertex(vertices.vertexes, v2);
+      int indice3 = addVertex(vertices.vertexes, v3);
+      int indice4 = addVertex(vertices.vertexes, v4);
 
-      vertices.indexes.push_back(vertices.vertexes.size() - 4);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 1);
+      vertices.indexes.push_back(indice1);
+      vertices.indexes.push_back(indice3);
+      vertices.indexes.push_back(indice2);
+      vertices.indexes.push_back(indice2);
+      vertices.indexes.push_back(indice3);
+      vertices.indexes.push_back(indice4);
     }
   }
 
@@ -241,14 +255,13 @@ Model generator::generateCone(float radius, float height, int slices,
     glm::vec3 v2(x1, 0.0f, z1);
     glm::vec3 v3(x2, 0.0f, z2);
 
-    vertices.vertexes.push_back(v1);
+    int indice1 = addVertex(vertices.vertexes, v1);
+    int indice2 = addVertex(vertices.vertexes, v2);
+    int indice3 = addVertex(vertices.vertexes, v3);
 
-    vertices.vertexes.push_back(v2);
-    vertices.vertexes.push_back(v3);
-
-    vertices.indexes.push_back(vertices.vertexes.size() - 3);
-    vertices.indexes.push_back(vertices.vertexes.size() - 2);
-    vertices.indexes.push_back(vertices.vertexes.size() - 1);
+    vertices.indexes.push_back(indice1);
+    vertices.indexes.push_back(indice2);
+    vertices.indexes.push_back(indice3);
   }
 
   // Superfície lateral
@@ -277,17 +290,17 @@ Model generator::generateCone(float radius, float height, int slices,
       glm::vec3 v6(x3, stackHeight2, z3);
       glm::vec3 v7(x4, stackHeight2, z4);
 
-      vertices.vertexes.push_back(v4);
-      vertices.vertexes.push_back(v5);
-      vertices.vertexes.push_back(v6);
-      vertices.vertexes.push_back(v7);
+      int indice4 = addVertex(vertices.vertexes, v4);
+      int indice5 = addVertex(vertices.vertexes, v5);
+      int indice6 = addVertex(vertices.vertexes, v6);
+      int indice7 = addVertex(vertices.vertexes, v7);
 
-      vertices.indexes.push_back(vertices.vertexes.size() - 4);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 1);
+      vertices.indexes.push_back(indice4);
+      vertices.indexes.push_back(indice6);
+      vertices.indexes.push_back(indice5);
+      vertices.indexes.push_back(indice5);
+      vertices.indexes.push_back(indice6);
+      vertices.indexes.push_back(indice7);
     }
   }
 
@@ -312,13 +325,13 @@ Model generator::generateCylinder(float radius, float height, int slices,
     glm::vec3 v2(x1, 0.0f, z1);
     glm::vec3 v3(x2, 0.0f, z2);
 
-    vertices.vertexes.push_back(v1);
-    vertices.vertexes.push_back(v2);
-    vertices.vertexes.push_back(v3);
+    int indice1 = addVertex(vertices.vertexes, v1);
+    int indice2 = addVertex(vertices.vertexes, v2);
+    int indice3 = addVertex(vertices.vertexes, v3);
 
-    vertices.indexes.push_back(vertices.vertexes.size() - 3);
-    vertices.indexes.push_back(vertices.vertexes.size() - 2);
-    vertices.indexes.push_back(vertices.vertexes.size() - 1);
+    vertices.indexes.push_back(indice1);
+    vertices.indexes.push_back(indice2);
+    vertices.indexes.push_back(indice3);
   }
 
   // Topo do cilindro
@@ -335,13 +348,13 @@ Model generator::generateCylinder(float radius, float height, int slices,
     glm::vec3 v5(x1, height, z1);
     glm::vec3 v6(x2, height, z2);
 
-    vertices.vertexes.push_back(v4);
-    vertices.vertexes.push_back(v5);
-    vertices.vertexes.push_back(v6);
+    int indice4 = addVertex(vertices.vertexes, v4);
+    int indice5 = addVertex(vertices.vertexes, v5);
+    int indice6 = addVertex(vertices.vertexes, v6);
 
-    vertices.indexes.push_back(vertices.vertexes.size() - 3);
-    vertices.indexes.push_back(vertices.vertexes.size() - 2);
-    vertices.indexes.push_back(vertices.vertexes.size() - 1);
+    vertices.indexes.push_back(indice6);
+    vertices.indexes.push_back(indice5);
+    vertices.indexes.push_back(indice4);
   }
 
   // Superfície lateral
@@ -363,17 +376,17 @@ Model generator::generateCylinder(float radius, float height, int slices,
       glm::vec3 v9(x1, stackHeight2, z1);
       glm::vec3 v10(x2, stackHeight2, z2);
 
-      vertices.vertexes.push_back(v7);
-      vertices.vertexes.push_back(v8);
-      vertices.vertexes.push_back(v9);
-      vertices.vertexes.push_back(v10);
+      int indice7 = addVertex(vertices.vertexes, v7);
+      int indice8 = addVertex(vertices.vertexes, v8);
+      int indice9 = addVertex(vertices.vertexes, v9);
+      int indice10 = addVertex(vertices.vertexes, v10);
 
-      vertices.indexes.push_back(vertices.vertexes.size() - 4);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
-      vertices.indexes.push_back(vertices.vertexes.size() - 1);
+      vertices.indexes.push_back(indice7);
+      vertices.indexes.push_back(indice9);
+      vertices.indexes.push_back(indice8);
+      vertices.indexes.push_back(indice8);
+      vertices.indexes.push_back(indice9);
+      vertices.indexes.push_back(indice10);
     }
   }
 
@@ -405,18 +418,18 @@ Model generator::generateTorus(float innerRadius, float outerRadius, int slices,
       glm::vec3 p3 = torusPoint(stackAngle1, sliceAngle2);
       glm::vec3 p4 = torusPoint(stackAngle2, sliceAngle2);
 
-      vertices.vertexes.push_back(p1);
-      vertices.vertexes.push_back(p2);
-      vertices.vertexes.push_back(p3);
-      vertices.vertexes.push_back(p4);
+      int indice1 = addVertex(vertices.vertexes, p1);
+      int indice2 = addVertex(vertices.vertexes, p2);
+      int indice3 = addVertex(vertices.vertexes, p3);
+      int indice4 = addVertex(vertices.vertexes, p4);
 
-      vertices.indexes.push_back(vertices.vertexes.size() - 4);
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
+      vertices.indexes.push_back(indice1);
+      vertices.indexes.push_back(indice2);
+      vertices.indexes.push_back(indice3);
 
-      vertices.indexes.push_back(vertices.vertexes.size() - 3);
-      vertices.indexes.push_back(vertices.vertexes.size() - 1);
-      vertices.indexes.push_back(vertices.vertexes.size() - 2);
+      vertices.indexes.push_back(indice2);
+      vertices.indexes.push_back(indice4);
+      vertices.indexes.push_back(indice3);
     }
   }
 
