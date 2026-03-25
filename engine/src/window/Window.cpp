@@ -1,6 +1,7 @@
+#include <GL/glew.h>
+
 #include "Window.hpp"
 
-#include <GL/glew.h>
 
 #include <string>
 

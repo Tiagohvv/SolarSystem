@@ -1,7 +1,7 @@
 #include "Model.hpp"
 
-#include <GL/gl.h>
 #include <GL/glew.h>
+#include <GL/gl.h>
 
 #include <fstream>
 #include <glm/fwd.hpp>
