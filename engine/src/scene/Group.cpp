@@ -91,32 +91,23 @@ Group::Group(tinyxml2::XMLElement* element) {
         modelsElement->FirstChildElement("model");
     while (modelElement != nullptr) {
       std::string filename = modelElement->Attribute("file");
-      if (filename.size() >= 4 &&
-          filename.substr(filename.size() - 4) == ".obj") {
-        std::optional<Model> loadedModel = loadModel(filename);
+
+      std::optional<std::filesystem::path> filePathOpt =
+          Utils::findFileInAssets(filename);
+
+      if (!filePathOpt.has_value()) {
+        logger.error("Failed to find model file: " + filename + " in assets.");
+      } else {
+        std::optional<Model> loadedModel =
+            loadModel(filename, filePathOpt.value());
         if (loadedModel.has_value()) {
           loadedModel.value().uploadModeltoGPU();
           addModel(loadedModel.value());
         } else {
           logger.error("Failed to load model from file: " + filename + ".");
         }
-      } else {
-        std::optional<std::filesystem::path> filePathOpt =
-            Utils::findFileInAssets(filename);
-
-        if (!filePathOpt.has_value()) {
-          logger.error("Failed to find model file: " + filename +
-                       " in assets.");
-        } else {
-          std::optional<Model> loadedModel = loadModel(filePathOpt.value());
-          if (loadedModel.has_value()) {
-            loadedModel.value().uploadModeltoGPU();
-            addModel(loadedModel.value());
-          } else {
-            logger.error("Failed to load model from file: " + filename + ".");
-          }
-        }
       }
+
       modelElement = modelElement->NextSiblingElement("model");
     }
   }

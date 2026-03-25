@@ -1,7 +1,7 @@
 #include "Model.hpp"
 
-#include <GL/glew.h>
 #include <GL/gl.h>
+#include <GL/glew.h>
 
 #include <fstream>
 #include <glm/fwd.hpp>
@@ -47,7 +47,8 @@ size_t parseFirstIndex(std::string_view string) {
   return std::stoi(std::string(string));
 }
 
-std::optional<Model> loadModel(const std::string& filename) {
+std::optional<Model> loadModel(const std::string& name,
+                               const std::string& filename) {
   Model model;
 
   std::ifstream file(filename);
@@ -81,7 +82,7 @@ std::optional<Model> loadModel(const std::string& filename) {
     }
   }
 
-  model.setName(filename);
+  model.setName(name);
 
   file.close();
   return model;

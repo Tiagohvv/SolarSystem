@@ -24,4 +24,5 @@ class Model {
   size_t getVertexCount() { return vertexes.size(); }
 };
 
-std::optional<Model> loadModel(const std::string& filename);
+std::optional<Model> loadModel(const std::string& name,
+                               const std::string& filename);

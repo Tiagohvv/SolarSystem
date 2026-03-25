@@ -152,6 +152,8 @@ void Engine::run() {
   glEnable(GL_DEPTH_TEST);
   glEnable(GL_CULL_FACE);
 
+  glEnable(GL_MULTISAMPLE);
+
   double lastTime = glfwGetTime();
 
   while (!glfwWindowShouldClose(window.getGlfwWindow())) {

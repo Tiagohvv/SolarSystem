@@ -1,6 +1,6 @@
-#include <GL/glew.h>
-
 #include "Window.hpp"
+
+#include <GL/glew.h>
 
 #include <string>
 
@@ -21,6 +21,8 @@ bool Window::initialize(DisplaySettings* settings, const char* title) {
     logger.error("Failed to initialize GLFW.");
     return false;
   }
+
+  glfwWindowHint(GLFW_SAMPLES, 16);
 
   if (settings->fullscreen) {
     GLFWmonitor* monitor = glfwGetPrimaryMonitor();

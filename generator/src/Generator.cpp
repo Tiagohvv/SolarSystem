@@ -8,15 +8,14 @@
 
 #include <glm/glm.hpp>
 
-
 int addVertex(std::vector<glm::vec3>& vertices, const glm::vec3& v) {
-    for (size_t i = 0; i < vertices.size(); i++) {
-        if (vertices[i] == v) {
-            return i; 
-        }
+  for (size_t i = 0; i < vertices.size(); i++) {
+    if (vertices[i] == v) {
+      return i;
     }
-    vertices.push_back(v);
-    return vertices.size() - 1; 
+  }
+  vertices.push_back(v);
+  return vertices.size() - 1;
 }
 
 Model generator::generatePlane(float length, int divisions) {
@@ -31,10 +30,10 @@ Model generator::generatePlane(float length, int divisions) {
       float x1 = x0 + divisionLength;
       float z1 = z0 + divisionLength;
 
-      glm::vec3 v1(x0, 0.0f, z0); 
-      glm::vec3 v2(x1, 0.0f, z1); 
-      glm::vec3 v3(x1, 0.0f, z0); 
-      glm::vec3 v4(x0, 0.0f, z1); 
+      glm::vec3 v1(x0, 0.0f, z0);
+      glm::vec3 v2(x1, 0.0f, z1);
+      glm::vec3 v3(x1, 0.0f, z0);
+      glm::vec3 v4(x0, 0.0f, z1);
 
       int indice1 = addVertex(vertices.vertexes, v1);
       int indice2 = addVertex(vertices.vertexes, v2);
@@ -48,8 +47,6 @@ Model generator::generatePlane(float length, int divisions) {
       vertices.indexes.push_back(indice1);
       vertices.indexes.push_back(indice2);
       vertices.indexes.push_back(indice3);
-
-  
     }
   }
 
@@ -114,7 +111,6 @@ Model generator::generateBox(float size, int divisions) {
       int indice10 = addVertex(vertices.vertexes, v10);
       int indice11 = addVertex(vertices.vertexes, v11);
       int indice12 = addVertex(vertices.vertexes, v12);
-
 
       vertices.indexes.push_back(indice9);
       vertices.indexes.push_back(indice10);
