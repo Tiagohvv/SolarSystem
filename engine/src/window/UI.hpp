@@ -13,7 +13,7 @@ class UI {
   Window* window;
   float fps = 0.0f;
   ImGuiIO* io = nullptr;
-  double lastFpsUpdate = 0.0;
+  double lastFpsUpdate = -1.0;
 
  public:
   void initialize(Window* window);

@@ -24,7 +24,6 @@ void UI::render() {
   ImGui::NewFrame();
 
   double now = ImGui::GetTime();
-  lastFpsUpdate = now - 1.0;
   if (now - lastFpsUpdate >= 1.0) {
     fps = io->Framerate;
     lastFpsUpdate = now;
