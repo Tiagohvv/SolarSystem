@@ -12,3 +12,5 @@ CMakeFiles/
 .cache
 
 .DS_STORE
+
+assets/*
