@@ -21,6 +21,8 @@ void usage() {
   std::cout << "    torus <inner_radius> <outer_radius> <slices> <stacks> "
                "<output_file>"
             << std::endl;
+  std::cout << "    patch <patch_file> <tessellation> <output_file>"
+            << std::endl;
 }
 
 bool isNumber(const char* s) {
@@ -107,6 +109,12 @@ Model selectCommand(int argc, const char* args[]) {
     int stacks = atoi(args[5]);
     vertices =
         generator::generateTorus(outerRadius, innerRadius, slices, stacks);
+  } else if (strcmp(args[1], "patch") == 0) {
+    validateArgs(argc, 3, "patch");
+    validateNumeric(args[3], "tessellation");
+    std::string patchFile = args[2];
+    int tessellation = atoi(args[3]);
+    vertices = generator::generateBezierSurface(patchFile, tessellation);
   } else {
     std::cerr << "Comando desconhecido: " << args[1] << std::endl;
     usage();

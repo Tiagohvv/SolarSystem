@@ -7,6 +7,10 @@
 #include <math.h>
 
 #include <glm/glm.hpp>
+#include <fstream>
+#include <sstream>
+#include <array>
+#include <iostream>
 
 int addVertex(std::vector<glm::vec3>& vertices, const glm::vec3& v) {
   for (size_t i = 0; i < vertices.size(); i++) {
@@ -430,4 +434,116 @@ Model generator::generateTorus(float innerRadius, float outerRadius, int slices,
   }
 
   return vertices;
+}
+
+/**
+ * @brief Generates a 3D model of a Bezier surface from a patch file.
+ *
+ * @param patchFile The path to the patch file.
+ * @param tessellation The number of subdivisions along each axis for each
+ * patch.
+ * @return Model A model object containing the generated vertices and indices.
+ */
+Model generator::generateBezierSurface(const std::string& patchFile,
+                                       int tessellation) {
+  Model model;
+
+  std::ifstream file(patchFile);
+  if (!file.is_open()) {
+    std::cerr << "Error: Could not open patch file " << patchFile << std::endl;
+    return model;
+  }
+
+  int numPatches;
+  file >> numPatches; // Read the number of patches
+
+  std::vector<std::vector<int>> patches(numPatches, std::vector<int>(16)); // Matrix
+  for (int i = 0; i < numPatches; ++i) { // Parse
+    for (int j = 0; j < 16; ++j) {
+      file >> patches[i][j];
+      if (j < 15) {
+        char comma;
+        file >> comma;
+      }
+    }
+  }
+
+  int numControlPoints;
+  file >> numControlPoints; // Read Control Points
+
+  std::vector<glm::vec3> controlPoints(numControlPoints);
+  for (int i = 0; i < numControlPoints; ++i) { // Parse
+    char comma;
+    file >> controlPoints[i].x >> comma >> controlPoints[i].y >> comma >>
+        controlPoints[i].z;
+  }
+
+  file.close();
+
+  // Bezier matrix
+  glm::mat4 M = glm::mat4(
+    -1,  3, -3,  1, 
+     3, -6,  3,  0, 
+    -3,  3,  0,  0, 
+     1,  0,  0,  0
+  );
+  glm::mat4 MT = glm::transpose(M);
+
+  for (const auto& patchIndices : patches) { // Faz 3 matrizes, uma para cada eixo
+    glm::mat4 PX, PY, PZ;
+    for (int i = 0; i < 4; ++i) {
+      for (int j = 0; j < 4; ++j) {
+        glm::vec3 p = controlPoints[patchIndices[i * 4 + j]];
+        PX[i][j] = p.x;
+        PY[i][j] = p.y;
+        PZ[i][j] = p.z;
+      }
+    }
+
+    // Precompute M * P * MT for each coordinate
+    glm::mat4 CX = M * PX * MT;
+    glm::mat4 CY = M * PY * MT;
+    glm::mat4 CZ = M * PZ * MT;
+
+    auto getBezierPoint = [&](float u, float v) {
+      glm::vec4 U(u * u * u, u * u, u, 1.0f);
+      glm::vec4 V(v * v * v, v * v, v, 1.0f);
+
+      return glm::vec3(glm::dot(U, CX * V), glm::dot(U, CY * V),
+                       glm::dot(U, CZ * V));
+    };
+
+    float step = 1.0f / tessellation;
+    for (int i = 0; i < tessellation; ++i) {
+      float u0 = i * step;
+      float u1 = (i + 1) * step;
+
+      for (int j = 0; j < tessellation; ++j) {
+        float v0 = j * step;
+        float v1 = (j + 1) * step;
+
+        glm::vec3 p0 = getBezierPoint(u0, v0);
+        glm::vec3 p1 = getBezierPoint(u0, v1);
+        glm::vec3 p2 = getBezierPoint(u1, v0);
+        glm::vec3 p3 = getBezierPoint(u1, v1);
+
+        int i0 = addVertex(model.vertexes, p0);
+        int i1 = addVertex(model.vertexes, p1);
+        int i2 = addVertex(model.vertexes, p2);
+        int i3 = addVertex(model.vertexes, p3);
+
+        // Triangle 1
+        model.indexes.push_back(i0);
+        model.indexes.push_back(i2);
+        model.indexes.push_back(i3);
+
+        // Triangle 2
+        model.indexes.push_back(i0);
+        model.indexes.push_back(i3);
+        model.indexes.push_back(i1);
+      }
+    }
+  }
+
+  return model;
 }

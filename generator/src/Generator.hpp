@@ -1,5 +1,6 @@
 #pragma once
 #include <glm/glm.hpp>
+#include <string>
 #include <vector>
 
 struct Model {
@@ -15,4 +16,5 @@ Model generateCone(float radius, float height, int slices, int stacks);
 Model generateCylinder(float radius, float height, int slices, int stacks);
 Model generateTorus(float outerRadius, float innerRadius, int slices,
                     int stacks);
+Model generateBezierSurface(const std::string& patchFile, int tessellation);
 }  // namespace generator

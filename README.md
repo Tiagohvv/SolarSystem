@@ -28,11 +28,20 @@ Prerequisites:
 ```bash
 $ cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=[path to vcpkg]/scripts/buildsystems/vcpkg.cmake
 $ cmake --build build
-$ ./build/engine/cg-engine <scene.xml> # For running the engine
-$ ./build/generator/cg-generator <shape> <parameters> <output_file> # For running the generator
 ```
 
 You can find the `[path to vcpkg]` by running `vcpkg integrate install` and looking at the output.
+
+#### Running
+
+- **Engine**:
+  ```bash
+  ./build/engine/cg-engine assets/scenes/<scene.xml>
+  ```
+- **Generator**:
+  ```bash
+  ./build/generator/cg-generator <shape> <parameters> <output_file>
+  ```
 
 ## Generator
 
@@ -76,4 +85,9 @@ The last parameter is always the name of the output file.
 - **Torus**: Create a torus with inner radius 2, outer radius 3, 20 slices and 20 stacks.
   ```bash
   ./build/generator/cg-generator torus 2 3 20 20 torus.obj
+  ```
+
+- **Patch**: Create a Bezier surface from a patch file (e.g., the teapot).
+  ```bash
+  ./build/generator/cg-generator patch assets/patch/teapot.patch 10 bezier_10.3d
   ```
