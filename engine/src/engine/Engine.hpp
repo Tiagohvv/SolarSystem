@@ -12,7 +12,7 @@ class Engine {
   bool initializeFromFile(const std::string& filename);
   bool initialize(DisplaySettings& settings);
   void run();
-  void render();
+  void render(float time);
   void setupProjectionAndView();
   Window* getWindow() { return &window; };
   Scene* getScene() { return &scene; };

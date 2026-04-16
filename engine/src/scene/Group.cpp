@@ -12,32 +12,22 @@
 
 static debug::Logger logger;
 
-void Group::applyTranslation() {
-  glm::mat4 modelMatrix = glm::mat4(1.0f);
+void Group::render(float time) {
+  glPushMatrix();
 
-  for (Transformation transformation : transformationOrder) {
-    if (transformation == Transformation::TRANSLATE) {
-      modelMatrix = glm::translate(modelMatrix, translation);
-    } else if (transformation == Transformation::SCALE) {
-      modelMatrix = glm::scale(modelMatrix, scale);
-    } else if (transformation == Transformation::ROTATE) {
-      modelMatrix = glm::rotate(modelMatrix, glm::radians(rotationAngle),
-                                glm::vec3(rotation.x, rotation.y, rotation.z));
-    }
+  glm::mat4 modelMatrix = glm::mat4(1.0f);
+  for (const auto& transformation : transformations) {
+    modelMatrix = transformation->apply(modelMatrix, time);
   }
 
   glMultMatrixf(glm::value_ptr(modelMatrix));
-}
 
-void Group::render() {
-  glPushMatrix();
-  applyTranslation();
   for (Model& model : models) {
     model.render();
   }
 
   for (Group& group : children) {
-    group.render();
+    group.render(time);
   }
   glPopMatrix();
 }
@@ -58,27 +48,24 @@ Group::Group(tinyxml2::XMLElement* element) {
         float y = transformation->FloatAttribute("y");
         float z = transformation->FloatAttribute("z");
 
-        translation = glm::vec3(x, y, z);
-
-        transformationOrder.push_back(Transformation::TRANSLATE);
+        transformations.push_back(
+            std::make_unique<TranslateTransform>(glm::vec3(x, y, z)));
       } else if (tag == "scale") {
-        float x = transformation->FloatAttribute("x");
-        float y = transformation->FloatAttribute("y");
-        float z = transformation->FloatAttribute("z");
+        float x = transformation->FloatAttribute("x", 1.0f);
+        float y = transformation->FloatAttribute("y", 1.0f);
+        float z = transformation->FloatAttribute("z", 1.0f);
 
-        scale = glm::vec3(x, y, z);
-
-        transformationOrder.push_back(Transformation::SCALE);
+        transformations.push_back(
+            std::make_unique<ScaleTransform>(glm::vec3(x, y, z)));
       } else if (tag == "rotate") {
         float angle = transformation->FloatAttribute("angle");
+        float time = transformation->FloatAttribute("time");
         float x = transformation->FloatAttribute("x");
         float y = transformation->FloatAttribute("y");
         float z = transformation->FloatAttribute("z");
 
-        rotation = glm::vec3(x, y, z);
-        rotationAngle = angle;
-
-        transformationOrder.push_back(Transformation::ROTATE);
+        transformations.push_back(std::make_unique<RotateTransform>(
+            angle, time, glm::vec3(x, y, z)));
       }
 
       transformation = transformation->NextSiblingElement();

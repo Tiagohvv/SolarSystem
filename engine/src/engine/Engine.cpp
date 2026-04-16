@@ -165,7 +165,7 @@ void Engine::run() {
 
     camera.update(deltaTime);
 
-    render();
+    render(static_cast<float>(currentTime));
     glfwSwapBuffers(window.getGlfwWindow());
   }
 
@@ -195,7 +195,7 @@ void renderSceneAxis() {
   glEnd();
 }
 
-void Engine::render() {
+void Engine::render(float time) {
   ui.render();
 
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -210,7 +210,7 @@ void Engine::render() {
 
   renderSceneAxis();
 
-  scene.render();
+  scene.render(time);
 
   ui.postRender();
 }

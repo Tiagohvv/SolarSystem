@@ -7,8 +7,8 @@ struct Scene {
   Group root;
 
  public:
-  void render();
-  void setRoot(Group root) { this->root = root; }
+  void render(float time);
+  void setRoot(Group root) { this->root = std::move(root); }
   Group* getRoot() { return &root; }
   void clear();
 };
