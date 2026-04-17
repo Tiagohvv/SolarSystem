@@ -4,6 +4,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <GL/gl.h>
 #include <vector>
+#include <cmath>
 
 /**
  * @brief Base class for all scene transformations (Translate, Rotate, Scale).
@@ -133,8 +134,10 @@ class PathTransform : public Transformation {
     drawPathVisual();
 
     // t global [0, 1]
-    float percentageOfPath = time / duration;
-    if (percentageOfPath > 1.0f) percentageOfPath = 1.0f;
+    float percentageOfPath = 0.0f;
+    if (duration > 0) {
+        percentageOfPath = fmod(time, duration) / duration;
+    }
 
     glm::vec3 pos, deriv;
     sampleSpline(percentageOfPath, pos, deriv);
@@ -142,20 +145,19 @@ class PathTransform : public Transformation {
     glm::mat4 res = glm::translate(glm::mat4(1.0f), pos);
 
     if (align) {
-        glm::vec3 Zi = glm::normalize(deriv); // Zi = P'(t)
+        glm::vec3 X = glm::normalize(deriv); // Frente
         glm::vec3 Up(0, 1, 0);
-        
-        // Prevenção de colinearidade
-        if (glm::abs(glm::dot(Zi, Up)) > 0.999f) Up = glm::vec3(1, 0, 0);
+        // Prevenir valores impossiveis
+        if (glm::abs(glm::dot(X, Up)) > 0.999f) Up = glm::vec3(1, 0, 0);
 
-        glm::vec3 Xi = glm::normalize(glm::cross(Zi, Up)); // Xi = Zi x Up
-        glm::vec3 Yi = glm::normalize(glm::cross(Xi, Zi)); // Yi = Xi x Zi
+        glm::vec3 Z = glm::normalize(glm::cross(X, Up));
+        glm::vec3 Y = glm::normalize(glm::cross(Z, X));
 
         // Construção da matriz de rotação
         glm::mat4 rot = glm::mat4(1.0f);
-        rot[0] = glm::vec4(Xi, 0.0f); // Col Xi
-        rot[1] = glm::vec4(Yi, 0.0f); // Col Yi
-        rot[2] = glm::vec4(Zi, 0.0f); // Col Zi
+        rot[0] = glm::vec4(X, 0.0f);
+        rot[1] = glm::vec4(Y, 0.0f);
+        rot[2] = glm::vec4(Z, 0.0f);
         
         res *= rot;
     }
