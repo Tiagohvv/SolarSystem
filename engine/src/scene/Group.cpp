@@ -44,12 +44,30 @@ Group::Group(tinyxml2::XMLElement* element) {
       std::string tag = transformation->Value();
 
       if (tag == "translate") {
-        float x = transformation->FloatAttribute("x");
-        float y = transformation->FloatAttribute("y");
-        float z = transformation->FloatAttribute("z");
+        if (transformation->Attribute("time") != nullptr) {
+          float time = transformation->FloatAttribute("time");
+          bool align = transformation->BoolAttribute("align", false);
+          std::vector<glm::vec3> points;
 
-        transformations.push_back(
-            std::make_unique<TranslateTransform>(glm::vec3(x, y, z)));
+          for (tinyxml2::XMLElement* point =
+                   transformation->FirstChildElement("point");
+               point != nullptr; point = point->NextSiblingElement("point")) {
+            float px = point->FloatAttribute("x");
+            float py = point->FloatAttribute("y");
+            float pz = point->FloatAttribute("z");
+            points.push_back(glm::vec3(px, py, pz));
+          }
+
+          transformations.push_back(
+              std::make_unique<PathTransform>(time, align, points));
+        } else {
+          float x = transformation->FloatAttribute("x");
+          float y = transformation->FloatAttribute("y");
+          float z = transformation->FloatAttribute("z");
+
+          transformations.push_back(
+              std::make_unique<TranslateTransform>(glm::vec3(x, y, z)));
+        }
       } else if (tag == "scale") {
         float x = transformation->FloatAttribute("x", 1.0f);
         float y = transformation->FloatAttribute("y", 1.0f);

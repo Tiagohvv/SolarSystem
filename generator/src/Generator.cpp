@@ -482,10 +482,10 @@ Model generator::generateBezierSurface(const std::string& patchFile,
 
   // Bezier matrix
   glm::mat4 M = glm::mat4(
-    -1,  3, -3,  1, 
-     3, -6,  3,  0, 
-    -3,  3,  0,  0, 
-     1,  0,  0,  0
+    -1,  3, -3,  1, // Col 0
+     3, -6,  3,  0, // Col 1
+    -3,  3,  0,  0, // Col 2
+     1,  0,  0,  0  // Col 3
   );
   glm::mat4 MT = glm::transpose(M);
 
