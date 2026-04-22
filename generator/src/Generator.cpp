@@ -437,6 +437,28 @@ Model generator::generateTorus(float innerRadius, float outerRadius, int slices,
 }
 
 /**
+ * @brief Computes a point on a Bezier patch given precomputed coefficient matrices.
+ *
+ * Evaluates B(u, v) = U * C * V^T, where C = M * P * M^T was precomputed per patch.
+ *
+ * @param u Parameter in [0, 1] along the u axis.
+ * @param v Parameter in [0, 1] along the v axis.
+ * @param CX Coefficient matrix for the X component.
+ * @param CY Coefficient matrix for the Y component.
+ * @param CZ Coefficient matrix for the Z component.
+ * @return glm::vec3 The 3D point on the surface.
+ */
+static glm::vec3 getBezierPoint(float u, float v,
+                                 const glm::mat4& CX,
+                                 const glm::mat4& CY,
+                                 const glm::mat4& CZ) {
+  glm::vec4 U(u * u * u, u * u, u, 1.0f);
+  glm::vec4 V(v * v * v, v * v, v, 1.0f);
+  return glm::vec3(glm::dot(U, CX * V), glm::dot(U, CY * V),
+                   glm::dot(U, CZ * V));
+}
+
+/**
  * @brief Generates a 3D model of a Bezier surface from a patch file.
  *
  * @param patchFile The path to the patch file.
@@ -500,18 +522,10 @@ Model generator::generateBezierSurface(const std::string& patchFile,
       }
     }
 
-    // Precompute M * P * MT for each coordinate
+    // Precompute C = M * P * MT for each coordinate
     glm::mat4 CX = M * PX * MT;
     glm::mat4 CY = M * PY * MT;
     glm::mat4 CZ = M * PZ * MT;
-
-    auto getBezierPoint = [&](float u, float v) {
-      glm::vec4 U(u * u * u, u * u, u, 1.0f);
-      glm::vec4 V(v * v * v, v * v, v, 1.0f);
-
-      return glm::vec3(glm::dot(U, CX * V), glm::dot(U, CY * V),
-                       glm::dot(U, CZ * V));
-    };
 
     float step = 1.0f / tessellation;
     for (int i = 0; i < tessellation; ++i) {
@@ -522,25 +536,25 @@ Model generator::generateBezierSurface(const std::string& patchFile,
         float v0 = j * step;
         float v1 = (j + 1) * step;
 
-        glm::vec3 p0 = getBezierPoint(u0, v0);
-        glm::vec3 p1 = getBezierPoint(u0, v1);
-        glm::vec3 p2 = getBezierPoint(u1, v0);
-        glm::vec3 p3 = getBezierPoint(u1, v1);
+        glm::vec3 pA = getBezierPoint(u0, v0, CX, CY, CZ);
+        glm::vec3 pB = getBezierPoint(u0, v1, CX, CY, CZ);
+        glm::vec3 pC = getBezierPoint(u1, v0, CX, CY, CZ);
+        glm::vec3 pD = getBezierPoint(u1, v1, CX, CY, CZ);
 
-        int i0 = addVertex(model.vertexes, p0);
-        int i1 = addVertex(model.vertexes, p1);
-        int i2 = addVertex(model.vertexes, p2);
-        int i3 = addVertex(model.vertexes, p3);
+        int iA = addVertex(model.vertexes, pA);
+        int iB = addVertex(model.vertexes, pB);
+        int iC = addVertex(model.vertexes, pC);
+        int iD = addVertex(model.vertexes, pD);
 
-        // Triangle 1
-        model.indexes.push_back(i0);
-        model.indexes.push_back(i2);
-        model.indexes.push_back(i3);
+        // Triangle 1: A, C, D
+        model.indexes.push_back(iA);
+        model.indexes.push_back(iC);
+        model.indexes.push_back(iD);
 
-        // Triangle 2
-        model.indexes.push_back(i0);
-        model.indexes.push_back(i3);
-        model.indexes.push_back(i1);
+        // Triangle 2: A, D, B
+        model.indexes.push_back(iA);
+        model.indexes.push_back(iD);
+        model.indexes.push_back(iB);
       }
     }
   }

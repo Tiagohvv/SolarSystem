@@ -1,221 +1,315 @@
 import xml.etree.ElementTree as ET
 import random
+import math
+from dataclasses import dataclass, field
+from typing import Optional
 
-SPHERE = "assets/models/sphere.3d"
+SPHERE = "assets/models/sphere.3d" # ./build/generator/cg-generator sphere 1 10 10 sphere.3d
+TORUS  = "assets/models/torus.3d" # ./build/generator/cg-generator torus 1.2 1.6 10 10 torus.3d
 
-TORUS = "assets/models/torus.3d"
+@dataclass
+class Moon:
+    orbit_radius: float
+    size: float
+    orbit_period: float
 
-# Planet data: (name, orbit_radius, orbit_angle_step, size, moons, ring)
-# moons: list of (orbit_radius, size)
-# ring: (inner_scale, outer_scale, y_squish) or None
-PLANETS = [
-    ("mercury",  10.0,  0,    0.4,  [],                                  None),
-    ("venus",    13.0,  40,   0.9,  [],                                  None),
-    ("earth",   17.0,  80,   1.0,  [(2.0, 0.27)],                       None),
-    ("mars",    21.0, 130,   0.55, [(1.5, 0.18), (1.8, 0.15)],          None),
-    ("jupiter", 30.0, 200,   2.5,  [(3.5, 0.35), (4.0, 0.30), (4.5, 0.25)], None),
-    ("saturn",  39.0, 260,   2.1,  [(3.6, 0.28), (4.4, 0.22)],          (3.5, 6.0, 1.52)),
-    ("uranus",  47.0, 310,   1.6,  [(2.5, 0.20), (3.2, 0.18)],          (2.2, 3.8, 0.08)),
-    ("neptune", 55.0, 350,   1.5,  [(2.8, 0.19)],                       None),
+
+@dataclass
+class Ring:
+    inner_scale: float
+    outer_scale: float
+    rotation_period: float = 20.0
+
+
+@dataclass
+class Planet:
+    name: str
+    orbit_au: float
+    orbit_period: float
+    size: float
+    spin_period: float = 5.0
+    moons: list = field(default_factory=list)
+    ring: Optional[Ring] = None
+
+    @property
+    def orbit_radius(self) -> float:
+        return AU_SCALE * math.sqrt(self.orbit_au)
+
+AU_SCALE = 30.0
+SIM_EARTH_YEAR = 30.0
+
+PLANETS: list[Planet] = [
+    Planet("mercury",  0.387,   0.24 * SIM_EARTH_YEAR, 0.38, spin_period=120.0,
+           moons=[]),
+    Planet("venus",    0.723,   0.62 * SIM_EARTH_YEAR, 0.95, spin_period=300.0,
+           moons=[]),
+    Planet("earth",    1.000,   1.00 * SIM_EARTH_YEAR, 1.00, spin_period=20.0,
+           moons=[Moon(3.0, 0.27,  5.0)]),
+    Planet("mars",     1.524,   1.88 * SIM_EARTH_YEAR, 0.53, spin_period=20.5,
+           moons=[Moon(2.0, 0.13,  3.0), Moon(2.5, 0.10,  4.5)]),
+    Planet("jupiter",  5.204,  11.86 * SIM_EARTH_YEAR, 2.50, spin_period=8.3,
+           moons=[Moon(4.5, 0.40,  6.0), Moon(5.5, 0.34, 10.0),
+                  Moon(6.5, 0.29, 16.0), Moon(7.5, 0.26, 28.0)]),
+    Planet("saturn",   9.583,  29.46 * SIM_EARTH_YEAR, 2.10, spin_period=9.0,
+           moons=[Moon(7.5, 0.30,  8.0), Moon(8.5, 0.24, 14.0)],
+           ring=Ring(inner_scale=3.5, outer_scale=6.0, rotation_period=15.0)),
+    Planet("uranus",  19.191,  84.01 * SIM_EARTH_YEAR, 1.60, spin_period=14.3,
+           moons=[Moon(5.0, 0.22,  7.0), Moon(3.8, 0.18, 11.0)],
+           ring=Ring(inner_scale=2.2, outer_scale=3.8, rotation_period=25.0)),
+    Planet("neptune", 30.070, 164.80 * SIM_EARTH_YEAR, 1.50, spin_period=13.4,
+           moons=[Moon(3.5, 0.21,  9.0)]),
 ]
 
-# Asteroid belt: between Mars (17) and Jupiter (26)
-ASTEROID_COUNT   = 40
-ASTEROID_BELT_INNER = 20.0
-ASTEROID_BELT_OUTER = 23.0
-ASTEROID_SIZE_MIN   = 0.08
-ASTEROID_SIZE_MAX   = 0.22
+SUN_SIZE = 6.5
+SUN_SPIN_PERIOD = 100.0
 
-random.seed(0)
+ASTEROID_BELT_AU_INNER = 2.2
+ASTEROID_BELT_AU_OUTER = 3.2
+ASTEROID_COUNT    = 60
+ASTEROID_SIZE_MIN = 0.06
+ASTEROID_SIZE_MAX = 0.18
+ASTEROID_SEED     = 42
+
+# Comet: Teapot Bezier model on a Catmull-Rom trajectory
+COMET_PERIOD = 45.0
+COMET_SCALE  = 0.4
+COMET_MODEL  = "assets/models/teapot_bezier.3d"
+
+COMET_POINTS = [
+    ( 65,  0,   0),
+    ( 48,  8,  22),
+    ( 18,  0,  28),
+    (  0, -8,  20),
+    (-20,  0,   0),
+    (  0,  8, -20),
+    ( 18,  0, -28),
+    ( 48, -8, -22),
+]
+
+# Camera: positioned above and back to see the whole expanded system
+CAMERA_POS    = (0, 180, 240)
+CAMERA_LOOKAT = (0, 0, 0)
+CAMERA_FAR    = 3000
 
 
-def indent(elem, level=0):
-    """Pretty-print indentation for ElementTree."""
-    pad = "\n" + "  " * level
-    if len(elem):
-        if not elem.text or not elem.text.strip():
-            elem.text = pad + "  "
-        if not elem.tail or not elem.tail.strip():
-            elem.tail = pad
-        for child in elem:
-            indent(child, level + 1)
-            if not child.tail or not child.tail.strip():
-              child.tail = pad
-    else:
-        if level and (not elem.tail or not elem.tail.strip()):
-            elem.tail = pad
-    if not level:
-        elem.tail = "\n"
 
 
-def fstr(v):
+
+def fstr(v: float) -> str:
     return f"{v:.4f}"
 
 
-def make_model(filename):
+def make_model(filename: str) -> ET.Element:
     models = ET.Element("models")
-    model = ET.SubElement(models, "model")
-    model.set("file", filename)
+    ET.SubElement(models, "model").set("file", filename)
     return models
 
 
-def make_sphere_group(scale_x, scale_y, scale_z, comment=None):
-    """A group containing a sphere scaled to the given size."""
+def add_scale(parent: ET.Element, x: float, y: float, z: float) -> None:
+    s = ET.SubElement(parent, "scale")
+    s.set("x", fstr(x)); s.set("y", fstr(y)); s.set("z", fstr(z))
+
+
+def add_rotate_static(parent: ET.Element, angle: float,
+                      x: float = 0, y: float = 1, z: float = 0) -> None:
+    r = ET.SubElement(parent, "rotate")
+    r.set("angle", fstr(angle))
+    r.set("x", fstr(x)); r.set("y", fstr(y)); r.set("z", fstr(z))
+
+
+def add_rotate_timed(parent: ET.Element, period: float,
+                     x: float = 0, y: float = 1, z: float = 0) -> None:
+    r = ET.SubElement(parent, "rotate")
+    r.set("time", fstr(period))
+    r.set("x", fstr(x)); r.set("y", fstr(y)); r.set("z", fstr(z))
+
+
+def add_translate(parent: ET.Element, x: float, y: float, z: float) -> None:
+    t = ET.SubElement(parent, "translate")
+    t.set("x", fstr(x)); t.set("y", fstr(y)); t.set("z", fstr(z))
+
+
+
+
+
+
+def make_sphere_group(size: float, comment: str = None) -> ET.Element:
     group = ET.Element("group")
     if comment:
-        group.append(ET.Comment(comment))
-    transform = ET.SubElement(group, "transform")
-    scale_el = ET.SubElement(transform, "scale")
-    scale_el.set("x", fstr(scale_x))
-    scale_el.set("y", fstr(scale_y))
-    scale_el.set("z", fstr(scale_z))
+        group.append(ET.Comment(f" {comment} "))
+    tf = ET.SubElement(group, "transform")
+    # Orient the sphere vertically (poles on Y axis)
+    add_rotate_static(tf, 90, x=1, y=0, z=0)
+    add_scale(tf, size, size, size)
     group.append(make_model(SPHERE))
     return group
 
 
-def make_ring_group(inner_scale, outer_scale, y_squish):
-    """
-    A torus scaled to look like a planetary ring:
-      - outer_scale controls the overall radius (X/Z)
-      - inner_scale controls the tube thickness (scaled relative to outer)
-      - y_squish flattens it on the Y axis so it looks like a disc
-    The torus is generated vertically, so we rotate it 90° around X first
-    to lay it flat, then scale it.
-    """
+def make_ring_group(ring: Ring) -> ET.Element:
     group = ET.Element("group")
     group.append(ET.Comment(" ring "))
-    transform = ET.SubElement(group, "transform")
-    # Rotate 90° around X to lay the vertical torus flat (horizontal)
-    rotate_el = ET.SubElement(transform, "rotate")
-    rotate_el.set("angle", "90")
-    rotate_el.set("x", "1")
-    rotate_el.set("y", "0")
-    rotate_el.set("z", "0")
-    scale_el = ET.SubElement(transform, "scale")
-    # X/Z spread the ring out wide, Y squishes it flat
-    scale_el.set("x", fstr(outer_scale))
-    scale_el.set("y", fstr(outer_scale))
-    scale_el.set("z", fstr(y_squish))
+    tf = ET.SubElement(group, "transform")
+    
+    # Rotação contínua do anel
+    add_rotate_timed(tf, ring.rotation_period, y=1)
+    
+    # Deitar o anel (eixo X)
+    add_rotate_static(tf, 90, x=1, y=0, z=0)
+    
+    # Escala: largura e profundidade (X e Y), e achatamento (Z)
+    s = ring.outer_scale / 2.0
+    add_scale(tf, s, s, s * 0.05)
+    
     group.append(make_model(TORUS))
     return group
 
 
-def make_planet_group(name, orbit_radius, orbit_angle_deg, size, moons, ring=None):
-    """
-    Orbit pattern (same as the XML example):
-      rotate by orbit_angle around Y  →  translate along X by orbit_radius
-    That places the planet at angle orbit_angle_deg on a circle of radius orbit_radius.
-    The planet mesh is then scaled by `size`.
-    """
+def make_moon_group(moon: Moon, index: int) -> ET.Element:
     group = ET.Element("group")
-    group.append(ET.Comment(f" {name} "))
+    group.append(ET.Comment(f" moon {index + 1} "))
+    tf = ET.SubElement(group, "transform")
+    add_rotate_timed(tf, moon.orbit_period)
+    add_translate(tf, moon.orbit_radius, 0, 0)
+    group.append(make_sphere_group(moon.size))
+    return group
 
-    transform = ET.SubElement(group, "transform")
 
-    rotate = ET.SubElement(transform, "rotate")
-    rotate.set("angle", fstr(orbit_angle_deg))
-    rotate.set("x", "0")
-    rotate.set("y", "1")
-    rotate.set("z", "0")
+def make_planet_group(planet: Planet) -> ET.Element:
+    group = ET.Element("group")
+    group.append(ET.Comment(f" {planet.name} "))
+    tf = ET.SubElement(group, "transform")
 
-    translate = ET.SubElement(transform, "translate")
-    translate.set("x", fstr(orbit_radius))
-    translate.set("y", "0")
-    translate.set("z", "0")
+    # --- Orbital motion ---
+    if planet.orbit_period > 0:
+        add_rotate_timed(tf, planet.orbit_period)
+    else:
+        add_rotate_static(tf, 0)
+    add_translate(tf, planet.orbit_radius, 0, 0)
 
-    # Planet sphere
-    planet_sphere = make_sphere_group(size, size, size, comment=f" {name} body ")
-    group.append(planet_sphere)
+    # --- Planet body (nested group for self-rotation) ---
+    spin_group = ET.Element("group")
+    spin_group.append(ET.Comment(f" {planet.name} body "))
+    spin_tf = ET.SubElement(spin_group, "transform")
+    add_rotate_timed(spin_tf, planet.spin_period)
+    # Orient the sphere vertically
+    add_rotate_static(spin_tf, 90, x=1, y=0, z=0)
+    add_scale(spin_tf, planet.size, planet.size, planet.size)
+    spin_group.append(make_model(SPHERE))
+    group.append(spin_group)
 
-    # Ring (e.g. Saturn, Uranus)
-    if ring is not None:
-        inner_scale, outer_scale, y_squish = ring
-        group.append(make_ring_group(inner_scale, outer_scale, y_squish))
+    # --- Ring (shares the orbital position, not the spin) ---
+    if planet.ring is not None:
+        group.append(make_ring_group(planet.ring))
 
-    # Moons
-    for i, (moon_orbit, moon_size) in enumerate(moons):
-        moon_angle = (360.0 / max(len(moons), 1)) * i
-        moon_group = make_planet_group(
-            f"{name}_moon_{i+1}", moon_orbit, moon_angle, moon_size, []
-        )
-        group.append(moon_group)
+    # --- Moons (also share the orbital position) ---
+    for i, moon in enumerate(planet.moons):
+        group.append(make_moon_group(moon, i))
 
     return group
 
 
-def make_sun_group():
-    return make_sphere_group(6.5, 6.5, 6.5, comment=" Sun ")
-
-
-def make_asteroid(orbit_radius, orbit_angle_deg, size, y_offset):
+def make_asteroid_group(orbit_radius: float, orbit_period: float,
+                         initial_angle: float, size: float,
+                         y_offset: float) -> ET.Element:
     group = ET.Element("group")
-    transform = ET.SubElement(group, "transform")
-
-    rotate = ET.SubElement(transform, "rotate")
-    rotate.set("angle", fstr(orbit_angle_deg))
-    rotate.set("x", "0")
-    rotate.set("y", "1")
-    rotate.set("z", "0")
-
-    translate = ET.SubElement(transform, "translate")
-    translate.set("x", fstr(orbit_radius))
-    translate.set("y", fstr(y_offset))
-    translate.set("z", "0")
-
-    scale_el = ET.SubElement(ET.SubElement(group, "transform"), "scale") \
-        if False else None
-
-    sphere_group = make_sphere_group(size, size, size)
-    group.append(sphere_group)
+    tf = ET.SubElement(group, "transform")
+    add_rotate_static(tf, initial_angle)   # spread asteroids around the belt
+    add_rotate_timed(tf, orbit_period)     # continuous orbit
+    add_translate(tf, orbit_radius, y_offset, 0)
+    group.append(make_sphere_group(size))
     return group
 
 
-def generate():
-    world = ET.Element("world")
+def make_comet_group() -> ET.Element:
+    group = ET.Element("group")
+    group.append(ET.Comment(" Comet (Teapot Bezier) "))
+    tf = ET.SubElement(group, "transform")
 
-    window = ET.SubElement(world, "window")
-    window.set("width", "1280")
-    window.set("height", "720")
+    translate = ET.SubElement(tf, "translate")
+    translate.set("time", fstr(COMET_PERIOD))
+    translate.set("align", "true")
+    for x, y, z in COMET_POINTS:
+        p = ET.SubElement(translate, "point")
+        p.set("x", fstr(x)); p.set("y", fstr(y)); p.set("z", fstr(z))
 
-    camera = ET.SubElement(world, "camera")
+    add_rotate_static(tf, -90, x=1, y=0, z=0)
+    add_scale(tf, COMET_SCALE, COMET_SCALE, COMET_SCALE)
+    group.append(make_model(COMET_MODEL))
+    return group
+
+
+
+
+
+def build_camera() -> ET.Element:
+    cx, cy, cz = CAMERA_POS
+    camera = ET.Element("camera")
     pos = ET.SubElement(camera, "position")
-    pos.set("x", "0"); pos.set("y", "80"); pos.set("z", "80")
+    pos.set("x", fstr(cx)); pos.set("y", fstr(cy)); pos.set("z", fstr(cz))
     look = ET.SubElement(camera, "lookAt")
     look.set("x", "0"); look.set("y", "0"); look.set("z", "0")
     up = ET.SubElement(camera, "up")
     up.set("x", "0"); up.set("y", "1"); up.set("z", "0")
     proj = ET.SubElement(camera, "projection")
-    proj.set("fov", "60"); proj.set("near", "1"); proj.set("far", "2000")
+    proj.set("fov", "60"); proj.set("near", "1"); proj.set("far", fstr(CAMERA_FAR))
+    return camera
+
+
+def generate(output_path: str = "assets/scenes/solar_system.xml") -> None:
+    world = ET.Element("world")
+
+    window = ET.SubElement(world, "window")
+    window.set("width", "1280"); window.set("height", "720")
+
+    world.append(build_camera())
 
     root_group = ET.SubElement(world, "group")
     root_group.append(ET.Comment(" Solar System "))
 
-    # Sun at origin
-    root_group.append(make_sun_group())
+    # Sun at origin (with self-rotation)
+    sun_group = ET.SubElement(root_group, "group")
+    sun_group.append(ET.Comment(" Sun "))
+    sun_tf = ET.SubElement(sun_group, "transform")
+    add_rotate_timed(sun_tf, SUN_SPIN_PERIOD)
+    # Orient the sphere vertically
+    add_rotate_static(sun_tf, 90, x=1, y=0, z=0)
+    add_scale(sun_tf, SUN_SIZE, SUN_SIZE, SUN_SIZE)
+    sun_group.append(make_model(SPHERE))
 
-    # Planets
-    for name, orbit_r, angle, size, moons, ring in PLANETS:
-        root_group.append(make_planet_group(name, orbit_r, angle, size, moons, ring))
+    # Planets (with animated orbits)
+    for planet in PLANETS:
+        root_group.append(make_planet_group(planet))
 
     # Asteroid belt
+    rng = random.Random(ASTEROID_SEED)
+    belt_inner = AU_SCALE * math.sqrt(ASTEROID_BELT_AU_INNER)
+    belt_outer = AU_SCALE * math.sqrt(ASTEROID_BELT_AU_OUTER)
     belt_group = ET.Element("group")
     belt_group.append(ET.Comment(" Asteroid Belt "))
-    for i in range(ASTEROID_COUNT):
-        angle = random.uniform(0, 360)
-        radius = random.uniform(ASTEROID_BELT_INNER, ASTEROID_BELT_OUTER)
-        size = random.uniform(ASTEROID_SIZE_MIN, ASTEROID_SIZE_MAX)
-        y_off = random.uniform(-0.3, 0.3)
-        belt_group.append(make_asteroid(radius, angle, size, y_off))
+    for _ in range(ASTEROID_COUNT):
+        r_au          = rng.uniform(ASTEROID_BELT_AU_INNER, ASTEROID_BELT_AU_OUTER)
+        radius        = AU_SCALE * math.sqrt(r_au)
+        period        = SIM_EARTH_YEAR * (r_au ** 1.5)
+        initial_angle = rng.uniform(0, 360)
+        size          = rng.uniform(ASTEROID_SIZE_MIN, ASTEROID_SIZE_MAX)
+        y_off         = rng.uniform(-0.4, 0.4)
+        belt_group.append(make_asteroid_group(radius, period, initial_angle, size, y_off))
     root_group.append(belt_group)
 
-    indent(world)
+    # Comet
+    root_group.append(make_comet_group())
 
-    tree = ET.ElementTree(world)
-    ET.indent(tree, space="  ")
+    ET.indent(world, space="  ")
+    ET.ElementTree(world).write(output_path, encoding="unicode", xml_declaration=False)
+    print(f"Written to {output_path}")
 
-    out_path = "assets/scenes/solar_system.xml"
-    tree.write(out_path, encoding="unicode", xml_declaration=False)
-    print(f"Written to {out_path}")
+    # Print a summary for verification
+    print("\nOrbit radii (scene units):")
+    for p in PLANETS:
+        print(f"  {p.name:<10} {p.orbit_au:.3f} AU → {p.orbit_radius:.1f} units"
+              f"  (period: {p.orbit_period:.1f}s)")
+    print(f"\n  Asteroid belt: {belt_inner:.1f} – {belt_outer:.1f} units")
+    print(f"  Comet period: {COMET_PERIOD}s")
 
 
 if __name__ == "__main__":

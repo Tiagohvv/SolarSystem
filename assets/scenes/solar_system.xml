@@ -1,0 +1,1364 @@
+<world>
+  <window width="1280" height="720" />
+  <camera>
+    <position x="0.0000" y="180.0000" z="240.0000" />
+    <lookAt x="0" y="0" z="0" />
+    <up x="0" y="1" z="0" />
+    <projection fov="60" near="1" far="3000.0000" />
+  </camera>
+  <group>
+    <!-- Solar System -->
+    <group>
+      <!-- Sun -->
+      <transform>
+        <rotate time="100.0000" x="0.0000" y="1.0000" z="0.0000" />
+        <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+        <scale x="6.5000" y="6.5000" z="6.5000" />
+      </transform>
+      <models>
+        <model file="assets/models/sphere.3d" />
+      </models>
+    </group>
+    <group>
+      <!-- mercury -->
+      <transform>
+        <rotate time="7.2000" x="0.0000" y="1.0000" z="0.0000" />
+        <translate x="18.6628" y="0.0000" z="0.0000" />
+      </transform>
+      <group>
+        <!-- mercury body -->
+        <transform>
+          <rotate time="120.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <scale x="0.3800" y="0.3800" z="0.3800" />
+        </transform>
+        <models>
+          <model file="assets/models/sphere.3d" />
+        </models>
+      </group>
+    </group>
+    <group>
+      <!-- venus -->
+      <transform>
+        <rotate time="18.6000" x="0.0000" y="1.0000" z="0.0000" />
+        <translate x="25.5088" y="0.0000" z="0.0000" />
+      </transform>
+      <group>
+        <!-- venus body -->
+        <transform>
+          <rotate time="300.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <scale x="0.9500" y="0.9500" z="0.9500" />
+        </transform>
+        <models>
+          <model file="assets/models/sphere.3d" />
+        </models>
+      </group>
+    </group>
+    <group>
+      <!-- earth -->
+      <transform>
+        <rotate time="30.0000" x="0.0000" y="1.0000" z="0.0000" />
+        <translate x="30.0000" y="0.0000" z="0.0000" />
+      </transform>
+      <group>
+        <!-- earth body -->
+        <transform>
+          <rotate time="20.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <scale x="1.0000" y="1.0000" z="1.0000" />
+        </transform>
+        <models>
+          <model file="assets/models/sphere.3d" />
+        </models>
+      </group>
+      <group>
+        <!-- moon 1 -->
+        <transform>
+          <rotate time="5.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="3.0000" y="0.0000" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.2700" y="0.2700" z="0.2700" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+    </group>
+    <group>
+      <!-- mars -->
+      <transform>
+        <rotate time="56.4000" x="0.0000" y="1.0000" z="0.0000" />
+        <translate x="37.0351" y="0.0000" z="0.0000" />
+      </transform>
+      <group>
+        <!-- mars body -->
+        <transform>
+          <rotate time="20.5000" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <scale x="0.5300" y="0.5300" z="0.5300" />
+        </transform>
+        <models>
+          <model file="assets/models/sphere.3d" />
+        </models>
+      </group>
+      <group>
+        <!-- moon 1 -->
+        <transform>
+          <rotate time="3.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="2.0000" y="0.0000" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1300" y="0.1300" z="0.1300" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <!-- moon 2 -->
+        <transform>
+          <rotate time="4.5000" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="2.5000" y="0.0000" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1000" y="0.1000" z="0.1000" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+    </group>
+    <group>
+      <!-- jupiter -->
+      <transform>
+        <rotate time="355.8000" x="0.0000" y="1.0000" z="0.0000" />
+        <translate x="68.4368" y="0.0000" z="0.0000" />
+      </transform>
+      <group>
+        <!-- jupiter body -->
+        <transform>
+          <rotate time="35.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <scale x="2.5000" y="2.5000" z="2.5000" />
+        </transform>
+        <models>
+          <model file="assets/models/sphere.3d" />
+        </models>
+      </group>
+      <group>
+        <!-- moon 1 -->
+        <transform>
+          <rotate time="6.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="4.5000" y="0.0000" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.4000" y="0.4000" z="0.4000" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <!-- moon 2 -->
+        <transform>
+          <rotate time="10.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="5.5000" y="0.0000" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.3400" y="0.3400" z="0.3400" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <!-- moon 3 -->
+        <transform>
+          <rotate time="16.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="6.5000" y="0.0000" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.2900" y="0.2900" z="0.2900" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <!-- moon 4 -->
+        <transform>
+          <rotate time="28.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="7.5000" y="0.0000" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.2600" y="0.2600" z="0.2600" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+    </group>
+    <group>
+      <!-- saturn -->
+      <transform>
+        <rotate time="883.8000" x="0.0000" y="1.0000" z="0.0000" />
+        <translate x="92.8693" y="0.0000" z="0.0000" />
+      </transform>
+      <group>
+        <!-- saturn body -->
+        <transform>
+          <rotate time="40.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <scale x="2.1000" y="2.1000" z="2.1000" />
+        </transform>
+        <models>
+          <model file="assets/models/sphere.3d" />
+        </models>
+      </group>
+      <group>
+        <!-- ring -->
+        <transform>
+          <rotate time="15.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <scale x="3.0000" y="3.0000" z="0.1500" />
+        </transform>
+        <models>
+          <model file="assets/models/torus.3d" />
+        </models>
+      </group>
+      <group>
+        <!-- moon 1 -->
+        <transform>
+          <rotate time="8.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="7.5000" y="0.0000" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.3000" y="0.3000" z="0.3000" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <!-- moon 2 -->
+        <transform>
+          <rotate time="14.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="8.5000" y="0.0000" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.2400" y="0.2400" z="0.2400" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+    </group>
+    <group>
+      <!-- uranus -->
+      <transform>
+        <rotate time="2520.3000" x="0.0000" y="1.0000" z="0.0000" />
+        <translate x="131.4226" y="0.0000" z="0.0000" />
+      </transform>
+      <group>
+        <!-- uranus body -->
+        <transform>
+          <rotate time="45.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <scale x="1.6000" y="1.6000" z="1.6000" />
+        </transform>
+        <models>
+          <model file="assets/models/sphere.3d" />
+        </models>
+      </group>
+      <group>
+        <!-- ring -->
+        <transform>
+          <rotate time="25.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <scale x="1.9000" y="1.9000" z="0.0950" />
+        </transform>
+        <models>
+          <model file="assets/models/torus.3d" />
+        </models>
+      </group>
+      <group>
+        <!-- moon 1 -->
+        <transform>
+          <rotate time="7.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="5.0000" y="0.0000" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.2200" y="0.2200" z="0.2200" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <!-- moon 2 -->
+        <transform>
+          <rotate time="11.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="3.8000" y="0.0000" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1800" y="0.1800" z="0.1800" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+    </group>
+    <group>
+      <!-- neptune -->
+      <transform>
+        <rotate time="4944.0000" x="0.0000" y="1.0000" z="0.0000" />
+        <translate x="164.5084" y="0.0000" z="0.0000" />
+      </transform>
+      <group>
+        <!-- neptune body -->
+        <transform>
+          <rotate time="42.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <scale x="1.5000" y="1.5000" z="1.5000" />
+        </transform>
+        <models>
+          <model file="assets/models/sphere.3d" />
+        </models>
+      </group>
+      <group>
+        <!-- moon 1 -->
+        <transform>
+          <rotate time="9.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="3.5000" y="0.0000" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.2100" y="0.2100" z="0.2100" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+    </group>
+    <group>
+      <!-- Asteroid Belt -->
+      <group>
+        <transform>
+          <rotate angle="9.0039" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="143.5381" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="50.5518" y="-0.2214" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0930" y="0.0930" z="0.0930" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="243.6118" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="150.9593" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="51.4084" y="-0.3304" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1671" y="0.1671" z="0.1671" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="10.7270" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="127.3652" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="48.5770" y="0.0043" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0862" y="0.0862" z="0.0862" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="71.5816" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="99.6703" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="44.7647" y="0.0360" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1380" y="0.1380" z="0.1380" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="212.1356" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="112.9699" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="46.6733" y="-0.3948" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1571" y="0.1571" z="0.1571" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="251.3302" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="156.3384" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="52.0119" y="-0.2756" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1008" y="0.1008" z="0.1008" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="121.1740" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="168.2973" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="53.3056" y="-0.3226" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0711" y="0.0711" z="0.0711" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="217.3414" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="159.6010" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="52.3712" y="0.1838" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1569" y="0.1569" z="0.1569" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="350.3217" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="135.7843" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="49.6246" y="0.0416" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1054" y="0.1054" z="0.1054" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="222.6671" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="158.1820" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="52.2156" y="0.0619" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1634" y="0.1634" z="0.1634" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="16.4968" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="148.5061" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="51.1284" y="-0.1685" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0873" y="0.0873" z="0.0873" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="83.8047" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="103.2676" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="45.2969" y="-0.1776" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0721" y="0.0721" z="0.0721" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="131.3396" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="143.2544" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="50.5185" y="-0.2324" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1044" y="0.1044" z="0.1044" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="337.1957" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="116.2436" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="47.1198" y="0.0873" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1378" y="0.1378" z="0.1378" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="262.4856" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="109.5359" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="46.1955" y="-0.0964" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0796" y="0.0796" z="0.0796" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="230.3999" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="170.8874" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="53.5777" y="0.1477" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1268" y="0.1268" z="0.1268" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="279.3600" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="159.2364" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="52.3313" y="-0.3743" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0875" y="0.0875" z="0.0875" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="96.3867" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="119.6866" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="47.5805" y="0.3543" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0853" y="0.0853" z="0.0853" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="113.2840" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="161.8746" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="52.6187" y="-0.0835" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1387" y="0.1387" z="0.1387" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="165.1867" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="164.8974" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="52.9442" y="-0.2027" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0918" y="0.0918" z="0.0918" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="94.5870" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="137.6600" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="49.8521" y="0.3183" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1302" y="0.1302" z="0.1302" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="78.9555" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="125.7277" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="48.3680" y="0.0076" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1797" y="0.1797" z="0.1797" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="16.9619" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="104.0239" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="45.4073" y="0.1020" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0732" y="0.0732" z="0.0732" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="151.9776" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="155.2676" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="51.8929" y="-0.0947" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0676" y="0.0676" z="0.0676" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="190.4812" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="171.4179" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="53.6331" y="0.2886" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1765" y="0.1765" z="0.1765" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="259.4599" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="98.6611" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="44.6131" y="0.0296" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1418" y="0.1418" z="0.1418" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="230.7462" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="116.2328" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="47.1184" y="-0.0522" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0734" y="0.0734" z="0.0734" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="343.3737" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="129.6895" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="48.8708" y="-0.1893" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1651" y="0.1651" z="0.1651" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="64.3147" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="133.1399" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="49.3004" y="0.2964" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1695" y="0.1695" z="0.1695" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="230.0218" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="118.4748" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="47.4194" y="-0.2777" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1331" y="0.1331" z="0.1331" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="194.1765" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="152.9717" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="51.6358" y="0.0243" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1534" y="0.1534" z="0.1534" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="116.6962" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="97.9320" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="44.5030" y="0.3433" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0623" y="0.0623" z="0.0623" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="299.3996" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="162.0604" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="52.6389" y="-0.3537" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0969" y="0.0969" z="0.0969" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="340.9018" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="162.0042" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="52.6328" y="-0.0112" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0703" y="0.0703" z="0.0703" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="273.8168" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="102.5496" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="45.1917" y="-0.2973" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1519" y="0.1519" z="0.1519" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="197.9293" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="131.2731" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="49.0689" y="0.2979" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0918" y="0.0918" z="0.0918" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="76.2474" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="127.4538" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="48.5883" y="0.1839" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1247" y="0.1247" z="0.1247" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="112.2179" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="111.6222" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="46.4869" y="0.1199" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1794" y="0.1794" z="0.1794" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="186.3273" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="128.5459" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="48.7267" y="-0.2202" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0745" y="0.0745" z="0.0745" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="211.7911" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="121.3055" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="47.7941" y="-0.2238" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0876" y="0.0876" z="0.0876" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="227.1971" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="102.6703" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="45.2094" y="0.3243" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0875" y="0.0875" z="0.0875" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="25.5086" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="160.5557" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="52.4754" y="0.1352" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0886" y="0.0886" z="0.0886" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="47.6323" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="112.5359" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="46.6134" y="0.0568" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1723" y="0.1723" z="0.1723" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="282.4630" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="131.0809" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="49.0449" y="-0.2477" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1569" y="0.1569" z="0.1569" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="155.1784" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="104.4343" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="45.4669" y="-0.0264" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1108" y="0.1108" z="0.1108" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="242.4112" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="150.3894" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="51.3436" y="-0.3213" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1781" y="0.1781" z="0.1781" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="122.1489" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="125.9615" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="48.3979" y="-0.2011" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1634" y="0.1634" z="0.1634" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="161.5009" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="110.8600" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="46.3809" y="-0.1772" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1106" y="0.1106" z="0.1106" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="332.3756" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="115.0321" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="46.9556" y="0.2891" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1132" y="0.1132" z="0.1132" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="18.2118" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="136.8350" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="49.7523" y="0.2688" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1799" y="0.1799" z="0.1799" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="333.4921" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="169.2403" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="53.4050" y="-0.2670" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1618" y="0.1618" z="0.1618" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="76.9490" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="132.0363" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="49.1638" y="-0.3531" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1081" y="0.1081" z="0.1081" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="354.7112" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="124.2486" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="48.1775" y="0.2273" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0918" y="0.0918" z="0.0918" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="152.2827" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="129.7837" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="48.8826" y="0.3963" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1749" y="0.1749" z="0.1749" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="258.6270" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="137.2415" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="49.8015" y="-0.1626" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0786" y="0.0786" z="0.0786" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="208.5049" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="169.2173" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="53.4026" y="0.1984" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1251" y="0.1251" z="0.1251" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="210.3039" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="101.7340" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="45.0716" y="0.2822" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1203" y="0.1203" z="0.1203" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="345.8804" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="108.5876" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="46.0618" y="-0.2513" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0696" y="0.0696" z="0.0696" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="243.0765" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="140.1852" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="50.1551" y="-0.3041" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.0882" y="0.0882" z="0.0882" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+      <group>
+        <transform>
+          <rotate angle="88.6375" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate time="162.9745" x="0.0000" y="1.0000" z="0.0000" />
+          <translate x="52.7376" y="0.0955" z="0.0000" />
+        </transform>
+        <group>
+          <transform>
+            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <scale x="0.1313" y="0.1313" z="0.1313" />
+          </transform>
+          <models>
+            <model file="assets/models/sphere.3d" />
+          </models>
+        </group>
+      </group>
+    </group>
+    <group>
+      <!-- Comet (Teapot Bezier) -->
+      <transform>
+        <translate time="45.0000" align="true">
+          <point x="65.0000" y="0.0000" z="0.0000" />
+          <point x="48.0000" y="8.0000" z="22.0000" />
+          <point x="18.0000" y="0.0000" z="28.0000" />
+          <point x="0.0000" y="-8.0000" z="20.0000" />
+          <point x="-20.0000" y="0.0000" z="0.0000" />
+          <point x="0.0000" y="8.0000" z="-20.0000" />
+          <point x="18.0000" y="0.0000" z="-28.0000" />
+          <point x="48.0000" y="-8.0000" z="-22.0000" />
+        </translate>
+        <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
+        <scale x="0.4000" y="0.4000" z="0.4000" />
+      </transform>
+      <models>
+        <model file="assets/models/teapot_bezier.3d" />
+      </models>
+    </group>
+  </group>
+</world>
