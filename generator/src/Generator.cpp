@@ -438,15 +438,6 @@ Model generator::generateTorus(float innerRadius, float outerRadius, int slices,
 
 /**
  * @brief Computes a point on a Bezier patch given precomputed coefficient matrices.
- *
- * Evaluates B(u, v) = U * C * V^T, where C = M * P * M^T was precomputed per patch.
- *
- * @param u Parameter in [0, 1] along the u axis.
- * @param v Parameter in [0, 1] along the v axis.
- * @param CX Coefficient matrix for the X component.
- * @param CY Coefficient matrix for the Y component.
- * @param CZ Coefficient matrix for the Z component.
- * @return glm::vec3 The 3D point on the surface.
  */
 static glm::vec3 getBezierPoint(float u, float v,
                                  const glm::mat4& CX,
