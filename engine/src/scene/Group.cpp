@@ -106,6 +106,61 @@ Group::Group(tinyxml2::XMLElement* element) {
         std::optional<Model> loadedModel =
             loadModel(filename, filePathOpt.value());
         if (loadedModel.has_value()) {
+          // Texture
+          tinyxml2::XMLElement* textureElement =
+              modelElement->FirstChildElement("texture");
+          if (textureElement != nullptr) {
+            std::string texFile = textureElement->Attribute("file");
+            // Store texture path: texFile
+            // loadedModel.value().setTexturePath(texFile);
+          }
+
+          // Color
+          tinyxml2::XMLElement* colorElement =
+              modelElement->FirstChildElement("color");
+          if (colorElement != nullptr) {
+            // Material material;
+            tinyxml2::XMLElement* diffuse =
+                colorElement->FirstChildElement("diffuse");
+            if (diffuse) {
+              float r = diffuse->FloatAttribute("R", 200.0f) / 255.0f;
+              float g = diffuse->FloatAttribute("G", 200.0f) / 255.0f;
+              float b = diffuse->FloatAttribute("B", 200.0f) / 255.0f;
+              // Store diffuse: glm::vec4(r, g, b, 1.0f)
+            }
+            tinyxml2::XMLElement* ambient =
+                colorElement->FirstChildElement("ambient");
+            if (ambient) {
+              float r = ambient->FloatAttribute("R", 50.0f) / 255.0f;
+              float g = ambient->FloatAttribute("G", 50.0f) / 255.0f;
+              float b = ambient->FloatAttribute("B", 50.0f) / 255.0f;
+              // Store ambient: glm::vec4(r, g, b, 1.0f)
+            }
+            tinyxml2::XMLElement* specular =
+                colorElement->FirstChildElement("specular");
+            if (specular) {
+              float r = specular->FloatAttribute("R", 0.0f) / 255.0f;
+              float g = specular->FloatAttribute("G", 0.0f) / 255.0f;
+              float b = specular->FloatAttribute("B", 0.0f) / 255.0f;
+              // Store specular: glm::vec4(r, g, b, 1.0f)
+            }
+            tinyxml2::XMLElement* emissive =
+                colorElement->FirstChildElement("emissive");
+            if (emissive) {
+              float r = emissive->FloatAttribute("R", 0.0f) / 255.0f;
+              float g = emissive->FloatAttribute("G", 0.0f) / 255.0f;
+              float b = emissive->FloatAttribute("B", 0.0f) / 255.0f;
+              // Store emissive: glm::vec4(r, g, b, 1.0f)
+            }
+            tinyxml2::XMLElement* shininess =
+                colorElement->FirstChildElement("shininess");
+            if (shininess) {
+              float s = shininess->FloatAttribute("value", 0.0f);
+              // Store shininess: s
+            }
+            // loadedModel.value().setMaterial(material);
+          }
+
           loadedModel.value().uploadModeltoGPU();
           addModel(loadedModel.value());
         } else {

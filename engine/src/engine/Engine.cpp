@@ -116,6 +116,73 @@ bool Engine::initializeFromFile(const std::string& filename) {
 
   setupProjectionAndView();
 
+  // Lights
+
+  tinyxml2::XMLElement* lightsElement = root->FirstChildElement("lights");
+
+  if (lightsElement != nullptr) {
+    for (tinyxml2::XMLElement* lightElement =
+             lightsElement->FirstChildElement("light");
+         lightElement != nullptr;
+         lightElement = lightElement->NextSiblingElement("light")) {
+      std::string typeStr = lightElement->Attribute("type");
+
+      // Read light type and store it (e.g. LightType::POINT, DIRECTIONAL, SPOTLIGHT)
+      // LightType type;
+      if (typeStr == "directional") {
+        // type = LightType::DIRECTIONAL;
+      } else if (typeStr == "point") {
+        // type = LightType::POINT;
+      } else if (typeStr == "spotlight" || typeStr == "spot") {
+        // type = LightType::SPOTLIGHT;
+      } else {
+        logger.error("Unknown light type: " + typeStr);
+        continue;
+      }
+
+      // Read light position if not directional
+      if (typeStr != "directional") {
+        float x = lightElement->FloatAttribute("posx", 0.0f);
+        float y = lightElement->FloatAttribute("posy", 0.0f);
+        float z = lightElement->FloatAttribute("posz", 0.0f);
+
+        if (lightElement->Attribute("posX"))
+          x = lightElement->FloatAttribute("posX");
+        if (lightElement->Attribute("posY"))
+          y = lightElement->FloatAttribute("posY");
+        if (lightElement->Attribute("posZ"))
+          z = lightElement->FloatAttribute("posZ");
+
+        // Store position: glm::vec3(x, y, z)
+      }
+
+      // Read light direction if not point
+      if (typeStr != "point") {
+        float x = lightElement->FloatAttribute("dirx", 0.0f);
+        float y = lightElement->FloatAttribute("diry", 0.0f);
+        float z = lightElement->FloatAttribute("dirz", 0.0f);
+
+        if (lightElement->Attribute("dirX"))
+          x = lightElement->FloatAttribute("dirX");
+        if (lightElement->Attribute("dirY"))
+          y = lightElement->FloatAttribute("dirY");
+        if (lightElement->Attribute("dirZ"))
+          z = lightElement->FloatAttribute("dirZ");
+
+        // Store direction: glm::vec3(x, y, z)
+      }
+
+      // Read cutoff if spotlight
+      if (typeStr == "spotlight" || typeStr == "spot") {
+        float cutoff = lightElement->FloatAttribute("cutoff", 45.0f);
+        // Store cutoff: cutoff
+      }
+
+      // Add light to scene
+      // scene.addLight(parsedLight);
+    }
+  }
+
   tinyxml2::XMLElement* rootGroupElement = root->FirstChildElement("group");
 
   if (rootGroupElement == nullptr) {
