@@ -519,23 +519,22 @@ Model generator::generateBezierSurface(const std::string& patchFile,
     glm::mat4 CZ = M * PZ * MT;
 
     float step = 1.0f / tessellation;
+    std::vector<std::vector<int>> grid(tessellation + 1,
+                                       std::vector<int>(tessellation + 1));
+
+    for (int i = 0; i <= tessellation; ++i) {
+      for (int j = 0; j <= tessellation; ++j) {
+        glm::vec3 p = getBezierPoint(i * step, j * step, CX, CY, CZ);
+        grid[i][j] = addVertex(model.vertexes, p);
+      }
+    }
+
     for (int i = 0; i < tessellation; ++i) {
-      float u0 = i * step;
-      float u1 = (i + 1) * step;
-
       for (int j = 0; j < tessellation; ++j) {
-        float v0 = j * step;
-        float v1 = (j + 1) * step;
-
-        glm::vec3 pA = getBezierPoint(u0, v0, CX, CY, CZ);
-        glm::vec3 pB = getBezierPoint(u0, v1, CX, CY, CZ);
-        glm::vec3 pC = getBezierPoint(u1, v0, CX, CY, CZ);
-        glm::vec3 pD = getBezierPoint(u1, v1, CX, CY, CZ);
-
-        int iA = addVertex(model.vertexes, pA);
-        int iB = addVertex(model.vertexes, pB);
-        int iC = addVertex(model.vertexes, pC);
-        int iD = addVertex(model.vertexes, pD);
+        int iA = grid[i][j];
+        int iB = grid[i][j + 1];
+        int iC = grid[i + 1][j];
+        int iD = grid[i + 1][j + 1];
 
         // Triangle 1: A, C, D
         model.indexes.push_back(iA);

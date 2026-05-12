@@ -70,10 +70,12 @@ class PathTransform : public Transformation {
   float duration;
   bool align;
   std::vector<glm::vec3> points;
+  std::vector<std::array<glm::vec4, 3>> segmentCoefficients;
 
-  void getCatmullRomPoint(float t, const glm::vec3& p0, const glm::vec3& p1,
-                          const glm::vec3& p2, const glm::vec3& p3,
-                          glm::vec3& pos, glm::vec3& deriv) const {
+  void precomputeCoefficients() {
+    int n = points.size();
+    segmentCoefficients.resize(n);
+
     // Matriz Catmull-Rom
     static const glm::mat4 M =
         glm::mat4(-0.5f, 1.0f, -0.5f, 0.0f,  // Col 0
@@ -82,33 +84,42 @@ class PathTransform : public Transformation {
                   0.5f, -0.5f, 0.0f, 0.0f    // Col 3
         );
 
+    for (int i = 0; i < n; ++i) {
+      int i0 = (i + n - 1) % n;
+      int i1 = (i + 0) % n;
+      int i2 = (i + 1) % n;
+      int i3 = (i + 2) % n;
+
+      for (int j = 0; j < 3; ++j) {
+        glm::vec4 P(points[i0][j], points[i1][j], points[i2][j], points[i3][j]);
+        segmentCoefficients[i][j] = M * P;
+      }
+    }
+  }
+
+  void getCatmullRomPoint(float t, int index, glm::vec3& pos,
+                          glm::vec3& deriv) const {
     // Vetores T e T'
     glm::vec4 T(t * t * t, t * t, t, 1.0f);
     glm::vec4 dT(3.0f * t * t, 2.0f * t, 1.0f, 0.0f);
 
-    // Para cada x, y, z: A = M * P
+    // Para cada x, y, z: A = M * 
     for (int i = 0; i < 3; ++i) {
-      glm::vec4 P(p0[i], p1[i], p2[i], p3[i]);
-      glm::vec4 A = M * P;
+      const glm::vec4& A = segmentCoefficients[index][i];
 
       pos[i] = glm::dot(A, T);     // pos = T * A
       deriv[i] = glm::dot(A, dT);  // deriv = T' * A
     }
   }
 
-  void sampleSpline(float percentageOfPath, glm::vec3& pos, glm::vec3& deriv) const {
+  void sampleSpline(float percentageOfPath, glm::vec3& pos,
+                    glm::vec3& deriv) const {
     int n = points.size();
-    float t_scaled = percentageOfPath * n; // total indexes gone through
-    int index = floor(t_scaled); // index currently in
-    float t = t_scaled - index; // Percentage inside the segment of the index
+    float t_scaled = percentageOfPath * n;  // total indexes gone through
+    int index = floor(t_scaled);            // index currently in
+    float t = t_scaled - index;  // Percentage inside the segment of the index
 
-    int i0 = (index + n - 1) % n;
-    int i1 = (index + 0) % n; // Ponto atual
-    int i2 = (index + 1) % n;
-    int i3 = (index + 2) % n;
-
-    getCatmullRomPoint(t, points[i0], points[i1], points[i2], points[i3], pos,
-                       deriv);
+    getCatmullRomPoint(t, index % n, pos, deriv);
   }
 
  public:
@@ -126,7 +137,9 @@ class PathTransform : public Transformation {
     glEnd();
   }
   PathTransform(float duration, bool align, std::vector<glm::vec3> pts)
-      : duration(duration), align(align), points(pts) {}
+      : duration(duration), align(align), points(pts) {
+    precomputeCoefficients();
+  }
 
   glm::mat4 apply(const glm::mat4& matrix, float time) const override {
     if (points.size() < 4) return matrix;
