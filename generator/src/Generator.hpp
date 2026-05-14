@@ -3,8 +3,14 @@
 #include <string>
 #include <vector>
 
+struct Vertex {
+  glm::vec3 pos;
+  glm::vec3 normal;
+  glm::vec2 uv;
+};
+
 struct Model {
-  std::vector<glm::vec3> vertexes;
+  std::vector<Vertex> vertexes;
   std::vector<unsigned int> indexes;
 };
 

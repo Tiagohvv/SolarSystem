@@ -1,7 +1,5 @@
-#include "Model.hpp"
-
 #include <GL/glew.h>
-#include <GL/gl.h>
+#include "Model.hpp"
 
 #include <fstream>
 #include <glm/fwd.hpp>
@@ -24,6 +22,13 @@ void Model::addTexCoord(glm::vec2 texCoord) { texCoords.push_back(texCoord); }
 void Model::addIndex(uint32_t index) { indexes.push_back(index); }
 
 void Model::render() {
+  // Apply material
+  glMaterialfv(GL_FRONT, GL_DIFFUSE, (float*)&material.diffuse);
+  glMaterialfv(GL_FRONT, GL_AMBIENT, (float*)&material.ambient);
+  glMaterialfv(GL_FRONT, GL_SPECULAR, (float*)&material.specular);
+  glMaterialfv(GL_FRONT, GL_EMISSION, (float*)&material.emissive);
+  glMaterialf(GL_FRONT, GL_SHININESS, material.shininess);
+
   if (textureID != 0) {
     glEnable(GL_TEXTURE_2D);
     glBindTexture(GL_TEXTURE_2D, textureID);
@@ -109,14 +114,21 @@ std::optional<Model> loadModel(const std::string& name,
 
   std::string line;
   while (std::getline(file, line)) {
+    if (line.empty() || line[0] == '#') continue;
     std::istringstream iss(line);
     std::string type;
     iss >> type;
 
     if (type == "v") {
-      glm::vec3 vertex;
-      iss >> vertex.x >> vertex.y >> vertex.z;
-      model.addVertex(vertex);
+      glm::vec3 vertex, normal;
+      glm::vec2 uv;
+      // Format: v x y z nx ny nz u v
+      if (iss >> vertex.x >> vertex.y >> vertex.z >> normal.x >> normal.y >>
+          normal.z >> uv.x >> uv.y) {
+        model.addVertex(vertex);
+        model.addNormal(normal);
+        model.addTexCoord(uv);
+      }
     } else if (type == "f") {
       uint32_t index;
       std::string vertex1, vertex2, vertex3;

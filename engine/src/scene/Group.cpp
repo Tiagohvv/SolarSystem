@@ -1,8 +1,6 @@
+#include <GL/glew.h>
 #include "Group.hpp"
-
-#include <GL/gl.h>
 #include <tinyxml2.h>
-
 #include <glm/ext/matrix_transform.hpp>
 #include <glm/ext/quaternion_geometric.hpp>
 #include <glm/gtc/type_ptr.hpp>
@@ -129,50 +127,45 @@ Group::Group(tinyxml2::XMLElement* element) {
           tinyxml2::XMLElement* colorElement =
               modelElement->FirstChildElement("color");
           if (colorElement != nullptr) {
-            // Material material;
+            Material material;
             tinyxml2::XMLElement* diffuse =
                 colorElement->FirstChildElement("diffuse");
             if (diffuse) {
-              float r = diffuse->FloatAttribute("R", 200.0f) / 255.0f;
-              float g = diffuse->FloatAttribute("G", 200.0f) / 255.0f;
-              float b = diffuse->FloatAttribute("B", 200.0f) / 255.0f;
-              // Store diffuse: glm::vec4(r, g, b, 1.0f)
+              material.diffuse.r = diffuse->FloatAttribute("R", 200.0f) / 255.0f;
+              material.diffuse.g = diffuse->FloatAttribute("G", 200.0f) / 255.0f;
+              material.diffuse.b = diffuse->FloatAttribute("B", 200.0f) / 255.0f;
             }
             tinyxml2::XMLElement* ambient =
                 colorElement->FirstChildElement("ambient");
             if (ambient) {
-              float r = ambient->FloatAttribute("R", 50.0f) / 255.0f;
-              float g = ambient->FloatAttribute("G", 50.0f) / 255.0f;
-              float b = ambient->FloatAttribute("B", 50.0f) / 255.0f;
-              // Store ambient: glm::vec4(r, g, b, 1.0f)
+              material.ambient.r = ambient->FloatAttribute("R", 50.0f) / 255.0f;
+              material.ambient.g = ambient->FloatAttribute("G", 50.0f) / 255.0f;
+              material.ambient.b = ambient->FloatAttribute("B", 50.0f) / 255.0f;
             }
             tinyxml2::XMLElement* specular =
                 colorElement->FirstChildElement("specular");
             if (specular) {
-              float r = specular->FloatAttribute("R", 0.0f) / 255.0f;
-              float g = specular->FloatAttribute("G", 0.0f) / 255.0f;
-              float b = specular->FloatAttribute("B", 0.0f) / 255.0f;
-              // Store specular: glm::vec4(r, g, b, 1.0f)
+              material.specular.r = specular->FloatAttribute("R", 0.0f) / 255.0f;
+              material.specular.g = specular->FloatAttribute("G", 0.0f) / 255.0f;
+              material.specular.b = specular->FloatAttribute("B", 0.0f) / 255.0f;
             }
             tinyxml2::XMLElement* emissive =
                 colorElement->FirstChildElement("emissive");
             if (emissive) {
-              float r = emissive->FloatAttribute("R", 0.0f) / 255.0f;
-              float g = emissive->FloatAttribute("G", 0.0f) / 255.0f;
-              float b = emissive->FloatAttribute("B", 0.0f) / 255.0f;
-              // Store emissive: glm::vec4(r, g, b, 1.0f)
+              material.emissive.r = emissive->FloatAttribute("R", 0.0f) / 255.0f;
+              material.emissive.g = emissive->FloatAttribute("G", 0.0f) / 255.0f;
+              material.emissive.b = emissive->FloatAttribute("B", 0.0f) / 255.0f;
             }
             tinyxml2::XMLElement* shininess =
                 colorElement->FirstChildElement("shininess");
             if (shininess) {
-              float s = shininess->FloatAttribute("value", 0.0f);
-              // Store shininess: s
+              material.shininess = shininess->FloatAttribute("value", 0.0f);
             }
-            // loadedModel.value().setMaterial(material);
+            loadedModel.value().setMaterial(material);
           }
 
           loadedModel.value().uploadModeltoGPU();
-          addModel(loadedModel.value());
+          models.push_back(loadedModel.value());
         } else {
           logger.error("Failed to load model from file: " + filename + ".");
         }

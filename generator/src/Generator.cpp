@@ -12,9 +12,19 @@
 #include <array>
 #include <iostream>
 
-int addVertex(std::vector<glm::vec3>& vertices, const glm::vec3& v) {
+glm::vec3 calcularNormal(glm::vec3 p1, glm::vec3 p2, glm::vec3 p3) {
+  glm::vec3 v = p2 - p1;
+  glm::vec3 w = p3 - p1;
+  glm::vec3 cross = glm::cross(v, w);
+  if (glm::length(cross) < 0.0001f) {
+    return glm::vec3(0.0f, 1.0f, 0.0f);
+  }
+  return glm::normalize(cross);
+}
+
+int addVertex(std::vector<Vertex>& vertices, const Vertex& v) {
   for (size_t i = 0; i < vertices.size(); i++) {
-    if (vertices[i] == v) {
+    if (vertices[i].pos == v.pos && vertices[i].normal == v.normal && vertices[i].uv == v.uv) {
       return i;
     }
   }
@@ -26,6 +36,7 @@ Model generator::generatePlane(float length, int divisions) {
   Model vertices;
   float divisionLength = length / divisions;
   float halfLength = length / 2.0f;
+  glm::vec3 normal(0.0f, 1.0f, 0.0f);
 
   for (int z = 0; z < divisions; ++z) {
     for (int x = 0; x < divisions; ++x) {
@@ -39,10 +50,15 @@ Model generator::generatePlane(float length, int divisions) {
       glm::vec3 v3(x1, 0.0f, z0);
       glm::vec3 v4(x0, 0.0f, z1);
 
-      int indice1 = addVertex(vertices.vertexes, v1);
-      int indice2 = addVertex(vertices.vertexes, v2);
-      int indice3 = addVertex(vertices.vertexes, v3);
-      int indice4 = addVertex(vertices.vertexes, v4);
+      float u0 = (float)x / divisions;
+      float v_0 = (float)z / divisions;
+      float u1 = (float)(x + 1) / divisions;
+      float v_1 = (float)(z + 1) / divisions;
+
+      int indice1 = addVertex(vertices.vertexes, {v1, normal, {u0, v_0}});
+      int indice2 = addVertex(vertices.vertexes, {v2, normal, {u1, v_1}});
+      int indice3 = addVertex(vertices.vertexes, {v3, normal, {u1, v_0}});
+      int indice4 = addVertex(vertices.vertexes, {v4, normal, {u0, v_1}});
 
       vertices.indexes.push_back(indice1);
       vertices.indexes.push_back(indice4);
@@ -69,16 +85,22 @@ Model generator::generateBox(float size, int divisions) {
       float x1 = x0 + divisionsSize;
       float y1 = y0 + divisionsSize;
 
+      float u0 = (float)x / divisions;
+      float v_0 = (float)y / divisions;
+      float u1 = (float)(x + 1) / divisions;
+      float v_1 = (float)(y + 1) / divisions;
+
       // Face frontal (+Z)
       glm::vec3 v1(x0, y0, halfSize);
       glm::vec3 v2(x1, y0, halfSize);
       glm::vec3 v3(x0, y1, halfSize);
       glm::vec3 v4(x1, y1, halfSize);
+      glm::vec3 nZ_pos(0.0f, 0.0f, 1.0f);
 
-      int indice1 = addVertex(vertices.vertexes, v1);
-      int indice2 = addVertex(vertices.vertexes, v2);
-      int indice3 = addVertex(vertices.vertexes, v3);
-      int indice4 = addVertex(vertices.vertexes, v4);
+      int indice1 = addVertex(vertices.vertexes, {v1, nZ_pos, {u0, v_0}});
+      int indice2 = addVertex(vertices.vertexes, {v2, nZ_pos, {u1, v_0}});
+      int indice3 = addVertex(vertices.vertexes, {v3, nZ_pos, {u0, v_1}});
+      int indice4 = addVertex(vertices.vertexes, {v4, nZ_pos, {u1, v_1}});
 
       vertices.indexes.push_back(indice1);
       vertices.indexes.push_back(indice2);
@@ -92,11 +114,12 @@ Model generator::generateBox(float size, int divisions) {
       glm::vec3 v6(x0, y1, -halfSize);
       glm::vec3 v7(x1, y0, -halfSize);
       glm::vec3 v8(x1, y1, -halfSize);
+      glm::vec3 nZ_neg(0.0f, 0.0f, -1.0f);
 
-      int indice5 = addVertex(vertices.vertexes, v5);
-      int indice6 = addVertex(vertices.vertexes, v6);
-      int indice7 = addVertex(vertices.vertexes, v7);
-      int indice8 = addVertex(vertices.vertexes, v8);
+      int indice5 = addVertex(vertices.vertexes, {v5, nZ_neg, {1.0f - u0, v_0}});
+      int indice6 = addVertex(vertices.vertexes, {v6, nZ_neg, {1.0f - u0, v_1}});
+      int indice7 = addVertex(vertices.vertexes, {v7, nZ_neg, {1.0f - u1, v_0}});
+      int indice8 = addVertex(vertices.vertexes, {v8, nZ_neg, {1.0f - u1, v_1}});
 
       vertices.indexes.push_back(indice5);
       vertices.indexes.push_back(indice6);
@@ -110,11 +133,12 @@ Model generator::generateBox(float size, int divisions) {
       glm::vec3 v10(x1, -halfSize, y0);
       glm::vec3 v11(x1, -halfSize, y1);
       glm::vec3 v12(x0, -halfSize, y1);
+      glm::vec3 nY_neg(0.0f, -1.0f, 0.0f);
 
-      int indice9 = addVertex(vertices.vertexes, v9);
-      int indice10 = addVertex(vertices.vertexes, v10);
-      int indice11 = addVertex(vertices.vertexes, v11);
-      int indice12 = addVertex(vertices.vertexes, v12);
+      int indice9 = addVertex(vertices.vertexes, {v9, nY_neg, {u0, v_1}});
+      int indice10 = addVertex(vertices.vertexes, {v10, nY_neg, {u1, v_1}});
+      int indice11 = addVertex(vertices.vertexes, {v11, nY_neg, {u1, v_0}});
+      int indice12 = addVertex(vertices.vertexes, {v12, nY_neg, {u0, v_0}});
 
       vertices.indexes.push_back(indice9);
       vertices.indexes.push_back(indice10);
@@ -128,11 +152,12 @@ Model generator::generateBox(float size, int divisions) {
       glm::vec3 v14(x1, halfSize, y0);
       glm::vec3 v15(x0, halfSize, y1);
       glm::vec3 v16(x1, halfSize, y1);
+      glm::vec3 nY_pos(0.0f, 1.0f, 0.0f);
 
-      int indice13 = addVertex(vertices.vertexes, v13);
-      int indice14 = addVertex(vertices.vertexes, v14);
-      int indice15 = addVertex(vertices.vertexes, v15);
-      int indice16 = addVertex(vertices.vertexes, v16);
+      int indice13 = addVertex(vertices.vertexes, {v13, nY_pos, {u0, 1.0f - v_1}});
+      int indice14 = addVertex(vertices.vertexes, {v14, nY_pos, {u1, 1.0f - v_1}});
+      int indice15 = addVertex(vertices.vertexes, {v15, nY_pos, {u0, 1.0f - v_0}});
+      int indice16 = addVertex(vertices.vertexes, {v16, nY_pos, {u1, 1.0f - v_0}});
 
       vertices.indexes.push_back(indice13);
       vertices.indexes.push_back(indice15);
@@ -142,16 +167,16 @@ Model generator::generateBox(float size, int divisions) {
       vertices.indexes.push_back(indice16);
 
       // Face esquerda (-X)
-
       glm::vec3 v17(-halfSize, y0, x0);
       glm::vec3 v18(-halfSize, y0, x1);
       glm::vec3 v19(-halfSize, y1, x0);
       glm::vec3 v20(-halfSize, y1, x1);
+      glm::vec3 nX_neg(-1.0f, 0.0f, 0.0f);
 
-      int indice17 = addVertex(vertices.vertexes, v17);
-      int indice18 = addVertex(vertices.vertexes, v18);
-      int indice19 = addVertex(vertices.vertexes, v19);
-      int indice20 = addVertex(vertices.vertexes, v20);
+      int indice17 = addVertex(vertices.vertexes, {v17, nX_neg, {u0, v_0}});
+      int indice18 = addVertex(vertices.vertexes, {v18, nX_neg, {u1, v_0}});
+      int indice19 = addVertex(vertices.vertexes, {v19, nX_neg, {u0, v_1}});
+      int indice20 = addVertex(vertices.vertexes, {v20, nX_neg, {u1, v_1}});
 
       vertices.indexes.push_back(indice17);
       vertices.indexes.push_back(indice18);
@@ -161,16 +186,16 @@ Model generator::generateBox(float size, int divisions) {
       vertices.indexes.push_back(indice19);
 
       // Face direita (+X)
-
       glm::vec3 v21(halfSize, y0, x0);
       glm::vec3 v22(halfSize, y0, x1);
       glm::vec3 v23(halfSize, y1, x0);
       glm::vec3 v24(halfSize, y1, x1);
+      glm::vec3 nX_pos(1.0f, 0.0f, 0.0f);
 
-      int indice21 = addVertex(vertices.vertexes, v21);
-      int indice22 = addVertex(vertices.vertexes, v22);
-      int indice23 = addVertex(vertices.vertexes, v23);
-      int indice24 = addVertex(vertices.vertexes, v24);
+      int indice21 = addVertex(vertices.vertexes, {v21, nX_pos, {1.0f - u0, v_0}});
+      int indice22 = addVertex(vertices.vertexes, {v22, nX_pos, {1.0f - u1, v_0}});
+      int indice23 = addVertex(vertices.vertexes, {v23, nX_pos, {1.0f - u0, v_1}});
+      int indice24 = addVertex(vertices.vertexes, {v24, nX_pos, {1.0f - u1, v_1}});
 
       vertices.indexes.push_back(indice21);
       vertices.indexes.push_back(indice23);
@@ -187,10 +212,8 @@ Model generator::generateSphere(float radius, int slices, int stacks) {
   Model vertices;
 
   for (int i = 0; i < stacks; ++i) {
-    float stackAngle1 =
-        M_PI / 2 - i * (M_PI / stacks);  // Ângulo da stack atual
-    float stackAngle2 =
-        M_PI / 2 - (i + 1) * (M_PI / stacks);  // Ângulo da próxima stack
+    float stackAngle1 = M_PI / 2 - i * (M_PI / stacks);
+    float stackAngle2 = M_PI / 2 - (i + 1) * (M_PI / stacks);
 
     float xy1 = radius * cos(stackAngle1);
     float z1 = radius * sin(stackAngle1);
@@ -199,9 +222,8 @@ Model generator::generateSphere(float radius, int slices, int stacks) {
     float z2 = radius * sin(stackAngle2);
 
     for (int j = 0; j < slices; ++j) {
-      float sliceAngle1 = j * (2 * M_PI / slices);  // Ângulo do slice atual
-      float sliceAngle2 =
-          (j + 1) * (2 * M_PI / slices);  // Ângulo do próximo slice
+      float sliceAngle1 = j * (2 * M_PI / slices);
+      float sliceAngle2 = (j + 1) * (2 * M_PI / slices);
 
       float x1 = xy1 * cos(sliceAngle1);
       float y1 = xy1 * sin(sliceAngle1);
@@ -220,10 +242,20 @@ Model generator::generateSphere(float radius, int slices, int stacks) {
       glm::vec3 v3(x3, y3, z2);
       glm::vec3 v4(x4, y4, z2);
 
-      int indice1 = addVertex(vertices.vertexes, v1);
-      int indice2 = addVertex(vertices.vertexes, v2);
-      int indice3 = addVertex(vertices.vertexes, v3);
-      int indice4 = addVertex(vertices.vertexes, v4);
+      glm::vec3 n1 = glm::normalize(v1);
+      glm::vec3 n2 = glm::normalize(v2);
+      glm::vec3 n3 = glm::normalize(v3);
+      glm::vec3 n4 = glm::normalize(v4);
+
+      glm::vec2 uv1((float)j / slices, 1.0f - (float)i / stacks);
+      glm::vec2 uv2((float)(j + 1) / slices, 1.0f - (float)i / stacks);
+      glm::vec2 uv3((float)j / slices, 1.0f - (float)(i + 1) / stacks);
+      glm::vec2 uv4((float)(j + 1) / slices, 1.0f - (float)(i + 1) / stacks);
+
+      int indice1 = addVertex(vertices.vertexes, {v1, n1, uv1});
+      int indice2 = addVertex(vertices.vertexes, {v2, n2, uv2});
+      int indice3 = addVertex(vertices.vertexes, {v3, n3, uv3});
+      int indice4 = addVertex(vertices.vertexes, {v4, n4, uv4});
 
       vertices.indexes.push_back(indice1);
       vertices.indexes.push_back(indice3);
@@ -237,11 +269,11 @@ Model generator::generateSphere(float radius, int slices, int stacks) {
   return vertices;
 }
 
-Model generator::generateCone(float radius, float height, int slices,
-                              int stacks) {
+Model generator::generateCone(float radius, float height, int slices, int stacks) {
   Model vertices;
 
   // Base do cone
+  glm::vec3 nBase(0.0f, -1.0f, 0.0f);
   for (int i = 0; i < slices; ++i) {
     float angle1 = i * (2 * M_PI / slices);
     float angle2 = (i + 1) * (2 * M_PI / slices);
@@ -255,9 +287,13 @@ Model generator::generateCone(float radius, float height, int slices,
     glm::vec3 v2(x1, 0.0f, z1);
     glm::vec3 v3(x2, 0.0f, z2);
 
-    int indice1 = addVertex(vertices.vertexes, v1);
-    int indice2 = addVertex(vertices.vertexes, v2);
-    int indice3 = addVertex(vertices.vertexes, v3);
+    glm::vec2 uv1(0.5f, 0.5f);
+    glm::vec2 uv2(0.5f + 0.5f * cos(angle1), 0.5f + 0.5f * sin(angle1));
+    glm::vec2 uv3(0.5f + 0.5f * cos(angle2), 0.5f + 0.5f * sin(angle2));
+
+    int indice1 = addVertex(vertices.vertexes, {v1, nBase, uv1});
+    int indice2 = addVertex(vertices.vertexes, {v2, nBase, uv2});
+    int indice3 = addVertex(vertices.vertexes, {v3, nBase, uv3});
 
     vertices.indexes.push_back(indice1);
     vertices.indexes.push_back(indice2);
@@ -290,10 +326,18 @@ Model generator::generateCone(float radius, float height, int slices,
       glm::vec3 v6(x3, stackHeight2, z3);
       glm::vec3 v7(x4, stackHeight2, z4);
 
-      int indice4 = addVertex(vertices.vertexes, v4);
-      int indice5 = addVertex(vertices.vertexes, v5);
-      int indice6 = addVertex(vertices.vertexes, v6);
-      int indice7 = addVertex(vertices.vertexes, v7);
+      glm::vec3 n4 = glm::normalize(glm::vec3(cos(angle1) * height / radius, radius / height, sin(angle1) * height / radius));
+      glm::vec3 n5 = glm::normalize(glm::vec3(cos(angle2) * height / radius, radius / height, sin(angle2) * height / radius));
+
+      glm::vec2 uv4((float)j / slices, (float)i / stacks);
+      glm::vec2 uv5((float)(j + 1) / slices, (float)i / stacks);
+      glm::vec2 uv6((float)j / slices, (float)(i + 1) / stacks);
+      glm::vec2 uv7((float)(j + 1) / slices, (float)(i + 1) / stacks);
+
+      int indice4 = addVertex(vertices.vertexes, {v4, n4, uv4});
+      int indice5 = addVertex(vertices.vertexes, {v5, n5, uv5});
+      int indice6 = addVertex(vertices.vertexes, {v6, n4, uv6});
+      int indice7 = addVertex(vertices.vertexes, {v7, n5, uv7});
 
       vertices.indexes.push_back(indice4);
       vertices.indexes.push_back(indice6);
@@ -307,11 +351,11 @@ Model generator::generateCone(float radius, float height, int slices,
   return vertices;
 }
 
-Model generator::generateCylinder(float radius, float height, int slices,
-                                  int stacks) {
+Model generator::generateCylinder(float radius, float height, int slices, int stacks) {
   Model vertices;
 
   // Base do cilindro
+  glm::vec3 nBase(0.0f, -1.0f, 0.0f);
   for (int i = 0; i < slices; ++i) {
     float angle1 = i * (2 * M_PI / slices);
     float angle2 = (i + 1) * (2 * M_PI / slices);
@@ -325,9 +369,13 @@ Model generator::generateCylinder(float radius, float height, int slices,
     glm::vec3 v2(x1, 0.0f, z1);
     glm::vec3 v3(x2, 0.0f, z2);
 
-    int indice1 = addVertex(vertices.vertexes, v1);
-    int indice2 = addVertex(vertices.vertexes, v2);
-    int indice3 = addVertex(vertices.vertexes, v3);
+    glm::vec2 uv1(0.75f, 0.8125f);
+    glm::vec2 uv2(0.75f + 0.1875f * cos(angle1), 0.8125f + 0.1875f * sin(angle1));
+    glm::vec2 uv3(0.75f + 0.1875f * cos(angle2), 0.8125f + 0.1875f * sin(angle2));
+
+    int indice1 = addVertex(vertices.vertexes, {v1, nBase, uv1});
+    int indice2 = addVertex(vertices.vertexes, {v2, nBase, uv2});
+    int indice3 = addVertex(vertices.vertexes, {v3, nBase, uv3});
 
     vertices.indexes.push_back(indice1);
     vertices.indexes.push_back(indice2);
@@ -335,6 +383,7 @@ Model generator::generateCylinder(float radius, float height, int slices,
   }
 
   // Topo do cilindro
+  glm::vec3 nTopo(0.0f, 1.0f, 0.0f);
   for (int i = 0; i < slices; ++i) {
     float angle1 = i * (2 * M_PI / slices);
     float angle2 = (i + 1) * (2 * M_PI / slices);
@@ -348,9 +397,13 @@ Model generator::generateCylinder(float radius, float height, int slices,
     glm::vec3 v5(x1, height, z1);
     glm::vec3 v6(x2, height, z2);
 
-    int indice4 = addVertex(vertices.vertexes, v4);
-    int indice5 = addVertex(vertices.vertexes, v5);
-    int indice6 = addVertex(vertices.vertexes, v6);
+    glm::vec2 uv4(0.25f, 0.8125f);
+    glm::vec2 uv5(0.25f + 0.1875f * cos(angle1), 0.8125f + 0.1875f * sin(angle1));
+    glm::vec2 uv6(0.25f + 0.1875f * cos(angle2), 0.8125f + 0.1875f * sin(angle2));
+
+    int indice4 = addVertex(vertices.vertexes, {v4, nTopo, uv4});
+    int indice5 = addVertex(vertices.vertexes, {v5, nTopo, uv5});
+    int indice6 = addVertex(vertices.vertexes, {v6, nTopo, uv6});
 
     vertices.indexes.push_back(indice6);
     vertices.indexes.push_back(indice5);
@@ -376,10 +429,18 @@ Model generator::generateCylinder(float radius, float height, int slices,
       glm::vec3 v9(x1, stackHeight2, z1);
       glm::vec3 v10(x2, stackHeight2, z2);
 
-      int indice7 = addVertex(vertices.vertexes, v7);
-      int indice8 = addVertex(vertices.vertexes, v8);
-      int indice9 = addVertex(vertices.vertexes, v9);
-      int indice10 = addVertex(vertices.vertexes, v10);
+      glm::vec3 n7(cos(angle1), 0.0f, sin(angle1));
+      glm::vec3 n8(cos(angle2), 0.0f, sin(angle2));
+
+      glm::vec2 uv7((float)j / slices, 0.625f * stackHeight1 / height);
+      glm::vec2 uv8((float)(j + 1) / slices, 0.625f * stackHeight1 / height);
+      glm::vec2 uv9((float)j / slices, 0.625f * stackHeight2 / height);
+      glm::vec2 uv10((float)(j + 1) / slices, 0.625f * stackHeight2 / height);
+
+      int indice7 = addVertex(vertices.vertexes, {v7, n7, uv7});
+      int indice8 = addVertex(vertices.vertexes, {v8, n8, uv8});
+      int indice9 = addVertex(vertices.vertexes, {v9, n7, uv9});
+      int indice10 = addVertex(vertices.vertexes, {v10, n8, uv10});
 
       vertices.indexes.push_back(indice7);
       vertices.indexes.push_back(indice9);
@@ -393,8 +454,7 @@ Model generator::generateCylinder(float radius, float height, int slices,
   return vertices;
 }
 
-Model generator::generateTorus(float innerRadius, float outerRadius, int slices,
-                               int stacks) {
+Model generator::generateTorus(float innerRadius, float outerRadius, int slices, int stacks) {
   Model vertices;
 
   float tubeRadius = (outerRadius - innerRadius) / 2.0f;
@@ -408,20 +468,26 @@ Model generator::generateTorus(float innerRadius, float outerRadius, int slices,
       float sliceAngle1 = j * (2 * M_PI / slices);
       float sliceAngle2 = (j + 1) * (2 * M_PI / slices);
 
-      auto torusPoint = [&](float sa, float sla) -> glm::vec3 {
-        float r = centerRadius + tubeRadius * cos(sla);
-        return glm::vec3(r * cos(sa), r * sin(sa), tubeRadius * sin(sla));
-      };
+      float r1 = centerRadius + tubeRadius * cos(sliceAngle1);
+      float r2 = centerRadius + tubeRadius * cos(sliceAngle2);
 
-      glm::vec3 p1 = torusPoint(stackAngle1, sliceAngle1);
-      glm::vec3 p2 = torusPoint(stackAngle2, sliceAngle1);
-      glm::vec3 p3 = torusPoint(stackAngle1, sliceAngle2);
-      glm::vec3 p4 = torusPoint(stackAngle2, sliceAngle2);
+      glm::vec3 p1(r1 * cos(stackAngle1), r1 * sin(stackAngle1), tubeRadius * sin(sliceAngle1));
+      glm::vec3 p2(r1 * cos(stackAngle2), r1 * sin(stackAngle2), tubeRadius * sin(sliceAngle1));
+      glm::vec3 p3(r2 * cos(stackAngle1), r2 * sin(stackAngle1), tubeRadius * sin(sliceAngle2));
+      glm::vec3 p4(r2 * cos(stackAngle2), r2 * sin(stackAngle2), tubeRadius * sin(sliceAngle2));
 
-      int indice1 = addVertex(vertices.vertexes, p1);
-      int indice2 = addVertex(vertices.vertexes, p2);
-      int indice3 = addVertex(vertices.vertexes, p3);
-      int indice4 = addVertex(vertices.vertexes, p4);
+      glm::vec3 n1 = calcularNormal(p1, p2, p3);
+      glm::vec3 n2 = calcularNormal(p2, p4, p3);
+
+      glm::vec2 uv1((float)i / stacks, (float)j / slices);
+      glm::vec2 uv2((float)(i + 1) / stacks, (float)j / slices);
+      glm::vec2 uv3((float)i / stacks, (float)(j + 1) / slices);
+      glm::vec2 uv4((float)(i + 1) / stacks, (float)(j + 1) / slices);
+
+      int indice1 = addVertex(vertices.vertexes, {p1, n1, uv1});
+      int indice2 = addVertex(vertices.vertexes, {p2, n1, uv2});
+      int indice3 = addVertex(vertices.vertexes, {p3, n1, uv3});
+      int indice4 = addVertex(vertices.vertexes, {p4, n2, uv4});
 
       vertices.indexes.push_back(indice1);
       vertices.indexes.push_back(indice2);
@@ -436,9 +502,6 @@ Model generator::generateTorus(float innerRadius, float outerRadius, int slices,
   return vertices;
 }
 
-/**
- * @brief Computes a point on a Bezier patch given precomputed coefficient matrices.
- */
 static glm::vec3 getBezierPoint(float u, float v,
                                  const glm::mat4& CX,
                                  const glm::mat4& CY,
@@ -449,16 +512,7 @@ static glm::vec3 getBezierPoint(float u, float v,
                    glm::dot(U, CZ * V));
 }
 
-/**
- * @brief Generates a 3D model of a Bezier surface from a patch file.
- *
- * @param patchFile The path to the patch file.
- * @param tessellation The number of subdivisions along each axis for each
- * patch.
- * @return Model A model object containing the generated vertices and indices.
- */
-Model generator::generateBezierSurface(const std::string& patchFile,
-                                       int tessellation) {
+Model generator::generateBezierSurface(const std::string& patchFile, int tessellation) {
   Model model;
 
   std::ifstream file(patchFile);
@@ -468,10 +522,10 @@ Model generator::generateBezierSurface(const std::string& patchFile,
   }
 
   int numPatches;
-  file >> numPatches; // Read the number of patches
+  file >> numPatches;
 
-  std::vector<std::vector<int>> patches(numPatches, std::vector<int>(16)); // Matrix
-  for (int i = 0; i < numPatches; ++i) { // Parse
+  std::vector<std::vector<int>> patches(numPatches, std::vector<int>(16));
+  for (int i = 0; i < numPatches; ++i) {
     for (int j = 0; j < 16; ++j) {
       file >> patches[i][j];
       if (j < 15) {
@@ -482,10 +536,10 @@ Model generator::generateBezierSurface(const std::string& patchFile,
   }
 
   int numControlPoints;
-  file >> numControlPoints; // Read Control Points
+  file >> numControlPoints;
 
   std::vector<glm::vec3> controlPoints(numControlPoints);
-  for (int i = 0; i < numControlPoints; ++i) { // Parse
+  for (int i = 0; i < numControlPoints; ++i) {
     char comma;
     file >> controlPoints[i].x >> comma >> controlPoints[i].y >> comma >>
         controlPoints[i].z;
@@ -502,7 +556,7 @@ Model generator::generateBezierSurface(const std::string& patchFile,
   );
   glm::mat4 MT = glm::transpose(M);
 
-  for (const auto& patchIndices : patches) { // Faz 3 matrizes, uma para cada eixo
+  for (const auto& patchIndices : patches) {
     glm::mat4 PX, PY, PZ;
     for (int i = 0; i < 4; ++i) {
       for (int j = 0; j < 4; ++j) {
@@ -513,38 +567,37 @@ Model generator::generateBezierSurface(const std::string& patchFile,
       }
     }
 
-    // Precompute C = M * P * MT for each coordinate
     glm::mat4 CX = M * PX * MT;
     glm::mat4 CY = M * PY * MT;
     glm::mat4 CZ = M * PZ * MT;
 
-    float step = 1.0f / tessellation;
-    std::vector<std::vector<int>> grid(tessellation + 1,
-                                       std::vector<int>(tessellation + 1));
-
-    for (int i = 0; i <= tessellation; ++i) {
-      for (int j = 0; j <= tessellation; ++j) {
-        glm::vec3 p = getBezierPoint(i * step, j * step, CX, CY, CZ);
-        grid[i][j] = addVertex(model.vertexes, p);
-      }
-    }
-
     for (int i = 0; i < tessellation; ++i) {
       for (int j = 0; j < tessellation; ++j) {
-        int iA = grid[i][j];
-        int iB = grid[i][j + 1];
-        int iC = grid[i + 1][j];
-        int iD = grid[i + 1][j + 1];
+        float u1 = (float)i / tessellation;
+        float u2 = (float)(i + 1) / tessellation;
+        float v1 = (float)j / tessellation;
+        float v2 = (float)(j + 1) / tessellation;
 
-        // Triangle 1: A, C, D
-        model.indexes.push_back(iA);
-        model.indexes.push_back(iC);
-        model.indexes.push_back(iD);
+        glm::vec3 p1 = getBezierPoint(u1, v1, CX, CY, CZ);
+        glm::vec3 p2 = getBezierPoint(u2, v1, CX, CY, CZ);
+        glm::vec3 p3 = getBezierPoint(u1, v2, CX, CY, CZ);
+        glm::vec3 p4 = getBezierPoint(u2, v2, CX, CY, CZ);
 
-        // Triangle 2: A, D, B
-        model.indexes.push_back(iA);
-        model.indexes.push_back(iD);
-        model.indexes.push_back(iB);
+        glm::vec3 n1 = calcularNormal(p1, p2, p3);
+        glm::vec3 n2 = calcularNormal(p2, p4, p3);
+
+        int id1 = addVertex(model.vertexes, {p1, n1, {u1, v1}});
+        int id2 = addVertex(model.vertexes, {p2, n1, {u2, v1}});
+        int id3 = addVertex(model.vertexes, {p3, n1, {u1, v2}});
+        int id4 = addVertex(model.vertexes, {p4, n2, {u2, v2}});
+
+        model.indexes.push_back(id1);
+        model.indexes.push_back(id2);
+        model.indexes.push_back(id3);
+
+        model.indexes.push_back(id2);
+        model.indexes.push_back(id4);
+        model.indexes.push_back(id3);
       }
     }
   }

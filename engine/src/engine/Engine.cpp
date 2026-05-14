@@ -1,6 +1,6 @@
 #include "engine/Engine.hpp"
 
-#include <GL/gl.h>
+#include <GL/glew.h>
 #include <GLFW/glfw3.h>
 #include <IL/il.h>
 #include <tinyxml2.h>
@@ -122,65 +122,41 @@ bool Engine::initializeFromFile(const std::string& filename) {
   tinyxml2::XMLElement* lightsElement = root->FirstChildElement("lights");
 
   if (lightsElement != nullptr) {
+    int lightId = 0;
     for (tinyxml2::XMLElement* lightElement =
              lightsElement->FirstChildElement("light");
-         lightElement != nullptr;
-         lightElement = lightElement->NextSiblingElement("light")) {
+         lightElement != nullptr && lightId < 8;
+         lightElement = lightElement->NextSiblingElement("light"), ++lightId) {
+      
+      GLenum lightEnum = GL_LIGHT0 + lightId;
+      glEnable(lightEnum);
+
       std::string typeStr = lightElement->Attribute("type");
-
-      // Read light type and store it (e.g. LightType::POINT, DIRECTIONAL, SPOTLIGHT)
-      // LightType type;
+      
+      float pos[4] = {0, 0, 0, 1}; // Default point
       if (typeStr == "directional") {
-        // type = LightType::DIRECTIONAL;
-      } else if (typeStr == "point") {
-        // type = LightType::POINT;
-      } else if (typeStr == "spotlight" || typeStr == "spot") {
-        // type = LightType::SPOTLIGHT;
+        pos[3] = 0.0f; // Directional light
+        pos[0] = lightElement->FloatAttribute("dirX", 0.0f);
+        pos[1] = lightElement->FloatAttribute("dirY", 0.0f);
+        pos[2] = lightElement->FloatAttribute("dirZ", 0.0f);
       } else {
-        logger.error("Unknown light type: " + typeStr);
-        continue;
+        pos[0] = lightElement->FloatAttribute("posX", 0.0f);
+        pos[1] = lightElement->FloatAttribute("posY", 0.0f);
+        pos[2] = lightElement->FloatAttribute("posZ", 0.0f);
       }
 
-      // Read light position if not directional
-      if (typeStr != "directional") {
-        float x = lightElement->FloatAttribute("posx", 0.0f);
-        float y = lightElement->FloatAttribute("posy", 0.0f);
-        float z = lightElement->FloatAttribute("posz", 0.0f);
+      glLightfv(lightEnum, GL_POSITION, pos);
 
-        if (lightElement->Attribute("posX"))
-          x = lightElement->FloatAttribute("posX");
-        if (lightElement->Attribute("posY"))
-          y = lightElement->FloatAttribute("posY");
-        if (lightElement->Attribute("posZ"))
-          z = lightElement->FloatAttribute("posZ");
-
-        // Store position: glm::vec3(x, y, z)
-      }
-
-      // Read light direction if not point
-      if (typeStr != "point") {
-        float x = lightElement->FloatAttribute("dirx", 0.0f);
-        float y = lightElement->FloatAttribute("diry", 0.0f);
-        float z = lightElement->FloatAttribute("dirz", 0.0f);
-
-        if (lightElement->Attribute("dirX"))
-          x = lightElement->FloatAttribute("dirX");
-        if (lightElement->Attribute("dirY"))
-          y = lightElement->FloatAttribute("dirY");
-        if (lightElement->Attribute("dirZ"))
-          z = lightElement->FloatAttribute("dirZ");
-
-        // Store direction: glm::vec3(x, y, z)
-      }
-
-      // Read cutoff if spotlight
-      if (typeStr == "spotlight" || typeStr == "spot") {
+      if (typeStr == "spot" || typeStr == "spotlight") {
+        float dir[3] = {0, 0, 0};
+        dir[0] = lightElement->FloatAttribute("dirX", 0.0f);
+        dir[1] = lightElement->FloatAttribute("dirY", 0.0f);
+        dir[2] = lightElement->FloatAttribute("dirZ", 0.0f);
         float cutoff = lightElement->FloatAttribute("cutoff", 45.0f);
-        // Store cutoff: cutoff
-      }
 
-      // Add light to scene
-      // scene.addLight(parsedLight);
+        glLightfv(lightEnum, GL_SPOT_DIRECTION, dir);
+        glLightf(lightEnum, GL_SPOT_CUTOFF, cutoff);
+      }
     }
   }
 
@@ -273,7 +249,10 @@ void Engine::render(float time) {
 
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-  glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+  glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+  glEnable(GL_TEXTURE_2D);
+  glEnable(GL_LIGHTING);
+  glEnable(GL_RESCALE_NORMAL);
 
   glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 

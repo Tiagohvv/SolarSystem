@@ -133,8 +133,10 @@ void saveTo3DFile(std::string& filename, const Model& vertices) {
     return;
   }
 
-  for (const auto& vertex : vertices.vertexes) {
-    file << "v " << vertex.x << " " << vertex.y << " " << vertex.z << "\n";
+  for (const auto& v : vertices.vertexes) {
+    file << "v " << v.pos.x << " " << v.pos.y << " " << v.pos.z << " "
+         << v.normal.x << " " << v.normal.y << " " << v.normal.z << " "
+         << v.uv.x << " " << v.uv.y << "\n";
   }
   for (size_t i = 0; i < vertices.indexes.size(); i += 3) {
     // OBJ indices start at 1, not at 0
