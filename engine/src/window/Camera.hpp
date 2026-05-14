@@ -1,9 +1,13 @@
 #pragma once
 
+#include <GL/glew.h>
 #define GLFW_INCLUDE_GLU
 #include <GLFW/glfw3.h>
 
 #include <glm/glm.hpp>
+#include <string>
+
+#include "scene/Group.hpp"
 
 enum class CameraMode { STATIC, ROTATE };
 
@@ -16,13 +20,14 @@ class Camera {
   glm::vec3 lookingAt = glm::vec3(0.0f, 0.0f, 0.0f);
   glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f);
   CameraMode mode = CameraMode::STATIC;
-  float turntableAngle = 0.0f;
   float turntableRadius = 5.0f;
   float yaw = -90.0f;
   float pitch = 0.0f;
   float sensitivity = 0.1f;
   bool firstMouse = true;
   double lastX, lastY;
+  Group* followingGroup = nullptr;
+  glm::vec3 relativeOffset = glm::vec3(0.0f);
 
  public:
   Camera(float fov = 45.0f, float near = 0.001f, float far = 2000.0f,
@@ -51,7 +56,12 @@ class Camera {
   void processMouseMovement(double xpos, double ypos);
   void processScroll(double yoffset);
   void update(double deltaTime);
-  void updateView();
   void setMode(CameraMode newMode);
   CameraMode getMode() { return mode; }
+  void setFollowingGroup(Group* group);
+  Group* getFollowingGroup() { return followingGroup; }
+
+ private:
+  void updateView();
+  void syncInternalState();
 };

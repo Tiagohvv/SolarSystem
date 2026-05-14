@@ -4,7 +4,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Optional
 
-SPHERE = "assets/models/sphere.3d" # ./build/generator/cg-generator sphere 1 10 10 sphere.3d
+SPHERE = "assets/models/sphere_1_30_30.3d" # ./build/generator/cg-generator sphere 1 10 10 sphere.3d
 TORUS  = "assets/models/torus.3d" # ./build/generator/cg-generator torus 1.2 1.6 10 10 torus.3d
 
 @dataclass
@@ -200,6 +200,7 @@ def make_moon_group(moon: Moon, index: int) -> ET.Element:
 
 def make_planet_group(planet: Planet) -> ET.Element:
     group = ET.Element("group")
+    group.set("name", planet.name.capitalize())
     group.append(ET.Comment(f" {planet.name} "))
     tf = ET.SubElement(group, "transform")
 
@@ -230,7 +231,7 @@ def make_planet_group(planet: Planet) -> ET.Element:
         add_rotate_timed(clouds_tf, planet.spin_period * 0.8)
         add_rotate_static(clouds_tf, -90, x=1, y=0, z=0)
         # Larger than the planet to avoid Z-fighting
-        cloud_size = planet.size * 1.08
+        cloud_size = planet.size * 1.03
         add_scale(clouds_tf, cloud_size, cloud_size, cloud_size)
         clouds_group.append(make_model(SPHERE, texture=f"assets/textures/{planet.name}_clouds.png"))
         group.append(clouds_group)
@@ -319,6 +320,7 @@ def generate(output_path: str = "assets/scenes/solar_system.xml") -> None:
 
     # Sun at origin (with self-rotation)
     sun_group = ET.SubElement(root_group, "group")
+    sun_group.set("name", "Sun")
     sun_group.append(ET.Comment(" Sun "))
     sun_tf = ET.SubElement(sun_group, "transform")
     add_rotate_timed(sun_tf, SUN_SPIN_PERIOD)

@@ -11,9 +11,11 @@
 
 class Group {
  private:
+  std::string name;
   std::vector<Group> children;
   std::vector<Model> models;
   std::vector<std::unique_ptr<Transformation>> transformations;
+  glm::mat4 globalMatrix = glm::mat4(1.0f);
 
  public:
   Group() {};
@@ -28,10 +30,16 @@ class Group {
   Group& operator=(Group&&) = default;
 
   void render(float time);
+  void update(float time, const glm::mat4& parentMatrix);
   void addChild(Group child) { children.push_back(std::move(child)); }
   void addModel(Model model) { models.push_back(std::move(model)); }
   const std::vector<Group>& getChildren() const { return children; }
+  std::vector<Group>& getChildren() { return children; }
   const std::vector<Model>& getModels() const { return models; }
+  std::vector<Model>& getModels() { return models; }
+  const std::string& getName() const { return name; }
+  void setName(const std::string& name) { this->name = name; }
+  glm::vec3 getGlobalPosition() const { return glm::vec3(globalMatrix[3]); }
   void clear();
 };
 

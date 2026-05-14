@@ -40,6 +40,29 @@ void UI::render() {
   Engine* engine =
       static_cast<Engine*>(glfwGetWindowUserPointer(window->getGlfwWindow()));
   if (engine) {
+    if (ImGui::CollapsingHeader("Camera", ImGuiTreeNodeFlags_DefaultOpen)) {
+      Camera& cam = engine->getCamera();
+      Group* currentFollow = cam.getFollowingGroup();
+
+      std::vector<Group*> namedGroups;
+      engine->getScene()->findNamedGroups(namedGroups);
+
+      const char* preview =
+          currentFollow ? currentFollow->getName().c_str() : "Origem";
+      if (ImGui::BeginCombo("Follow", preview)) {
+        if (ImGui::Selectable("Origem", currentFollow == nullptr)) {
+          cam.setFollowingGroup(nullptr);
+        }
+        for (auto* group : namedGroups) {
+          if (ImGui::Selectable(group->getName().c_str(),
+                                currentFollow == group)) {
+            cam.setFollowingGroup(group);
+          }
+        }
+        ImGui::EndCombo();
+      }
+    }
+
     Scene* scene = engine->getScene();
     if (scene) {
       DrawGroupTree(*scene->getRoot(), "World", NodeType::WORLD);

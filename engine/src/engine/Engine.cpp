@@ -212,6 +212,7 @@ void Engine::run() {
 
     glfwPollEvents();
 
+    scene.update(static_cast<float>(currentTime));
     camera.update(deltaTime);
 
     render(static_cast<float>(currentTime));

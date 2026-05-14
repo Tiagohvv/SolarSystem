@@ -10,18 +10,19 @@
 #include "Logger.hpp"
 #include "Utils.hpp"
 #include "engine/TextureManager.hpp"
+#include "engine/ModelManager.hpp"
 
 static debug::Logger logger;
 
 void Group::render(float time) {
   glPushMatrix();
 
-  glm::mat4 modelMatrix = glm::mat4(1.0f);
+  glm::mat4 localMatrix = glm::mat4(1.0f);
   for (const auto& transformation : transformations) {
-    modelMatrix = transformation->apply(modelMatrix, time);
+    localMatrix = transformation->apply(localMatrix, time);
   }
 
-  glMultMatrixf(glm::value_ptr(modelMatrix));
+  glMultMatrixf(glm::value_ptr(localMatrix));
 
   for (Model& model : models) {
     model.render();
@@ -33,7 +34,25 @@ void Group::render(float time) {
   glPopMatrix();
 }
 
+void Group::update(float time, const glm::mat4& parentMatrix) {
+  glm::mat4 localMatrix = glm::mat4(1.0f);
+  for (const auto& transformation : transformations) {
+    localMatrix = transformation->apply(localMatrix, time);
+  }
+
+  globalMatrix = parentMatrix * localMatrix;
+
+  for (Group& group : children) {
+    group.update(time, globalMatrix);
+  }
+}
+
 Group::Group(tinyxml2::XMLElement* element) {
+  const char* nameAttr = element->Attribute("name");
+  if (nameAttr) {
+    this->name = nameAttr;
+  }
+
   tinyxml2::XMLElement* transformElement =
       element->FirstChildElement("transform");
 
@@ -104,9 +123,9 @@ Group::Group(tinyxml2::XMLElement* element) {
       if (!filePathOpt.has_value()) {
         logger.error("Failed to find model file: " + filename + " in assets.");
       } else {
-        std::optional<Model> loadedModel =
-            loadModel(filename, filePathOpt.value());
-        if (loadedModel.has_value()) {
+        Model loadedModel =
+            ModelManager::getModel(filename, filePathOpt.value());
+        if (loadedModel.getVertexCount() > 0) {
           // Texture
           tinyxml2::XMLElement* textureElement =
               modelElement->FirstChildElement("texture");
@@ -118,11 +137,11 @@ Group::Group(tinyxml2::XMLElement* element) {
             if (texPathOpt.has_value()) {
               uint32_t texID =
                   TextureManager::loadTexture(texPathOpt.value().string());
-              loadedModel.value().setTexture(texID);
+              loadedModel.setTexture(texID);
               std::string ext = texPathOpt.value().extension().string();
               std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
               if (ext == ".png") {
-                loadedModel.value().setTransparent(true);
+                loadedModel.setTransparent(true);
               }
             } else {
               logger.error("Failed to find texture file: " + texFile +
@@ -168,11 +187,10 @@ Group::Group(tinyxml2::XMLElement* element) {
             if (shininess) {
               material.shininess = shininess->FloatAttribute("value", 0.0f);
             }
-            loadedModel.value().setMaterial(material);
+            loadedModel.setMaterial(material);
           }
 
-          loadedModel.value().uploadModeltoGPU();
-          models.push_back(loadedModel.value());
+          models.push_back(loadedModel);
         } else {
           logger.error("Failed to load model from file: " + filename + ".");
         }

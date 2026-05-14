@@ -8,7 +8,9 @@ struct Scene {
 
  public:
   void render(float time);
+  void update(float time);
   void setRoot(Group root) { this->root = std::move(root); }
   Group* getRoot() { return &root; }
+  void findNamedGroups(std::vector<Group*>& namedGroups);
   void clear();
 };
