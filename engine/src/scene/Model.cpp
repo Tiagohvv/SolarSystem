@@ -29,6 +29,12 @@ void Model::render() {
   glMaterialfv(GL_FRONT, GL_EMISSION, (float*)&material.emissive);
   glMaterialf(GL_FRONT, GL_SHININESS, material.shininess);
 
+  if (isTransparent) {
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glDepthMask(GL_FALSE);
+  }
+
   if (textureID != 0) {
     glEnable(GL_TEXTURE_2D);
     glBindTexture(GL_TEXTURE_2D, textureID);
@@ -66,6 +72,12 @@ void Model::render() {
   if (textureID != 0) {
     glBindTexture(GL_TEXTURE_2D, 0);
     glDisable(GL_TEXTURE_2D);
+  }
+
+  // Restore depth writing and disable blending after transparent draw
+  if (isTransparent) {
+    glDepthMask(GL_TRUE);
+    glDisable(GL_BLEND);
   }
 }
 

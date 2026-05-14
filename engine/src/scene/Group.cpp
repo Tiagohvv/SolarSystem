@@ -4,6 +4,8 @@
 #include <glm/ext/matrix_transform.hpp>
 #include <glm/ext/quaternion_geometric.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <algorithm>
+#include <string>
 
 #include "Logger.hpp"
 #include "Utils.hpp"
@@ -117,6 +119,11 @@ Group::Group(tinyxml2::XMLElement* element) {
               uint32_t texID =
                   TextureManager::loadTexture(texPathOpt.value().string());
               loadedModel.value().setTexture(texID);
+              std::string ext = texPathOpt.value().extension().string();
+              std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
+              if (ext == ".png") {
+                loadedModel.value().setTransparent(true);
+              }
             } else {
               logger.error("Failed to find texture file: " + texFile +
                            " in assets.");

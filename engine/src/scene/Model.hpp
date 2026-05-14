@@ -28,6 +28,7 @@ class Model {
 
   uint32_t textureID = 0;
   Material material;
+  bool isTransparent = false;
 
  public:
   Model() : vertexBuffer(0), normalsBuffer(0), texCoordsBuffer(0), indexBuffer(0) {};
@@ -39,6 +40,7 @@ class Model {
   void setTexture(uint32_t texID) { this->textureID = texID; }
   void setMaterial(const Material& mat) { this->material = mat; }
   const Material& getMaterial() const { return material; }
+  void setTransparent(bool t) { this->isTransparent = t; }
 
   void setName(const std::string& name) { this->name = name; }
   const std::string& getName() const { return name; }

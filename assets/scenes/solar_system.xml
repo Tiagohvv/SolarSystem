@@ -6,17 +6,47 @@
     <up x="0" y="1" z="0" />
     <projection fov="60" near="1" far="3000.0000" />
   </camera>
+  <lights>
+    <light type="point" posX="0" posY="0" posZ="0" />
+  </lights>
   <group>
     <!-- Solar System -->
+    <group>
+      <!--Skybox-->
+      <transform>
+        <scale x="-2000.0000" y="2000.0000" z="2000.0000" />
+      </transform>
+      <models>
+        <model file="assets/models/sphere.3d">
+          <texture file="assets/textures/stars.jpg" />
+          <color>
+            <ambient R="100" G="100" B="100" />
+            <diffuse R="200" G="200" B="200" />
+            <specular R="0" G="0" B="0" />
+            <emissive R="255" G="255" B="255" />
+            <shininess value="0" />
+          </color>
+        </model>
+      </models>
+    </group>
     <group>
       <!-- Sun -->
       <transform>
         <rotate time="100.0000" x="0.0000" y="1.0000" z="0.0000" />
-        <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+        <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
         <scale x="6.5000" y="6.5000" z="6.5000" />
       </transform>
       <models>
-        <model file="assets/models/sphere.3d" />
+        <model file="assets/models/sphere.3d">
+          <texture file="assets/textures/sun.jpg" />
+          <color>
+            <ambient R="100" G="100" B="100" />
+            <diffuse R="200" G="200" B="200" />
+            <specular R="0" G="0" B="0" />
+            <emissive R="255" G="255" B="255" />
+            <shininess value="0" />
+          </color>
+        </model>
       </models>
     </group>
     <group>
@@ -29,11 +59,20 @@
         <!-- mercury body -->
         <transform>
           <rotate time="120.0000" x="0.0000" y="1.0000" z="0.0000" />
-          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
           <scale x="0.3800" y="0.3800" z="0.3800" />
         </transform>
         <models>
-          <model file="assets/models/sphere.3d" />
+          <model file="assets/models/sphere.3d">
+            <texture file="assets/textures/mercury.jpg" />
+            <color>
+              <ambient R="100" G="100" B="100" />
+              <diffuse R="200" G="200" B="200" />
+              <specular R="0" G="0" B="0" />
+              <emissive R="0" G="0" B="0" />
+              <shininess value="10" />
+            </color>
+          </model>
         </models>
       </group>
     </group>
@@ -47,11 +86,20 @@
         <!-- venus body -->
         <transform>
           <rotate time="300.0000" x="0.0000" y="1.0000" z="0.0000" />
-          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
           <scale x="0.9500" y="0.9500" z="0.9500" />
         </transform>
         <models>
-          <model file="assets/models/sphere.3d" />
+          <model file="assets/models/sphere.3d">
+            <texture file="assets/textures/venus.jpg" />
+            <color>
+              <ambient R="100" G="100" B="100" />
+              <diffuse R="200" G="200" B="200" />
+              <specular R="0" G="0" B="0" />
+              <emissive R="0" G="0" B="0" />
+              <shininess value="10" />
+            </color>
+          </model>
         </models>
       </group>
     </group>
@@ -65,11 +113,40 @@
         <!-- earth body -->
         <transform>
           <rotate time="20.0000" x="0.0000" y="1.0000" z="0.0000" />
-          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
           <scale x="1.0000" y="1.0000" z="1.0000" />
         </transform>
         <models>
-          <model file="assets/models/sphere.3d" />
+          <model file="assets/models/sphere.3d">
+            <texture file="assets/textures/earth.jpg" />
+            <color>
+              <ambient R="100" G="100" B="100" />
+              <diffuse R="200" G="200" B="200" />
+              <specular R="0" G="0" B="0" />
+              <emissive R="0" G="0" B="0" />
+              <shininess value="10" />
+            </color>
+          </model>
+        </models>
+      </group>
+      <group>
+        <!-- earth clouds -->
+        <transform>
+          <rotate time="16.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <scale x="1.0800" y="1.0800" z="1.0800" />
+        </transform>
+        <models>
+          <model file="assets/models/sphere.3d">
+            <texture file="assets/textures/earth_clouds.png" />
+            <color>
+              <ambient R="100" G="100" B="100" />
+              <diffuse R="200" G="200" B="200" />
+              <specular R="0" G="0" B="0" />
+              <emissive R="0" G="0" B="0" />
+              <shininess value="10" />
+            </color>
+          </model>
         </models>
       </group>
       <group>
@@ -80,11 +157,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.2700" y="0.2700" z="0.2700" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/moon.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -99,11 +185,20 @@
         <!-- mars body -->
         <transform>
           <rotate time="20.5000" x="0.0000" y="1.0000" z="0.0000" />
-          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
           <scale x="0.5300" y="0.5300" z="0.5300" />
         </transform>
         <models>
-          <model file="assets/models/sphere.3d" />
+          <model file="assets/models/sphere.3d">
+            <texture file="assets/textures/mars.jpg" />
+            <color>
+              <ambient R="100" G="100" B="100" />
+              <diffuse R="200" G="200" B="200" />
+              <specular R="0" G="0" B="0" />
+              <emissive R="0" G="0" B="0" />
+              <shininess value="10" />
+            </color>
+          </model>
         </models>
       </group>
       <group>
@@ -114,11 +209,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1300" y="0.1300" z="0.1300" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/moon.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -130,11 +234,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1000" y="0.1000" z="0.1000" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/moon.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -148,12 +261,21 @@
       <group>
         <!-- jupiter body -->
         <transform>
-          <rotate time="35.0000" x="0.0000" y="1.0000" z="0.0000" />
-          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <rotate time="8.3000" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
           <scale x="2.5000" y="2.5000" z="2.5000" />
         </transform>
         <models>
-          <model file="assets/models/sphere.3d" />
+          <model file="assets/models/sphere.3d">
+            <texture file="assets/textures/jupiter.jpg" />
+            <color>
+              <ambient R="100" G="100" B="100" />
+              <diffuse R="200" G="200" B="200" />
+              <specular R="0" G="0" B="0" />
+              <emissive R="0" G="0" B="0" />
+              <shininess value="10" />
+            </color>
+          </model>
         </models>
       </group>
       <group>
@@ -164,11 +286,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.4000" y="0.4000" z="0.4000" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/moon.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -180,11 +311,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.3400" y="0.3400" z="0.3400" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/moon.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -196,11 +336,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.2900" y="0.2900" z="0.2900" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/moon.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -212,11 +361,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.2600" y="0.2600" z="0.2600" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/moon.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -230,12 +388,21 @@
       <group>
         <!-- saturn body -->
         <transform>
-          <rotate time="40.0000" x="0.0000" y="1.0000" z="0.0000" />
-          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <rotate time="9.0000" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
           <scale x="2.1000" y="2.1000" z="2.1000" />
         </transform>
         <models>
-          <model file="assets/models/sphere.3d" />
+          <model file="assets/models/sphere.3d">
+            <texture file="assets/textures/saturn.jpg" />
+            <color>
+              <ambient R="100" G="100" B="100" />
+              <diffuse R="200" G="200" B="200" />
+              <specular R="0" G="0" B="0" />
+              <emissive R="0" G="0" B="0" />
+              <shininess value="10" />
+            </color>
+          </model>
         </models>
       </group>
       <group>
@@ -246,7 +413,16 @@
           <scale x="3.0000" y="3.0000" z="0.1500" />
         </transform>
         <models>
-          <model file="assets/models/torus.3d" />
+          <model file="assets/models/torus.3d">
+            <texture file="assets/textures/saturn_ring.jpg" />
+            <color>
+              <ambient R="100" G="100" B="100" />
+              <diffuse R="200" G="200" B="200" />
+              <specular R="0" G="0" B="0" />
+              <emissive R="0" G="0" B="0" />
+              <shininess value="10" />
+            </color>
+          </model>
         </models>
       </group>
       <group>
@@ -257,11 +433,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.3000" y="0.3000" z="0.3000" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/moon.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -273,11 +458,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.2400" y="0.2400" z="0.2400" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/moon.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -291,12 +485,21 @@
       <group>
         <!-- uranus body -->
         <transform>
-          <rotate time="45.0000" x="0.0000" y="1.0000" z="0.0000" />
-          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <rotate time="14.3000" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
           <scale x="1.6000" y="1.6000" z="1.6000" />
         </transform>
         <models>
-          <model file="assets/models/sphere.3d" />
+          <model file="assets/models/sphere.3d">
+            <texture file="assets/textures/uranus.jpg" />
+            <color>
+              <ambient R="100" G="100" B="100" />
+              <diffuse R="200" G="200" B="200" />
+              <specular R="0" G="0" B="0" />
+              <emissive R="0" G="0" B="0" />
+              <shininess value="10" />
+            </color>
+          </model>
         </models>
       </group>
       <group>
@@ -307,7 +510,16 @@
           <scale x="1.9000" y="1.9000" z="0.0950" />
         </transform>
         <models>
-          <model file="assets/models/torus.3d" />
+          <model file="assets/models/torus.3d">
+            <texture file="assets/textures/uranus_ring.jpg" />
+            <color>
+              <ambient R="100" G="100" B="100" />
+              <diffuse R="200" G="200" B="200" />
+              <specular R="0" G="0" B="0" />
+              <emissive R="0" G="0" B="0" />
+              <shininess value="10" />
+            </color>
+          </model>
         </models>
       </group>
       <group>
@@ -318,11 +530,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.2200" y="0.2200" z="0.2200" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/moon.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -334,11 +555,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1800" y="0.1800" z="0.1800" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/moon.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -352,12 +582,21 @@
       <group>
         <!-- neptune body -->
         <transform>
-          <rotate time="42.0000" x="0.0000" y="1.0000" z="0.0000" />
-          <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+          <rotate time="13.4000" x="0.0000" y="1.0000" z="0.0000" />
+          <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
           <scale x="1.5000" y="1.5000" z="1.5000" />
         </transform>
         <models>
-          <model file="assets/models/sphere.3d" />
+          <model file="assets/models/sphere.3d">
+            <texture file="assets/textures/neptune.jpg" />
+            <color>
+              <ambient R="100" G="100" B="100" />
+              <diffuse R="200" G="200" B="200" />
+              <specular R="0" G="0" B="0" />
+              <emissive R="0" G="0" B="0" />
+              <shininess value="10" />
+            </color>
+          </model>
         </models>
       </group>
       <group>
@@ -368,11 +607,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.2100" y="0.2100" z="0.2100" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/moon.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -387,11 +635,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0930" y="0.0930" z="0.0930" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -403,11 +660,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1671" y="0.1671" z="0.1671" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -419,11 +685,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0862" y="0.0862" z="0.0862" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -435,11 +710,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1380" y="0.1380" z="0.1380" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -451,11 +735,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1571" y="0.1571" z="0.1571" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -467,11 +760,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1008" y="0.1008" z="0.1008" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -483,11 +785,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0711" y="0.0711" z="0.0711" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -499,11 +810,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1569" y="0.1569" z="0.1569" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -515,11 +835,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1054" y="0.1054" z="0.1054" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -531,11 +860,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1634" y="0.1634" z="0.1634" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -547,11 +885,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0873" y="0.0873" z="0.0873" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -563,11 +910,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0721" y="0.0721" z="0.0721" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -579,11 +935,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1044" y="0.1044" z="0.1044" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -595,11 +960,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1378" y="0.1378" z="0.1378" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -611,11 +985,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0796" y="0.0796" z="0.0796" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -627,11 +1010,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1268" y="0.1268" z="0.1268" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -643,11 +1035,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0875" y="0.0875" z="0.0875" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -659,11 +1060,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0853" y="0.0853" z="0.0853" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -675,11 +1085,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1387" y="0.1387" z="0.1387" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -691,11 +1110,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0918" y="0.0918" z="0.0918" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -707,11 +1135,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1302" y="0.1302" z="0.1302" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -723,11 +1160,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1797" y="0.1797" z="0.1797" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -739,11 +1185,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0732" y="0.0732" z="0.0732" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -755,11 +1210,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0676" y="0.0676" z="0.0676" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -771,11 +1235,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1765" y="0.1765" z="0.1765" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -787,11 +1260,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1418" y="0.1418" z="0.1418" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -803,11 +1285,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0734" y="0.0734" z="0.0734" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -819,11 +1310,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1651" y="0.1651" z="0.1651" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -835,11 +1335,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1695" y="0.1695" z="0.1695" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -851,11 +1360,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1331" y="0.1331" z="0.1331" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -867,11 +1385,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1534" y="0.1534" z="0.1534" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -883,11 +1410,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0623" y="0.0623" z="0.0623" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -899,11 +1435,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0969" y="0.0969" z="0.0969" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -915,11 +1460,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0703" y="0.0703" z="0.0703" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -931,11 +1485,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1519" y="0.1519" z="0.1519" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -947,11 +1510,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0918" y="0.0918" z="0.0918" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -963,11 +1535,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1247" y="0.1247" z="0.1247" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -979,11 +1560,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1794" y="0.1794" z="0.1794" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -995,11 +1585,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0745" y="0.0745" z="0.0745" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1011,11 +1610,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0876" y="0.0876" z="0.0876" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1027,11 +1635,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0875" y="0.0875" z="0.0875" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1043,11 +1660,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0886" y="0.0886" z="0.0886" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1059,11 +1685,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1723" y="0.1723" z="0.1723" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1075,11 +1710,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1569" y="0.1569" z="0.1569" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1091,11 +1735,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1108" y="0.1108" z="0.1108" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1107,11 +1760,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1781" y="0.1781" z="0.1781" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1123,11 +1785,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1634" y="0.1634" z="0.1634" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1139,11 +1810,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1106" y="0.1106" z="0.1106" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1155,11 +1835,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1132" y="0.1132" z="0.1132" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1171,11 +1860,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1799" y="0.1799" z="0.1799" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1187,11 +1885,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1618" y="0.1618" z="0.1618" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1203,11 +1910,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1081" y="0.1081" z="0.1081" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1219,11 +1935,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0918" y="0.0918" z="0.0918" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1235,11 +1960,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1749" y="0.1749" z="0.1749" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1251,11 +1985,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0786" y="0.0786" z="0.0786" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1267,11 +2010,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1251" y="0.1251" z="0.1251" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1283,11 +2035,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1203" y="0.1203" z="0.1203" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1299,11 +2060,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0696" y="0.0696" z="0.0696" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1315,11 +2085,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.0882" y="0.0882" z="0.0882" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1331,11 +2110,20 @@
         </transform>
         <group>
           <transform>
-            <rotate angle="90.0000" x="1.0000" y="0.0000" z="0.0000" />
+            <rotate angle="-90.0000" x="1.0000" y="0.0000" z="0.0000" />
             <scale x="0.1313" y="0.1313" z="0.1313" />
           </transform>
           <models>
-            <model file="assets/models/sphere.3d" />
+            <model file="assets/models/sphere.3d">
+              <texture file="assets/textures/asteroid.jpg" />
+              <color>
+                <ambient R="100" G="100" B="100" />
+                <diffuse R="200" G="200" B="200" />
+                <specular R="0" G="0" B="0" />
+                <emissive R="0" G="0" B="0" />
+                <shininess value="10" />
+              </color>
+            </model>
           </models>
         </group>
       </group>
@@ -1357,7 +2145,16 @@
         <scale x="0.4000" y="0.4000" z="0.4000" />
       </transform>
       <models>
-        <model file="assets/models/teapot_bezier.3d" />
+        <model file="assets/models/teapot_bezier.3d">
+          <texture file="assets/textures/comet.jpg" />
+          <color>
+            <ambient R="100" G="100" B="100" />
+            <diffuse R="200" G="200" B="200" />
+            <specular R="0" G="0" B="0" />
+            <emissive R="0" G="0" B="0" />
+            <shininess value="10" />
+          </color>
+        </model>
       </models>
     </group>
   </group>

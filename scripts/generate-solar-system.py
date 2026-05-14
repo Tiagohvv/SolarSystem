@@ -30,6 +30,7 @@ class Planet:
     spin_period: float = 5.0
     moons: list = field(default_factory=list)
     ring: Optional[Ring] = None
+    has_clouds: bool = False
 
     @property
     def orbit_radius(self) -> float:
@@ -44,7 +45,7 @@ PLANETS: list[Planet] = [
     Planet("venus",    0.723,   0.62 * SIM_EARTH_YEAR, 0.95, spin_period=300.0,
            moons=[]),
     Planet("earth",    1.000,   1.00 * SIM_EARTH_YEAR, 1.00, spin_period=20.0,
-           moons=[Moon(3.0, 0.27,  5.0)]),
+           moons=[Moon(3.0, 0.27,  5.0)], has_clouds=True),
     Planet("mars",     1.524,   1.88 * SIM_EARTH_YEAR, 0.53, spin_period=20.5,
            moons=[Moon(2.0, 0.13,  3.0), Moon(2.5, 0.10,  4.5)]),
     Planet("jupiter",  5.204,  11.86 * SIM_EARTH_YEAR, 2.50, spin_period=8.3,
@@ -99,9 +100,32 @@ def fstr(v: float) -> str:
     return f"{v:.4f}"
 
 
-def make_model(filename: str) -> ET.Element:
+def make_model(filename: str, texture: Optional[str] = None, emissive: bool = False) -> ET.Element:
     models = ET.Element("models")
-    ET.SubElement(models, "model").set("file", filename)
+    model_el = ET.SubElement(models, "model")
+    model_el.set("file", filename)
+    
+    if texture:
+        tex_el = ET.SubElement(model_el, "texture")
+        tex_el.set("file", texture)
+        
+    color_el = ET.SubElement(model_el, "color")
+    amb = ET.SubElement(color_el, "ambient")
+    amb.set("R", "100"); amb.set("G", "100"); amb.set("B", "100")
+    diff = ET.SubElement(color_el, "diffuse")
+    diff.set("R", "200"); diff.set("G", "200"); diff.set("B", "200")
+    spec = ET.SubElement(color_el, "specular")
+    spec.set("R", "0"); spec.set("G", "0"); spec.set("B", "0")
+    
+    emi = ET.SubElement(color_el, "emissive")
+    if emissive:
+        emi.set("R", "255"); emi.set("G", "255"); emi.set("B", "255")
+    else:
+        emi.set("R", "0"); emi.set("G", "0"); emi.set("B", "0")
+        
+    shin = ET.SubElement(color_el, "shininess")
+    shin.set("value", "0" if emissive else "10")
+
     return models
 
 
@@ -133,19 +157,19 @@ def add_translate(parent: ET.Element, x: float, y: float, z: float) -> None:
 
 
 
-def make_sphere_group(size: float, comment: str = None) -> ET.Element:
+def make_sphere_group(size: float, comment: str = None, texture: str = None, emissive: bool = False) -> ET.Element:
     group = ET.Element("group")
     if comment:
         group.append(ET.Comment(f" {comment} "))
     tf = ET.SubElement(group, "transform")
     # Orient the sphere vertically (poles on Y axis)
-    add_rotate_static(tf, 90, x=1, y=0, z=0)
+    add_rotate_static(tf, -90, x=1, y=0, z=0)
     add_scale(tf, size, size, size)
-    group.append(make_model(SPHERE))
+    group.append(make_model(SPHERE, texture, emissive))
     return group
 
 
-def make_ring_group(ring: Ring) -> ET.Element:
+def make_ring_group(ring: Ring, planet_name: str) -> ET.Element:
     group = ET.Element("group")
     group.append(ET.Comment(" ring "))
     tf = ET.SubElement(group, "transform")
@@ -160,7 +184,7 @@ def make_ring_group(ring: Ring) -> ET.Element:
     s = ring.outer_scale / 2.0
     add_scale(tf, s, s, s * 0.05)
     
-    group.append(make_model(TORUS))
+    group.append(make_model(TORUS, texture=f"assets/textures/{planet_name}_ring.jpg"))
     return group
 
 
@@ -170,7 +194,7 @@ def make_moon_group(moon: Moon, index: int) -> ET.Element:
     tf = ET.SubElement(group, "transform")
     add_rotate_timed(tf, moon.orbit_period)
     add_translate(tf, moon.orbit_radius, 0, 0)
-    group.append(make_sphere_group(moon.size))
+    group.append(make_sphere_group(moon.size, texture="assets/textures/moon.jpg"))
     return group
 
 
@@ -192,14 +216,28 @@ def make_planet_group(planet: Planet) -> ET.Element:
     spin_tf = ET.SubElement(spin_group, "transform")
     add_rotate_timed(spin_tf, planet.spin_period)
     # Orient the sphere vertically
-    add_rotate_static(spin_tf, 90, x=1, y=0, z=0)
+    add_rotate_static(spin_tf, -90, x=1, y=0, z=0)
     add_scale(spin_tf, planet.size, planet.size, planet.size)
-    spin_group.append(make_model(SPHERE))
+    spin_group.append(make_model(SPHERE, texture=f"assets/textures/{planet.name}.jpg"))
     group.append(spin_group)
+
+    # --- Clouds ---
+    if planet.has_clouds:
+        clouds_group = ET.Element("group")
+        clouds_group.append(ET.Comment(f" {planet.name} clouds "))
+        clouds_tf = ET.SubElement(clouds_group, "transform")
+        # Nuvens rodam um pouco mais depressa que o planeta
+        add_rotate_timed(clouds_tf, planet.spin_period * 0.8)
+        add_rotate_static(clouds_tf, -90, x=1, y=0, z=0)
+        # Larger than the planet to avoid Z-fighting
+        cloud_size = planet.size * 1.08
+        add_scale(clouds_tf, cloud_size, cloud_size, cloud_size)
+        clouds_group.append(make_model(SPHERE, texture=f"assets/textures/{planet.name}_clouds.png"))
+        group.append(clouds_group)
 
     # --- Ring (shares the orbital position, not the spin) ---
     if planet.ring is not None:
-        group.append(make_ring_group(planet.ring))
+        group.append(make_ring_group(planet.ring, planet.name))
 
     # --- Moons (also share the orbital position) ---
     for i, moon in enumerate(planet.moons):
@@ -216,7 +254,7 @@ def make_asteroid_group(orbit_radius: float, orbit_period: float,
     add_rotate_static(tf, initial_angle)   # spread asteroids around the belt
     add_rotate_timed(tf, orbit_period)     # continuous orbit
     add_translate(tf, orbit_radius, y_offset, 0)
-    group.append(make_sphere_group(size))
+    group.append(make_sphere_group(size, texture="assets/textures/asteroid.jpg"))
     return group
 
 
@@ -234,7 +272,7 @@ def make_comet_group() -> ET.Element:
 
     add_rotate_static(tf, -90, x=1, y=0, z=0)
     add_scale(tf, COMET_SCALE, COMET_SCALE, COMET_SCALE)
-    group.append(make_model(COMET_MODEL))
+    group.append(make_model(COMET_MODEL, texture="assets/textures/comet.jpg"))
     return group
 
 
@@ -262,9 +300,22 @@ def generate(output_path: str = "assets/scenes/solar_system.xml") -> None:
     window.set("width", "1280"); window.set("height", "720")
 
     world.append(build_camera())
+    
+    lights = ET.SubElement(world, "lights")
+    light = ET.SubElement(lights, "light")
+    light.set("type", "point")
+    light.set("posX", "0"); light.set("posY", "0"); light.set("posZ", "0")
 
     root_group = ET.SubElement(world, "group")
     root_group.append(ET.Comment(" Solar System "))
+
+    # --- Skybox ---
+    skybox_group = ET.SubElement(root_group, "group")
+    skybox_group.append(ET.Comment("Skybox"))
+    skybox_tf = ET.SubElement(skybox_group, "transform")
+    add_scale(skybox_tf, -2000, 2000, 2000)
+    skybox_group.append(make_model(SPHERE, texture="assets/textures/stars.jpg", emissive=True))
+
 
     # Sun at origin (with self-rotation)
     sun_group = ET.SubElement(root_group, "group")
@@ -272,9 +323,9 @@ def generate(output_path: str = "assets/scenes/solar_system.xml") -> None:
     sun_tf = ET.SubElement(sun_group, "transform")
     add_rotate_timed(sun_tf, SUN_SPIN_PERIOD)
     # Orient the sphere vertically
-    add_rotate_static(sun_tf, 90, x=1, y=0, z=0)
+    add_rotate_static(sun_tf, -90, x=1, y=0, z=0)
     add_scale(sun_tf, SUN_SIZE, SUN_SIZE, SUN_SIZE)
-    sun_group.append(make_model(SPHERE))
+    sun_group.append(make_model(SPHERE, texture="assets/textures/sun.jpg", emissive=True))
 
     # Planets (with animated orbits)
     for planet in PLANETS:
