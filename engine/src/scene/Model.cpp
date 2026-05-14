@@ -17,15 +17,51 @@ static debug::Logger logger;
 
 void Model::addVertex(glm::vec3 vertex) { vertexes.push_back(vertex); }
 
+void Model::addNormal(glm::vec3 normal) { normals.push_back(normal); }
+
+void Model::addTexCoord(glm::vec2 texCoord) { texCoords.push_back(texCoord); }
+
 void Model::addIndex(uint32_t index) { indexes.push_back(index); }
 
 void Model::render() {
-  glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer);
+  if (textureID != 0) {
+    glEnable(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, textureID);
+  }
+
   glEnableClientState(GL_VERTEX_ARRAY);
+  glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer);
   glVertexPointer(3, GL_FLOAT, 0, 0);
+
+  if (normalsBuffer != 0 && !normals.empty()) {
+    glEnableClientState(GL_NORMAL_ARRAY);
+    glBindBuffer(GL_ARRAY_BUFFER, normalsBuffer);
+    glNormalPointer(GL_FLOAT, 0, 0);
+  }
+
+  if (texCoordsBuffer != 0 && !texCoords.empty()) {
+    glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+    glBindBuffer(GL_ARRAY_BUFFER, texCoordsBuffer);
+    glTexCoordPointer(2, GL_FLOAT, 0, 0);
+  }
+
   glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indexBuffer);
   glDrawElements(GL_TRIANGLES, indexes.size(), GL_UNSIGNED_INT, 0);
+
+  if (texCoordsBuffer != 0 && !texCoords.empty()) {
+    glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+  }
+
+  if (normalsBuffer != 0 && !normals.empty()) {
+    glDisableClientState(GL_NORMAL_ARRAY);
+  }
+
   glDisableClientState(GL_VERTEX_ARRAY);
+
+  if (textureID != 0) {
+    glBindTexture(GL_TEXTURE_2D, 0);
+    glDisable(GL_TEXTURE_2D);
+  }
 }
 
 void Model::uploadModeltoGPU() {
@@ -33,6 +69,20 @@ void Model::uploadModeltoGPU() {
   glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer);
   glBufferData(GL_ARRAY_BUFFER, vertexes.size() * sizeof(glm::vec3),
                vertexes.data(), GL_STATIC_DRAW);
+
+  if (!normals.empty()) {
+    glGenBuffers(1, &normalsBuffer);
+    glBindBuffer(GL_ARRAY_BUFFER, normalsBuffer);
+    glBufferData(GL_ARRAY_BUFFER, normals.size() * sizeof(glm::vec3),
+                 normals.data(), GL_STATIC_DRAW);
+  }
+
+  if (!texCoords.empty()) {
+    glGenBuffers(1, &texCoordsBuffer);
+    glBindBuffer(GL_ARRAY_BUFFER, texCoordsBuffer);
+    glBufferData(GL_ARRAY_BUFFER, texCoords.size() * sizeof(glm::vec2),
+                 texCoords.data(), GL_STATIC_DRAW);
+  }
 
   glGenBuffers(1, &indexBuffer);
   glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indexBuffer);

@@ -9,6 +9,7 @@
 
 #include "Logger.hpp"
 #include "Utils.hpp"
+#include "engine/TextureManager.hpp"
 
 static debug::Logger logger;
 
@@ -111,8 +112,17 @@ Group::Group(tinyxml2::XMLElement* element) {
               modelElement->FirstChildElement("texture");
           if (textureElement != nullptr) {
             std::string texFile = textureElement->Attribute("file");
-            // Store texture path: texFile
-            // loadedModel.value().setTexturePath(texFile);
+            std::optional<std::filesystem::path> texPathOpt =
+                Utils::findFileInAssets(texFile);
+
+            if (texPathOpt.has_value()) {
+              uint32_t texID =
+                  TextureManager::loadTexture(texPathOpt.value().string());
+              loadedModel.value().setTexture(texID);
+            } else {
+              logger.error("Failed to find texture file: " + texFile +
+                           " in assets.");
+            }
           }
 
           // Color

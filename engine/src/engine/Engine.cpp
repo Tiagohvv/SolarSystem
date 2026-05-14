@@ -2,6 +2,7 @@
 
 #include <GL/gl.h>
 #include <GLFW/glfw3.h>
+#include <IL/il.h>
 #include <tinyxml2.h>
 
 #include <iostream>
@@ -211,6 +212,11 @@ bool Engine::initialize(DisplaySettings& settings) {
   setupProjectionAndView();
 
   ui.initialize(&window);
+  
+  // DevIL initialization
+  ilInit();
+  ilEnable(IL_ORIGIN_SET);
+  ilOriginFunc(IL_ORIGIN_LOWER_LEFT);
 
   return true;
 }

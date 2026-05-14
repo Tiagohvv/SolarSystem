@@ -25,3 +25,6 @@ target_link_libraries(cg-engine PRIVATE GLEW::GLEW)
 
 find_package(Stb REQUIRED)
 target_include_directories(cg-engine PRIVATE ${Stb_INCLUDE_DIR})
+
+find_package(DevIL REQUIRED)
+target_link_libraries(cg-engine PRIVATE DevIL::IL DevIL::ILU DevIL::ILUT)
