@@ -36,44 +36,44 @@ class Planet:
     def orbit_radius(self) -> float:
         return AU_SCALE * math.sqrt(self.orbit_au)
 
-AU_SCALE = 30.0
+AU_SCALE = 750.0
 SIM_EARTH_YEAR = 30.0
 
 PLANETS: list[Planet] = [
-    Planet("mercury",  0.387,   0.24 * SIM_EARTH_YEAR, 0.38, spin_period=120.0,
+    Planet("mercury",  0.387,   0.24 * SIM_EARTH_YEAR, 9.5, spin_period=120.0,
            moons=[]),
-    Planet("venus",    0.723,   0.62 * SIM_EARTH_YEAR, 0.95, spin_period=300.0,
+    Planet("venus",    0.723,   0.62 * SIM_EARTH_YEAR, 23.75, spin_period=300.0,
            moons=[]),
-    Planet("earth",    1.000,   1.00 * SIM_EARTH_YEAR, 1.00, spin_period=20.0,
-           moons=[Moon(3.0, 0.27,  5.0)], has_clouds=True),
-    Planet("mars",     1.524,   1.88 * SIM_EARTH_YEAR, 0.53, spin_period=20.5,
-           moons=[Moon(2.0, 0.13,  3.0), Moon(2.5, 0.10,  4.5)]),
-    Planet("jupiter",  5.204,  11.86 * SIM_EARTH_YEAR, 2.50, spin_period=8.3,
-           moons=[Moon(4.5, 0.40,  6.0), Moon(5.5, 0.34, 10.0),
-                  Moon(6.5, 0.29, 16.0), Moon(7.5, 0.26, 28.0)]),
-    Planet("saturn",   9.583,  29.46 * SIM_EARTH_YEAR, 2.10, spin_period=9.0,
-           moons=[Moon(7.5, 0.30,  8.0), Moon(8.5, 0.24, 14.0)],
-           ring=Ring(inner_scale=3.5, outer_scale=6.0, rotation_period=15.0)),
-    Planet("uranus",  19.191,  84.01 * SIM_EARTH_YEAR, 1.60, spin_period=14.3,
-           moons=[Moon(5.0, 0.22,  7.0), Moon(3.8, 0.18, 11.0)],
-           ring=Ring(inner_scale=2.2, outer_scale=3.8, rotation_period=25.0)),
-    Planet("neptune", 30.070, 164.80 * SIM_EARTH_YEAR, 1.50, spin_period=13.4,
-           moons=[Moon(3.5, 0.21,  9.0)]),
+    Planet("earth",    1.000,   1.00 * SIM_EARTH_YEAR, 25.0, spin_period=20.0,
+           moons=[Moon(75.0, 6.75,  5.0)], has_clouds=True),
+    Planet("mars",     1.524,   1.88 * SIM_EARTH_YEAR, 13.25, spin_period=20.5,
+           moons=[Moon(50.0, 3.25,  3.0), Moon(62.5, 2.5,  4.5)]),
+    Planet("jupiter",  5.204,  11.86 * SIM_EARTH_YEAR, 62.5, spin_period=8.3,
+           moons=[Moon(112.5, 10.0,  6.0), Moon(137.5, 8.5, 10.0),
+                  Moon(162.5, 7.25, 16.0), Moon(187.5, 6.5, 28.0)]),
+    Planet("saturn",   9.583,  29.46 * SIM_EARTH_YEAR, 52.5, spin_period=9.0,
+           moons=[Moon(187.5, 7.5,  8.0), Moon(212.5, 6.0, 14.0)],
+           ring=Ring(inner_scale=87.5, outer_scale=150.0, rotation_period=15.0)),
+    Planet("uranus",  19.191,  84.01 * SIM_EARTH_YEAR, 40.0, spin_period=14.3,
+           moons=[Moon(125.0, 5.5,  7.0), Moon(95.0, 4.5, 11.0)],
+           ring=Ring(inner_scale=55.0, outer_scale=95.0, rotation_period=25.0)),
+    Planet("neptune", 30.070, 164.80 * SIM_EARTH_YEAR, 37.5, spin_period=13.4,
+           moons=[Moon(87.5, 5.25,  9.0)]),
 ]
 
-SUN_SIZE = 6.5
+SUN_SIZE = 162.5
 SUN_SPIN_PERIOD = 100.0
 
 ASTEROID_BELT_AU_INNER = 2.2
 ASTEROID_BELT_AU_OUTER = 3.2
 ASTEROID_COUNT    = 60
-ASTEROID_SIZE_MIN = 0.06
-ASTEROID_SIZE_MAX = 0.18
+ASTEROID_SIZE_MIN = 1.5
+ASTEROID_SIZE_MAX = 4.5
 ASTEROID_SEED     = 42
 
 # Comet: Teapot Bezier model on a Catmull-Rom trajectory
 COMET_PERIOD = 45.0
-COMET_SCALE  = 0.4
+COMET_SCALE  = 10.0
 COMET_MODEL  = "assets/models/teapot_bezier.3d"
 
 COMET_POINTS = [
@@ -88,9 +88,9 @@ COMET_POINTS = [
 ]
 
 # Camera: positioned above and back to see the whole expanded system
-CAMERA_POS    = (0, 180, 240)
+CAMERA_POS    = (0, 4500, 6000)
 CAMERA_LOOKAT = (0, 0, 0)
-CAMERA_FAR    = 3000
+CAMERA_FAR    = 30000
 
 
 
@@ -188,6 +188,81 @@ def make_ring_group(ring: Ring, planet_name: str) -> ET.Element:
     return group
 
 
+def make_iss_group() -> ET.Element:
+    iss_group = ET.Element("group")
+    iss_group.set("name", "ISS")
+    iss_group.append(ET.Comment(" ISS Station "))
+    
+    iss_tf = ET.SubElement(iss_group, "transform")
+    # Orbiting period 8.0s, tilt it slightly
+    add_rotate_static(iss_tf, 15, x=0, y=0, z=1) # orbital plane tilt
+    add_rotate_timed(iss_tf, 8.0) # fast orbit
+    add_translate(iss_tf, 31.25, 0, 0) # orbit radius (Earth is size 25.0)
+    add_scale(iss_tf, 0.15, 0.15, 0.15) # scale ISS relative to Earth
+    
+    # 1. Central Module (Core) - Cylinder along Z, length 4.0, radius 0.4
+    core_group = ET.SubElement(iss_group, "group")
+    core_tf = ET.SubElement(core_group, "transform")
+    add_translate(core_tf, 0, 0, -2.0)
+    add_rotate_static(core_tf, 90, x=1, y=0, z=0)
+    add_scale(core_tf, 0.4, 4.0, 0.4)
+    core_group.append(make_model("assets/models/cylinder.3d", texture="assets/textures/metal.jpg"))
+    
+    # 2. Front Capping Cupola (Sphere at Z = 2.0, radius 0.45)
+    front_cupola = ET.SubElement(iss_group, "group")
+    fc_tf = ET.SubElement(front_cupola, "transform")
+    add_translate(fc_tf, 0, 0, 2.0)
+    add_scale(fc_tf, 0.45, 0.45, 0.45)
+    front_cupola.append(make_model("assets/models/sphere_1_30_30.3d", texture="assets/textures/metal.jpg"))
+    
+    # 3. Back Capping Cupola (Sphere at Z = -2.0, radius 0.45)
+    back_cupola = ET.SubElement(iss_group, "group")
+    bc_tf = ET.SubElement(back_cupola, "transform")
+    add_translate(bc_tf, 0, 0, -2.0)
+    add_scale(bc_tf, 0.45, 0.45, 0.45)
+    back_cupola.append(make_model("assets/models/sphere_1_30_30.3d", texture="assets/textures/metal.jpg"))
+    
+    # 4. Cross Module (Truss) - Cylinder along X, length 6.0, radius 0.2
+    cross_group = ET.SubElement(iss_group, "group")
+    cross_tf = ET.SubElement(cross_group, "transform")
+    add_translate(cross_tf, 3.0, 0, 0)
+    add_rotate_static(cross_tf, 90, x=0, y=0, z=1)
+    add_scale(cross_tf, 0.2, 6.0, 0.2)
+    cross_group.append(make_model("assets/models/cylinder.3d", texture="assets/textures/metal.jpg"))
+    
+    # 5. Solar Panel Left - Emerging from the end of the Truss at X = -3.0
+    left_panel = ET.SubElement(iss_group, "group")
+    lp_tf = ET.SubElement(left_panel, "transform")
+    add_translate(lp_tf, -4.0, 0, 0)
+    add_scale(lp_tf, 2.0, 0.02, 0.8)
+    left_panel.append(make_model("assets/models/box.3d", texture="assets/textures/solarPanel.jpg"))
+    
+    # 6. Solar Panel Right - Emerging from the end of the Truss at X = 3.0
+    right_panel = ET.SubElement(iss_group, "group")
+    rp_tf = ET.SubElement(right_panel, "transform")
+    add_translate(rp_tf, 4.0, 0, 0)
+    add_scale(rp_tf, 2.0, 0.02, 0.8)
+    right_panel.append(make_model("assets/models/box.3d", texture="assets/textures/solarPanel.jpg"))
+    
+    # 7. Top Radiator Panel - Emerging vertically from Core at Z = -1.0
+    top_radiator = ET.SubElement(iss_group, "group")
+    tr_tf = ET.SubElement(top_radiator, "transform")
+    add_translate(tr_tf, 0, 1.15, -1.0)
+    add_scale(tr_tf, 0.02, 1.5, 0.5)
+    top_radiator.append(make_model("assets/models/box.3d", texture="assets/textures/metal.jpg"))
+    
+    # 8. Bottom Radiator Panel - Emerging vertically from Core at Z = -1.0
+    bottom_radiator = ET.SubElement(iss_group, "group")
+    br_tf = ET.SubElement(bottom_radiator, "transform")
+    add_translate(br_tf, 0, -1.15, -1.0)
+    add_scale(br_tf, 0.02, 1.5, 0.5)
+    bottom_radiator.append(make_model("assets/models/box.3d", texture="assets/textures/metal.jpg"))
+    
+    return iss_group
+
+
+
+
 def make_moon_group(moon: Moon, index: int) -> ET.Element:
     group = ET.Element("group")
     group.append(ET.Comment(f" moon {index + 1} "))
@@ -244,6 +319,10 @@ def make_planet_group(planet: Planet) -> ET.Element:
     for i, moon in enumerate(planet.moons):
         group.append(make_moon_group(moon, i))
 
+    # --- ISS for Earth ---
+    if planet.name == "earth":
+        group.append(make_iss_group())
+
     return group
 
 
@@ -269,7 +348,7 @@ def make_comet_group() -> ET.Element:
     translate.set("align", "true")
     for x, y, z in COMET_POINTS:
         p = ET.SubElement(translate, "point")
-        p.set("x", fstr(x)); p.set("y", fstr(y)); p.set("z", fstr(z))
+        p.set("x", fstr(x * 25.0)); p.set("y", fstr(y * 25.0)); p.set("z", fstr(z * 25.0))
 
     add_rotate_static(tf, -90, x=1, y=0, z=0)
     add_scale(tf, COMET_SCALE, COMET_SCALE, COMET_SCALE)
@@ -314,7 +393,7 @@ def generate(output_path: str = "assets/scenes/solar_system.xml") -> None:
     skybox_group = ET.SubElement(root_group, "group")
     skybox_group.append(ET.Comment("Skybox"))
     skybox_tf = ET.SubElement(skybox_group, "transform")
-    add_scale(skybox_tf, -2000, 2000, 2000)
+    add_scale(skybox_tf, -20000, 20000, 20000)
     skybox_group.append(make_model(SPHERE, texture="assets/textures/stars.jpg", emissive=True))
 
 
@@ -328,6 +407,7 @@ def generate(output_path: str = "assets/scenes/solar_system.xml") -> None:
     add_rotate_static(sun_tf, -90, x=1, y=0, z=0)
     add_scale(sun_tf, SUN_SIZE, SUN_SIZE, SUN_SIZE)
     sun_group.append(make_model(SPHERE, texture="assets/textures/sun.jpg", emissive=True))
+
 
     # Planets (with animated orbits)
     for planet in PLANETS:
@@ -345,7 +425,7 @@ def generate(output_path: str = "assets/scenes/solar_system.xml") -> None:
         period        = SIM_EARTH_YEAR * (r_au ** 1.5)
         initial_angle = rng.uniform(0, 360)
         size          = rng.uniform(ASTEROID_SIZE_MIN, ASTEROID_SIZE_MAX)
-        y_off         = rng.uniform(-0.4, 0.4)
+        y_off         = rng.uniform(-10.0, 10.0)
         belt_group.append(make_asteroid_group(radius, period, initial_angle, size, y_off))
     root_group.append(belt_group)
 

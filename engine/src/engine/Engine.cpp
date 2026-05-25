@@ -9,7 +9,9 @@
 
 #include "Logger.hpp"
 #include "scene/Group.hpp"
+#include "scene/Frustum.hpp"
 #include "window/Settings.hpp"
+#include <glm/gtc/type_ptr.hpp>
 
 static debug::Logger logger;
 
@@ -213,7 +215,9 @@ void Engine::run() {
     glfwPollEvents();
 
     scene.update(static_cast<float>(currentTime));
-    camera.update(deltaTime);
+    if (!auxFrustumCamEnabled) {
+      camera.update(deltaTime);
+    }
 
     render(static_cast<float>(currentTime));
     glfwSwapBuffers(window.getGlfwWindow());
@@ -245,6 +249,40 @@ void renderSceneAxis() {
   glEnd();
 }
 
+void drawFrustumWireframe(const glm::vec3 corners[8]) {
+  GLboolean lighting = glIsEnabled(GL_LIGHTING);
+  GLboolean texture = glIsEnabled(GL_TEXTURE_2D);
+  glDisable(GL_LIGHTING);
+  glDisable(GL_TEXTURE_2D);
+
+  glLineWidth(2.5f);
+  glColor3f(1.0f, 1.0f, 0.0f); // Bright yellow
+
+  glBegin(GL_LINES);
+  // Near plane (ntl -> ntr -> nbr -> nbl -> ntl)
+  for (int i = 0; i < 4; ++i) {
+    glVertex3fv(&corners[i][0]);
+    glVertex3fv(&corners[(i + 1) % 4][0]);
+  }
+  // Far plane (ftl -> ftr -> fbr -> fbl -> ftl)
+  for (int i = 0; i < 4; ++i) {
+    glVertex3fv(&corners[4 + i][0]);
+    glVertex3fv(&corners[4 + (i + 1) % 4][0]);
+  }
+  // Connectors (ntl->ftl, ntr->ftr, nbr->fbr, nbl->fbl)
+  for (int i = 0; i < 4; ++i) {
+    glVertex3fv(&corners[i][0]);
+    glVertex3fv(&corners[4 + i][0]);
+  }
+  glEnd();
+
+  glLineWidth(1.0f);
+  glColor3f(1.0f, 1.0f, 1.0f);
+
+  if (lighting) glEnable(GL_LIGHTING);
+  if (texture) glEnable(GL_TEXTURE_2D);
+}
+
 void Engine::render(float time) {
   ui.render();
 
@@ -255,22 +293,47 @@ void Engine::render(float time) {
   glEnable(GL_LIGHTING);
   glEnable(GL_RESCALE_NORMAL);
 
-  glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-
   glLoadIdentity();
 
-  camera.render();
+  if (auxFrustumCamEnabled) {
+    glm::vec3 viewDir = glm::normalize(origCamLook - origCamPos);
+    glm::vec3 eye = origCamPos + auxCamDistance * origCamUp;
+    gluLookAt(eye.x, eye.y, eye.z, origCamPos.x, origCamPos.y, origCamPos.z, viewDir.x, viewDir.y, viewDir.z);
+  } else {
+    camera.render();
+  }
 
   renderSceneAxis();
 
-  scene.render(time);
+  // If auxiliary camera is disabled, continuously save active camera properties
+  if (!auxFrustumCamEnabled) {
+    origCamPos = camera.getPosition();
+    origCamLook = camera.getLookingAt();
+    origCamUp = camera.getUp();
+    origCamFov = camera.getFov();
+    origCamNear = camera.getNear();
+    origCamFar = camera.getFar();
+    origCamAspect = static_cast<float>(window.width) / static_cast<float>(window.height);
+  }
+
+  Frustum frustum;
+  frustum.extractGeometrically(origCamPos, origCamLook, origCamUp, origCamFov, origCamAspect, origCamNear, origCamFar);
+
+  modelsRendered = 0;
+  modelsCulled = 0;
+
+  scene.render(time, frustum, frustumCullingEnabled, modelsRendered, modelsCulled);
+
+  if (auxFrustumCamEnabled) {
+    drawFrustumWireframe(frustum.corners);
+  }
 
   ui.postRender();
 }
 
 void Engine::mouseCallback(GLFWwindow* window, double xpos, double ypos) {
   Engine* engine = static_cast<Engine*>(glfwGetWindowUserPointer(window));
-  if (!engine) return;
+  if (!engine || engine->isAuxFrustumCamEnabled()) return;
 
   engine->camera.processMouseMovement(xpos, ypos);
 }
@@ -278,7 +341,7 @@ void Engine::mouseCallback(GLFWwindow* window, double xpos, double ypos) {
 void Engine::scrollCallback(GLFWwindow* window, double xoffset,
                             double yoffset) {
   Engine* engine = static_cast<Engine*>(glfwGetWindowUserPointer(window));
-  if (!engine) return;
+  if (!engine || engine->isAuxFrustumCamEnabled()) return;
 
   engine->camera.processScroll(yoffset);
 }
@@ -321,4 +384,8 @@ void Engine::setupProjectionAndView() {
                  camera.getFar());
 
   glMatrixMode(GL_MODELVIEW);
+}
+
+void Engine::setAuxFrustumCamEnabled(bool enabled) {
+  auxFrustumCamEnabled = enabled;
 }

@@ -9,6 +9,8 @@
 #include "Model.hpp"
 #include "Transformations.hpp"
 
+#include "Frustum.hpp"
+
 class Group {
  private:
   std::string name;
@@ -29,7 +31,7 @@ class Group {
   Group(Group&&) = default;
   Group& operator=(Group&&) = default;
 
-  void render(float time);
+  void render(float time, const Frustum& frustum, bool cullingEnabled, int& rendered, int& culled);
   void update(float time, const glm::mat4& parentMatrix);
   void addChild(Group child) { children.push_back(std::move(child)); }
   void addModel(Model model) { models.push_back(std::move(model)); }

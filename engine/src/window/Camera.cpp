@@ -71,7 +71,7 @@ void Camera::processMouseMovement(double xpos, double ypos) {
 
 void Camera::processScroll(double yoffset) {
   if (mode == CameraMode::ROTATE) {
-    turntableRadius -= static_cast<float>(yoffset);
+    turntableRadius -= static_cast<float>(yoffset) * zoomScale;
     if (turntableRadius < 1.0f) turntableRadius = 1.0f;
     updateView();
   }
@@ -102,4 +102,24 @@ void Camera::setFollowingGroup(Group* group) {
   lookingAt = followingGroup ? followingGroup->getGlobalPosition()
                              : glm::vec3(0.0f);
   syncInternalState();
+}
+
+void Camera::setTurntableRadius(float r) {
+  turntableRadius = r;
+  if (turntableRadius < 1.0f) turntableRadius = 1.0f;
+
+  float len = glm::length(relativeOffset);
+  if (len > 0.001f) {
+    relativeOffset = (relativeOffset / len) * turntableRadius;
+  } else {
+    relativeOffset = glm::vec3(0.0f, 0.0f, turntableRadius);
+  }
+
+  updateView();
+}
+
+void Camera::setZoomScale(float scale) {
+  zoomScale = scale;
+  if (zoomScale < 0.1f) zoomScale = 0.1f;
+  if (zoomScale > 100.0f) zoomScale = 100.0f;
 }

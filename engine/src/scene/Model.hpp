@@ -29,6 +29,9 @@ class Model {
   uint32_t textureID = 0;
   Material material;
   bool isTransparent = false;
+  glm::vec3 minBound = glm::vec3(0.0f);
+  glm::vec3 maxBound = glm::vec3(0.0f);
+  void calculateAABB();
 
  public:
   Model() : vertexBuffer(0), normalsBuffer(0), texCoordsBuffer(0), indexBuffer(0) {};
@@ -47,6 +50,8 @@ class Model {
   void render();
   void uploadModeltoGPU();
   size_t getVertexCount() { return vertexes.size(); }
+  glm::vec3 getMinBound() const { return minBound; }
+  glm::vec3 getMaxBound() const { return maxBound; }
 };
 
 std::optional<Model> loadModel(const std::string& name,

@@ -28,8 +28,9 @@ class Camera {
   double lastX, lastY;
   Group* followingGroup = nullptr;
   glm::vec3 relativeOffset = glm::vec3(0.0f);
+  float zoomScale = 1.0f;
 
- public:
+public:
   Camera(float fov = 45.0f, float near = 0.001f, float far = 2000.0f,
          glm::vec3 position = glm::vec3(8.0f, 8.0f, 8.0f),
          glm::vec3 lookingAt = glm::vec3(0.0f, 0.0f, 0.0f),
@@ -60,6 +61,10 @@ class Camera {
   CameraMode getMode() { return mode; }
   void setFollowingGroup(Group* group);
   Group* getFollowingGroup() { return followingGroup; }
+  float getTurntableRadius() const { return turntableRadius; }
+  void setTurntableRadius(float r);
+  float getZoomScale() const { return zoomScale; }
+  void setZoomScale(float scale);
 
  private:
   void updateView();

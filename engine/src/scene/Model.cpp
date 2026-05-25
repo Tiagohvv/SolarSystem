@@ -81,7 +81,19 @@ void Model::render() {
   }
 }
 
+void Model::calculateAABB() {
+  if (vertexes.empty()) return;
+  minBound = vertexes[0];
+  maxBound = vertexes[0];
+  for (const auto& v : vertexes) {
+    minBound = glm::min(minBound, v);
+    maxBound = glm::max(maxBound, v);
+  }
+}
+
 void Model::uploadModeltoGPU() {
+  calculateAABB();
+
   glGenBuffers(1, &vertexBuffer);
   glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer);
   glBufferData(GL_ARRAY_BUFFER, vertexes.size() * sizeof(glm::vec3),

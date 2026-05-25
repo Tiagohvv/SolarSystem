@@ -1,6 +1,8 @@
 #include "Scene.hpp"
 
-void Scene::render(float time) { root.render(time); }
+void Scene::render(float time, const Frustum& frustum, bool cullingEnabled, int& rendered, int& culled) {
+  root.render(time, frustum, cullingEnabled, rendered, culled);
+}
 
 void Scene::update(float time) { root.update(time, glm::mat4(1.0f)); }
 

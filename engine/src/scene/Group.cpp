@@ -14,7 +14,7 @@
 
 static debug::Logger logger;
 
-void Group::render(float time) {
+void Group::render(float time, const Frustum& frustum, bool cullingEnabled, int& rendered, int& culled) {
   glPushMatrix();
 
   glm::mat4 localMatrix = glm::mat4(1.0f);
@@ -25,11 +25,44 @@ void Group::render(float time) {
   glMultMatrixf(glm::value_ptr(localMatrix));
 
   for (Model& model : models) {
-    model.render();
+    if (cullingEnabled) {
+      glm::vec3 minB = model.getMinBound();
+      glm::vec3 maxB = model.getMaxBound();
+
+      // Transform local bounding box to world space and compute its axis-aligned bounding box (AABB)
+      glm::vec3 localCorners[8] = {
+        minB,
+        glm::vec3(minB.x, minB.y, maxB.z),
+        glm::vec3(minB.x, maxB.y, minB.z),
+        glm::vec3(minB.x, maxB.y, maxB.z),
+        glm::vec3(maxB.x, minB.y, minB.z),
+        glm::vec3(maxB.x, minB.y, maxB.z),
+        glm::vec3(maxB.x, maxB.y, minB.z),
+        maxB
+      };
+
+      glm::vec3 worldMin(1e9f);
+      glm::vec3 worldMax(-1e9f);
+      for (int i = 0; i < 8; i++) {
+        glm::vec3 worldCorner = glm::vec3(globalMatrix * glm::vec4(localCorners[i], 1.0f));
+        worldMin = glm::min(worldMin, worldCorner);
+        worldMax = glm::max(worldMax, worldCorner);
+      }
+
+      if (frustum.isBoxInside(worldMin, worldMax)) {
+        model.render();
+        rendered++;
+      } else {
+        culled++;
+      }
+    } else {
+      model.render();
+      rendered++;
+    }
   }
 
   for (Group& group : children) {
-    group.render(time);
+    group.render(time, frustum, cullingEnabled, rendered, culled);
   }
   glPopMatrix();
 }

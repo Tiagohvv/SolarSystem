@@ -61,6 +61,31 @@ void UI::render() {
         }
         ImGui::EndCombo();
       }
+
+      ImGui::Spacing();
+      float scale = cam.getZoomScale();
+      if (ImGui::SliderFloat("Zoom Speed", &scale, 0.1f, 100.0f, "%.2f", ImGuiSliderFlags_Logarithmic)) {
+        cam.setZoomScale(scale);
+      }
+    }
+
+    if (ImGui::CollapsingHeader("Frustum Culling", ImGuiTreeNodeFlags_DefaultOpen)) {
+      bool culling = engine->isFrustumCullingEnabled();
+      if (ImGui::Checkbox("Enabled##Frustum", &culling)) {
+        engine->setFrustumCullingEnabled(culling);
+      }
+      ImGui::SameLine();
+      bool auxCam = engine->isAuxFrustumCamEnabled();
+      if (ImGui::Checkbox("Aux Frustum Cam##Aux", &auxCam)) {
+        engine->setAuxFrustumCamEnabled(auxCam);
+      }
+      float auxDist = engine->getAuxCamDistance();
+      if (ImGui::InputFloat("Aux Cam Distance", &auxDist, 10.0f, 100.0f, "%.0f")) {
+        if (auxDist < 1.0f) auxDist = 1.0f;
+        engine->setAuxCamDistance(auxDist);
+      }
+      ImGui::Text("Models Rendered: %d", engine->getModelsRendered());
+      ImGui::Text("Models Culled: %d", engine->getModelsCulled());
     }
 
     Scene* scene = engine->getScene();
