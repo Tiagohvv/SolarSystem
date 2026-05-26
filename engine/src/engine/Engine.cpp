@@ -284,6 +284,8 @@ void drawFrustumWireframe(const glm::vec3 corners[8]) {
 }
 
 void Engine::render(float time) {
+  setupProjectionAndView();
+
   ui.render();
 
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -380,8 +382,11 @@ void Engine::setupProjectionAndView() {
       static_cast<float>(window.width) / static_cast<float>(window.height);
 
   glViewport(0, 0, window.width, window.height);
-  gluPerspective(camera.getFov(), aspectRatio, camera.getNear(),
-                 camera.getFar());
+  float farPlane = camera.getFar();
+  if (auxFrustumCamEnabled) {
+    farPlane *= 3.0f;
+  }
+  gluPerspective(camera.getFov(), aspectRatio, camera.getNear(), farPlane);
 
   glMatrixMode(GL_MODELVIEW);
 }
