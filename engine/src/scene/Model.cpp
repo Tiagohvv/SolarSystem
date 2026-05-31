@@ -32,6 +32,8 @@ void Model::render() {
   if (isTransparent) {
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glEnable(GL_ALPHA_TEST);
+    glAlphaFunc(GL_GREATER, 0.01f);
     glDepthMask(GL_FALSE);
   }
 
@@ -77,6 +79,7 @@ void Model::render() {
   // Restore depth writing and disable blending after transparent draw
   if (isTransparent) {
     glDepthMask(GL_TRUE);
+    glDisable(GL_ALPHA_TEST);
     glDisable(GL_BLEND);
   }
 }

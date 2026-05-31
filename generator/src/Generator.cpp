@@ -515,6 +515,11 @@ static glm::vec3 getBezierPoint(float u, float v,
 Model generator::generateBezierSurface(const std::string& patchFile, int tessellation) {
   Model model;
 
+  if (tessellation <= 0) {
+    std::cerr << "Error: Tessellation must be greater than 0." << std::endl;
+    return model;
+  }
+
   std::ifstream file(patchFile);
   if (!file.is_open()) {
     std::cerr << "Error: Could not open patch file " << patchFile << std::endl;
@@ -571,25 +576,56 @@ Model generator::generateBezierSurface(const std::string& patchFile, int tessell
     glm::mat4 CY = M * PY * MT;
     glm::mat4 CZ = M * PZ * MT;
 
+    int gridSize = tessellation + 1;
+    std::vector<Vertex> grid(gridSize * gridSize);
+    std::vector<glm::vec3> normalSums(gridSize * gridSize, glm::vec3(0.0f));
+
+    auto gridIndex = [gridSize](int i, int j) {
+      return i * gridSize + j;
+    };
+
+    for (int i = 0; i <= tessellation; ++i) {
+      for (int j = 0; j <= tessellation; ++j) {
+        float u = (float)i / tessellation;
+        float v = (float)j / tessellation;
+        grid[gridIndex(i, j)] = {getBezierPoint(u, v, CX, CY, CZ),
+                                 glm::vec3(0.0f), {u, v}};
+      }
+    }
+
     for (int i = 0; i < tessellation; ++i) {
       for (int j = 0; j < tessellation; ++j) {
-        float u1 = (float)i / tessellation;
-        float u2 = (float)(i + 1) / tessellation;
-        float v1 = (float)j / tessellation;
-        float v2 = (float)(j + 1) / tessellation;
+        int id1 = gridIndex(i, j);
+        int id2 = gridIndex(i + 1, j);
+        int id3 = gridIndex(i, j + 1);
+        int id4 = gridIndex(i + 1, j + 1);
 
-        glm::vec3 p1 = getBezierPoint(u1, v1, CX, CY, CZ);
-        glm::vec3 p2 = getBezierPoint(u2, v1, CX, CY, CZ);
-        glm::vec3 p3 = getBezierPoint(u1, v2, CX, CY, CZ);
-        glm::vec3 p4 = getBezierPoint(u2, v2, CX, CY, CZ);
+        glm::vec3 n1 = calcularNormal(grid[id1].pos, grid[id2].pos, grid[id3].pos);
+        glm::vec3 n2 = calcularNormal(grid[id2].pos, grid[id4].pos, grid[id3].pos);
 
-        glm::vec3 n1 = calcularNormal(p1, p2, p3);
-        glm::vec3 n2 = calcularNormal(p2, p4, p3);
+        normalSums[id1] += n1;
+        normalSums[id2] += n1 + n2;
+        normalSums[id3] += n1 + n2;
+        normalSums[id4] += n2;
+      }
+    }
 
-        int id1 = addVertex(model.vertexes, {p1, n1, {u1, v1}});
-        int id2 = addVertex(model.vertexes, {p2, n1, {u2, v1}});
-        int id3 = addVertex(model.vertexes, {p3, n1, {u1, v2}});
-        int id4 = addVertex(model.vertexes, {p4, n2, {u2, v2}});
+    unsigned int baseIndex = model.vertexes.size();
+    for (size_t i = 0; i < grid.size(); ++i) {
+      if (glm::length(normalSums[i]) < 0.0001f) {
+        grid[i].normal = glm::vec3(0.0f, 1.0f, 0.0f);
+      } else {
+        grid[i].normal = glm::normalize(normalSums[i]);
+      }
+      model.vertexes.push_back(grid[i]);
+    }
+
+    for (int i = 0; i < tessellation; ++i) {
+      for (int j = 0; j < tessellation; ++j) {
+        unsigned int id1 = baseIndex + gridIndex(i, j);
+        unsigned int id2 = baseIndex + gridIndex(i + 1, j);
+        unsigned int id3 = baseIndex + gridIndex(i, j + 1);
+        unsigned int id4 = baseIndex + gridIndex(i + 1, j + 1);
 
         model.indexes.push_back(id1);
         model.indexes.push_back(id2);
