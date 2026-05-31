@@ -5,6 +5,7 @@
 #include <IL/il.h>
 #include <tinyxml2.h>
 
+#include <algorithm>
 #include <iostream>
 
 #include "Logger.hpp"
@@ -14,6 +15,17 @@
 #include <glm/gtc/type_ptr.hpp>
 
 static debug::Logger logger;
+
+namespace {
+float getFloatAttribute(tinyxml2::XMLElement* element, const char* upperName,
+                        const char* lowerName, float defaultValue = 0.0f) {
+  if (element->FindAttribute(upperName) != nullptr) {
+    return element->FloatAttribute(upperName, defaultValue);
+  }
+
+  return element->FloatAttribute(lowerName, defaultValue);
+}
+}  // namespace
 
 bool Engine::initializeEmptyScene() {
   DisplaySettings settings;
@@ -123,44 +135,52 @@ bool Engine::initializeFromFile(const std::string& filename) {
 
   tinyxml2::XMLElement* lightsElement = root->FirstChildElement("lights");
 
+  lights.clear();
   if (lightsElement != nullptr) {
-    int lightId = 0;
     for (tinyxml2::XMLElement* lightElement =
              lightsElement->FirstChildElement("light");
-         lightElement != nullptr && lightId < 8;
-         lightElement = lightElement->NextSiblingElement("light"), ++lightId) {
-      
-      GLenum lightEnum = GL_LIGHT0 + lightId;
-      glEnable(lightEnum);
+         lightElement != nullptr;
+         lightElement = lightElement->NextSiblingElement("light")) {
+      const char* type = lightElement->Attribute("type");
+      if (type == nullptr) {
+        logger.error("Light is missing type attribute.");
+        return false;
+      }
 
-      std::string typeStr = lightElement->Attribute("type");
-      
-      float pos[4] = {0, 0, 0, 1}; // Default point
+      std::string typeStr = type;
+      Light light;
       if (typeStr == "directional") {
-        pos[3] = 0.0f; // Directional light
-        pos[0] = lightElement->FloatAttribute("dirX", 0.0f);
-        pos[1] = lightElement->FloatAttribute("dirY", 0.0f);
-        pos[2] = lightElement->FloatAttribute("dirZ", 0.0f);
+        light.type = LightType::Directional;
+        light.direction = glm::vec3(
+            getFloatAttribute(lightElement, "dirX", "dirx"),
+            getFloatAttribute(lightElement, "dirY", "diry"),
+            getFloatAttribute(lightElement, "dirZ", "dirz"));
+      } else if (typeStr == "point") {
+        light.type = LightType::Point;
+        light.position = glm::vec3(
+            getFloatAttribute(lightElement, "posX", "posx"),
+            getFloatAttribute(lightElement, "posY", "posy"),
+            getFloatAttribute(lightElement, "posZ", "posz"));
+      } else if (typeStr == "spot" || typeStr == "spotlight") {
+        light.type = LightType::Spotlight;
+        light.position = glm::vec3(
+            getFloatAttribute(lightElement, "posX", "posx"),
+            getFloatAttribute(lightElement, "posY", "posy"),
+            getFloatAttribute(lightElement, "posZ", "posz"));
+        light.direction = glm::vec3(
+            getFloatAttribute(lightElement, "dirX", "dirx"),
+            getFloatAttribute(lightElement, "dirY", "diry"),
+            getFloatAttribute(lightElement, "dirZ", "dirz"));
+        light.cutoff = lightElement->FloatAttribute("cutoff", 45.0f);
       } else {
-        pos[0] = lightElement->FloatAttribute("posX", 0.0f);
-        pos[1] = lightElement->FloatAttribute("posY", 0.0f);
-        pos[2] = lightElement->FloatAttribute("posZ", 0.0f);
+        logger.error("Unknown light type: " + typeStr);
+        return false;
       }
 
-      glLightfv(lightEnum, GL_POSITION, pos);
-
-      if (typeStr == "spot" || typeStr == "spotlight") {
-        float dir[3] = {0, 0, 0};
-        dir[0] = lightElement->FloatAttribute("dirX", 0.0f);
-        dir[1] = lightElement->FloatAttribute("dirY", 0.0f);
-        dir[2] = lightElement->FloatAttribute("dirZ", 0.0f);
-        float cutoff = lightElement->FloatAttribute("cutoff", 45.0f);
-
-        glLightfv(lightEnum, GL_SPOT_DIRECTION, dir);
-        glLightf(lightEnum, GL_SPOT_CUTOFF, cutoff);
-      }
+      lights.push_back(light);
     }
   }
+  setupWorldLights();
 
   tinyxml2::XMLElement* rootGroupElement = root->FirstChildElement("group");
 
@@ -190,6 +210,9 @@ bool Engine::initialize(DisplaySettings& settings) {
   setupProjectionAndView();
 
   ui.initialize(&window);
+
+  float ambientLight[4] = {1.0f, 1.0f, 1.0f, 1.0f};
+  glLightModelfv(GL_LIGHT_MODEL_AMBIENT, ambientLight);
   
   // DevIL initialization
   ilInit();
@@ -197,6 +220,68 @@ bool Engine::initialize(DisplaySettings& settings) {
   ilOriginFunc(IL_ORIGIN_LOWER_LEFT);
 
   return true;
+}
+
+void Engine::setupWorldLights() {
+  for (int i = 0; i < 8; ++i) {
+    glLightf(GL_LIGHT0 + i, GL_SPOT_CUTOFF, 180.0f);
+    glDisable(GL_LIGHT0 + i);
+  }
+
+  const size_t lightCount = std::min(lights.size(), static_cast<size_t>(8));
+  for (size_t i = 0; i < lightCount; ++i) {
+    const GLenum lightEnum = GL_LIGHT0 + static_cast<GLenum>(i);
+    constexpr float white[4] = {1.0f, 1.0f, 1.0f, 1.0f};
+
+    glEnable(lightEnum);
+    glLightfv(lightEnum, GL_DIFFUSE, white);
+    glLightfv(lightEnum, GL_SPECULAR, white);
+  }
+}
+
+void Engine::addLight(Light light) {
+  lights.push_back(light);
+  setupWorldLights();
+}
+
+void Engine::removeLight(size_t index) {
+  if (index >= lights.size()) return;
+
+  lights.erase(lights.begin() + index);
+  setupWorldLights();
+}
+
+void Engine::refreshLights() {
+  setupWorldLights();
+}
+
+void Engine::renderLights() {
+  const size_t lightCount = std::min(lights.size(), static_cast<size_t>(8));
+  for (size_t i = 0; i < lightCount; ++i) {
+    const GLenum lightEnum = GL_LIGHT0 + static_cast<GLenum>(i);
+    const Light& light = lights[i];
+
+    if (light.type == LightType::Directional) {
+      const float direction[4] = {
+          light.direction.x, light.direction.y, light.direction.z, 0.0f};
+      glLightfv(lightEnum, GL_POSITION, direction);
+      glLightf(lightEnum, GL_SPOT_CUTOFF, 180.0f);
+    } else if (light.type == LightType::Point) {
+      const float position[4] = {
+          light.position.x, light.position.y, light.position.z, 1.0f};
+      glLightfv(lightEnum, GL_POSITION, position);
+      glLightf(lightEnum, GL_SPOT_CUTOFF, 180.0f);
+    } else if (light.type == LightType::Spotlight) {
+      const float position[4] = {
+          light.position.x, light.position.y, light.position.z, 1.0f};
+      const float direction[3] = {
+          light.direction.x, light.direction.y, light.direction.z};
+
+      glLightfv(lightEnum, GL_POSITION, position);
+      glLightfv(lightEnum, GL_SPOT_DIRECTION, direction);
+      glLightf(lightEnum, GL_SPOT_CUTOFF, light.cutoff);
+    }
+  }
 }
 
 void Engine::run() {
@@ -305,6 +390,7 @@ void Engine::render(float time) {
     camera.render();
   }
 
+  renderLights();
   renderSceneAxis();
 
   // If auxiliary camera is disabled, continuously save active camera properties

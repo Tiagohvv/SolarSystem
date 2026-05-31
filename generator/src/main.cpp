@@ -108,7 +108,7 @@ Model selectCommand(int argc, const char* args[]) {
     int slices = atoi(args[4]);
     int stacks = atoi(args[5]);
     vertices =
-        generator::generateTorus(outerRadius, innerRadius, slices, stacks);
+        generator::generateTorus(innerRadius, outerRadius, slices, stacks);
   } else if (strcmp(args[1], "patch") == 0) {
     validateArgs(argc, 3, "patch");
     validateNumeric(args[3], "tessellation");

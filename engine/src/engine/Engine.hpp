@@ -1,10 +1,13 @@
 #pragma once
 
+#include "scene/Light.hpp"
 #include "scene/Scene.hpp"
 #include "window/Camera.hpp"
 #include "window/Settings.hpp"
 #include "window/UI.hpp"
 #include "window/Window.hpp"
+
+#include <vector>
 
 class Engine {
  public:
@@ -33,12 +36,17 @@ class Engine {
   void setAuxFrustumCamEnabled(bool enabled);
   float getAuxCamDistance() const { return auxCamDistance; }
   void setAuxCamDistance(float dist) { auxCamDistance = dist; }
+  std::vector<Light>& getLights() { return lights; }
+  void addLight(Light light);
+  void removeLight(size_t index);
+  void refreshLights();
 
  private:
   Window window;
   UI ui;
   Scene scene;
   Camera camera;
+  std::vector<Light> lights;
   bool frustumCullingEnabled = true;
   int modelsRendered = 0;
   int modelsCulled = 0;
@@ -53,4 +61,7 @@ class Engine {
   float origCamNear = 1.0f;
   float origCamFar = 1000.0f;
   float origCamAspect = 1.0f;
+
+  void setupWorldLights();
+  void renderLights();
 };
